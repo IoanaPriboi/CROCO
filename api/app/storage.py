@@ -16,12 +16,11 @@ from pathlib import Path
 from typing import Iterator, Optional
 
 from .http_utils import ApiException
-from .models import LabMetadata, LabSession, Session
-from .validation import validate_session
+from .models import LabMetadata, LabSession, Session, WeightConfig
 
 API_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB_PATH = API_ROOT / 'data' / 'croco.sqlite3'
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 MIGRATION_1 = """
 CREATE TABLE IF NOT EXISTS sessions (
@@ -46,6 +45,20 @@ CREATE TABLE IF NOT EXISTS config_sources (
 );
 """
 
+MIGRATION_2 = """
+CREATE TABLE IF NOT EXISTS configs (
+    version TEXT PRIMARY KEY,
+    phase TEXT NOT NULL CHECK (phase IN ('baseline', 'adapted')),
+    protocol_id TEXT NOT NULL,
+    input_mode TEXT NOT NULL,
+    surface_width REAL NOT NULL,
+    surface_height REAL NOT NULL,
+    config_json TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    seq INTEGER NOT NULL
+);
+"""
+
 
 def canonical_json(session: Session) -> str:
     payload = session.model_dump(mode='json', exclude_unset=True)
@@ -62,6 +75,11 @@ def resolve_db_path() -> Path:
 
 def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
+
+
+def _stored(canonical: str) -> Session:
+    """Sessions were fully validated before they were saved; reading them back only parses the model."""
+    return Session.model_validate_json(canonical, strict=True)
 
 
 def _metadata_from_row(row: sqlite3.Row) -> LabMetadata:
@@ -82,7 +100,10 @@ class Storage:
             version = conn.execute('PRAGMA user_version').fetchone()[0]
             if version < 1:
                 conn.executescript(MIGRATION_1)
-                conn.execute(f'PRAGMA user_version = {SCHEMA_VERSION}')
+                conn.execute('PRAGMA user_version = 1')
+            if version < 2:
+                conn.executescript(MIGRATION_2)
+                conn.execute('PRAGMA user_version = 2')
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
@@ -123,7 +144,7 @@ class Storage:
     def get_session(self, session_id: str) -> Optional[Session]:
         with self._connect() as conn:
             row = conn.execute('SELECT canonical_json FROM sessions WHERE id = ?', (session_id,)).fetchone()
-        return None if row is None else validate_session(json.loads(row['canonical_json']))
+        return None if row is None else _stored(row['canonical_json'])
 
     def list_sessions(self) -> list[LabSession]:
         with self._connect() as conn:
@@ -134,8 +155,65 @@ class Storage:
         items = []
         for row in rows:
             metadata = None if row['session_id'] is None else _metadata_from_row(row)
-            items.append(LabSession(session=validate_session(json.loads(row['canonical_json'])), metadata=metadata))
+            items.append(LabSession(session=_stored(row['canonical_json']), metadata=metadata))
         return items
+
+    def get_lab_sessions(self, ids: list[str]) -> dict[str, LabSession]:
+        """Sessions with metadata for the given ids. Unknown ids are absent from the result."""
+        found: dict[str, LabSession] = {}
+        with self._connect() as conn:
+            for session_id in ids:
+                row = conn.execute(
+                    'SELECT s.canonical_json, m.* FROM sessions s LEFT JOIN lab_metadata m '
+                    'ON m.session_id = s.id WHERE s.id = ?', (session_id,)).fetchone()
+                if row is not None:
+                    metadata = None if row['session_id'] is None else _metadata_from_row(row)
+                    found[session_id] = LabSession(
+                        session=_stored(row['canonical_json']), metadata=metadata)
+        return found
+
+    # ---------- configurations (C3) ----------
+
+    def save_config(self, config: WeightConfig, expected_metadata: dict[str, LabMetadata]) -> None:
+        """Store an immutable configuration and lock its source sessions.
+
+        expected_metadata is what the fit used; if any of it changed meanwhile, nothing is saved.
+        """
+        rules = config.rules
+        with self._write() as conn:
+            for session_id, metadata in expected_metadata.items():
+                row = conn.execute('SELECT * FROM lab_metadata WHERE session_id = ?', (session_id,)).fetchone()
+                if row is None or _metadata_from_row(row) != metadata:
+                    raise ApiException(409, 'metadata-changed',
+                                       'Session metadata changed during recalibration. Try again.')
+            seq = conn.execute('SELECT COALESCE(MAX(seq), 0) + 1 FROM configs').fetchone()[0]
+            conn.execute(
+                'INSERT INTO configs (version, phase, protocol_id, input_mode, surface_width, surface_height, '
+                'config_json, created_at, seq) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                (config.version, config.phase, rules.protocolId, rules.inputMode, float(rules.surface.width),
+                 float(rules.surface.height), config.model_dump_json(), _now(), seq),
+            )
+            conn.executemany('INSERT INTO config_sources (config_version, session_id) VALUES (?, ?)',
+                             [(config.version, sid) for sid in expected_metadata])
+
+    def get_config(self, version: str) -> Optional[WeightConfig]:
+        with self._connect() as conn:
+            row = conn.execute('SELECT config_json FROM configs WHERE version = ?', (version,)).fetchone()
+        return None if row is None else WeightConfig.model_validate_json(row['config_json'])
+
+    def list_configs(self) -> list[WeightConfig]:
+        with self._connect() as conn:
+            rows = conn.execute('SELECT config_json FROM configs ORDER BY seq').fetchall()
+        return [WeightConfig.model_validate_json(r['config_json']) for r in rows]
+
+    def active_config(self, protocol_id: str, input_mode: str, width: float, height: float) -> Optional[WeightConfig]:
+        """Most recent configuration for exactly this cohort."""
+        with self._connect() as conn:
+            row = conn.execute(
+                'SELECT config_json FROM configs WHERE protocol_id = ? AND input_mode = ? '
+                'AND surface_width = ? AND surface_height = ? ORDER BY seq DESC LIMIT 1',
+                (protocol_id, input_mode, float(width), float(height))).fetchone()
+        return None if row is None else WeightConfig.model_validate_json(row['config_json'])
 
     # ---------- operator metadata ----------
 
@@ -172,7 +250,7 @@ class Storage:
                 (session_id, metadata.participantGroupId, metadata.label, metadata.split, audited, _now()),
             )
             canonical = row['canonical_json']
-        return LabSession(session=validate_session(json.loads(canonical)), metadata=metadata)
+        return LabSession(session=_stored(canonical), metadata=metadata)
 
 
 def _check_metadata_shape(metadata: LabMetadata) -> None:

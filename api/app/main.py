@@ -1,14 +1,18 @@
-"""CROCO FastAPI application: health, analysis (C1), saving and lab metadata (C2)."""
+"""CROCO FastAPI application: health, analysis (C1), saving and lab metadata (C2), calibration (C3)."""
 from __future__ import annotations
+
+import sqlite3
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from . import lab_routes, session_routes
+from .calibration import assess, cohort_of
 from .features import extract_features
 from .http_utils import ApiException, read_session
-from .models import AnalysisResult, Features, Flags, HealthResponse, Session
+from .models import AnalysisResult, Features, Flags, HealthResponse, Session, WeightConfig
+from .storage import get_storage
 from .validation import PayloadTooLargeError, SessionValidationError
 
 app = FastAPI(title='CROCO API', version='0.1.0')
@@ -51,8 +55,10 @@ def unconfigured_message(session: Session) -> str:
     return 'No compatible calibration available.'
 
 
-def analyze(session: Session) -> AnalysisResult:
-    """Features plus null config/flags/index until calibration (C3) exists."""
+def analyze(session: Session, config: WeightConfig | None = None) -> AnalysisResult:
+    """Assess with a compatible configuration, else features with null config, flags and index."""
+    if config is not None:
+        return assess(session, config)
     return AnalysisResult(
         sessionId=session.id,
         features=Features(**extract_features(session)),
@@ -71,7 +77,16 @@ def health() -> HealthResponse:
 @app.post('/api/analyze', response_model=AnalysisResult)
 async def analyze_route(request: Request) -> AnalysisResult:
     """Body: Session JSON. Nothing is stored. No human/agent label is accepted."""
-    return analyze(await read_session(request))
+    session = await read_session(request)
+    cohort = cohort_of(session)
+    if cohort is None:
+        return analyze(session)
+    try:
+        config = get_storage().active_config(cohort.protocolId, cohort.inputMode, cohort.width, cohort.height)
+    except sqlite3.Error:
+        result = analyze(session)
+        return result.model_copy(update={'message': 'Calibration storage is unavailable. Features are shown without an index.'})
+    return analyze(session, config)
 
 
 app.include_router(session_routes.router)

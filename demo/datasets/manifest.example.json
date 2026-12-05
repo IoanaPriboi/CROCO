@@ -1,0 +1,22 @@
+{
+  "_note": "Example structure only. Not real data. Real manifests and recordings stay in demo/private/, which Git ignores. Use codes such as p01, never names.",
+  "protocolId": "full-v1",
+  "inputMode": "mouse",
+  "surface": { "width": 600, "height": 360 },
+  "sessions": [
+    { "sessionId": "<uuid from export>", "participantGroupId": "p01", "label": "human", "split": "reference", "auditedVisualOnly": null },
+    { "sessionId": "<uuid from export>", "participantGroupId": "p02", "label": "human", "split": "reference", "auditedVisualOnly": null },
+    { "sessionId": "<uuid from export>", "participantGroupId": "p03", "label": "human", "split": "weighting", "auditedVisualOnly": null },
+    { "sessionId": "<uuid from export>", "participantGroupId": "p04", "label": "human", "split": "weighting", "auditedVisualOnly": null },
+    { "sessionId": "<uuid from export>", "participantGroupId": "agent-normal-run-1", "label": "agentNormal", "split": "weighting", "auditedVisualOnly": true },
+    { "sessionId": "<uuid from export>", "participantGroupId": "agent-normal-run-1", "label": "agentNormal", "split": "weighting", "auditedVisualOnly": true },
+    { "sessionId": "<uuid from export>", "participantGroupId": "agent-informed-run-1", "label": "agentInformed", "split": "weighting", "auditedVisualOnly": true },
+    { "sessionId": "<uuid from export>", "participantGroupId": "agent-informed-run-1", "label": "agentInformed", "split": "weighting", "auditedVisualOnly": true },
+    { "sessionId": "<uuid from export>", "participantGroupId": "p05", "label": "human", "split": "evaluation", "auditedVisualOnly": null },
+    { "sessionId": "<uuid from export>", "participantGroupId": "p06", "label": "human", "split": "evaluation", "auditedVisualOnly": null },
+    { "sessionId": "<uuid from export>", "participantGroupId": "agent-normal-run-2", "label": "agentNormal", "split": "evaluation", "auditedVisualOnly": true },
+    { "sessionId": "<uuid from export>", "participantGroupId": "agent-normal-run-2", "label": "agentNormal", "split": "evaluation", "auditedVisualOnly": true },
+    { "sessionId": "<uuid from export>", "participantGroupId": "agent-informed-run-2", "label": "agentInformed", "split": "evaluation", "auditedVisualOnly": true },
+    { "sessionId": "<uuid from export>", "participantGroupId": "agent-informed-run-2", "label": "agentInformed", "split": "evaluation", "auditedVisualOnly": true }
+  ]
+}

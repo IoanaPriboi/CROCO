@@ -180,3 +180,67 @@ Verified on 2026-12-05 with a temporary database: first upload 200, repeat 200, 
 ### Backup
 
 Stop the server and copy the SQLite file. Keep copies outside the repository; they contain participant recordings.
+
+## Rules, weights and evaluation (C3)
+
+Formulas are in `contracts/features.md` and implemented only in `api/app/calibration.py`.
+
+### Order of work
+
+1. Upload sessions (`PUT /api/sessions/{id}`) and label them (`PATCH /api/lab/sessions/{id}`). Keep one person in one split.
+2. `POST /api/lab/recalibrate` with `phase: "baseline"`: reference humans plus human and agentNormal weighting sessions.
+3. `POST /api/lab/recalibrate` with `phase: "adapted"`: the same reference and the same human and agentNormal weighting sessions, plus agentInformed weighting sessions. It reuses the baseline rules; nothing is refit.
+4. `POST /api/lab/evaluate` once for each configuration version, with the same evaluation session ids.
+
+Freeze the configurations before looking at evaluation results. Do not recalibrate after seeing them.
+
+### Minimum data
+
+| Set | Needs |
+|---|---|
+| reference | complete sessions with all three features from at least 2 different people; humans only |
+| weighting, baseline | at least 2 different people and 2 agentNormal sessions |
+| weighting, adapted | the baseline sessions plus at least 2 agentInformed sessions |
+| evaluation, baseline config | at least 2 different people and 2 agentNormal sessions |
+| evaluation, adapted config | the same plus at least 2 agentInformed sessions |
+
+Only complete sessions with all three features, one surface size and the same protocol, input mode and surface as the configuration count. Other sessions are excluded, never treated as flagged. When too few remain, the API answers 422 `insufficient-data` and lists every excluded session with the reason, for example `w-n2: Missing features: drawSpeedCV (insufficient-tree1-samples).`
+
+### Guards
+
+| Situation | Response |
+|---|---|
+| Session id starts with `synthetic-` | 422 `synthetic-session` |
+| Unknown id | 404 `not-found` |
+| Session has no lab metadata | 422 `missing-metadata` |
+| Same id twice in one request | 422 `duplicate-ids` |
+| Session in the wrong split, or an evaluation id used for fitting | 409 `wrong-split` |
+| Same session or person in reference and weighting | 409 `split-overlap` or `split-conflict` |
+| Agent in reference | 422 `agent-in-reference` |
+| Adapted without a matching baseline | 422 `no-matching-baseline` |
+| Unknown configuration version | 404 `not-found` |
+| Metadata changes after a configuration used the session | 409 `metadata-locked` |
+
+Configurations are immutable and keep their source session ids. `/api/analyze` uses the most recent configuration for exactly the session's protocol, input mode and surface size; otherwise `configVersion` and `index` stay null. `/api/lab/evaluate` always uses the version in the request.
+
+The index is the sum of weights of flagged features. It is not a probability and has no human or bot threshold. When every weight is 0 the index is 0 with the message `No separating evidence in this configuration.`
+
+### Manual check
+
+Verified on 2026-12-05 against a running server with a temporary database and 14 unit-test sessions (not recordings): adapted before baseline 422, baseline 200, adapted 200, both evaluations 200, analyze switched to the latest configuration, an evaluation request including a weighting session 409, PATCH of a used reference session 409, and evaluation of the baseline version still worked after a server restart.
+
+Baseline response (shortened):
+
+```json
+{"version":"baseline-20261205T153002Z-257069","weights":{"drawSpeedCV":0.3333333333333333,"treeSpeedChange":0.3333333333333333,"trackingError":0.3333333333333333},"counts":{"drawSpeedCV":{"humanFlagged":0,"humanValid":2,"normalFlagged":2,"normalValid":2,"informedFlagged":0,"informedValid":0}}}
+```
+
+Adapted response (shortened). The unit-test informed agent stays inside the human range for drawing, so those two weights fall to half:
+
+```json
+{"version":"adapted-20261205T153003Z-d94bfb","weights":{"drawSpeedCV":0.16666666666666666,"treeSpeedChange":0.16666666666666666,"trackingError":0.3333333333333333}}
+```
+
+### Dataset manifest
+
+`demo/datasets/manifest.example.json` shows the structure for assigning real sessions. Keep the real manifest and exports in `demo/private/`.
