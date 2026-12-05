@@ -6,16 +6,19 @@ Direcție aleasă de Ioana: două elemente complementare, cu aceeași personalit
 
 | Element | Fișier | Utilizare |
 |---|---|---|
-| Logo cu ochi organic și pupilă-cip | `web/src/assets/croco-wordmark-v1.png` | Antet, navigare și ecranele de probe; dimensiune discretă și poziție stabilă |
+| Logo cu ochi organic și pupilă pătrată albastră | `web/src/assets/croco-wordmark-v1.png` | Antet, navigare și ecranele de probe; dimensiune discretă și poziție stabilă |
 | Crocodil hibrid, organic și robotic | `web/src/assets/croco-mascot-v1.png` | Ecranul de început; ulterior tranziții și rezultate, în afara zonei de măsurare |
 
 Ambele imagini sunt PNG raster, nu SVG. Fișierele alese sunt copiate fără modificări din imaginile furnizate de utilizatoare. Nu folosim filtre CSS care le recolorează, nu deformăm proporțiile și nu adăugăm un fundal negru; imaginile au transparență reală. Nu recreăm mascota ca emoji.
+
+Corecție Ioana: logo-ul cu scris folosește pătratul albastru simplu din al doilea O, nu varianta cu pini de cip. Fișierul a fost înlocuit cu imaginea corectă.
 
 ## Aspect și atmosferă
 
 - Verde viu pentru partea organică, albastru pentru accentul digital și piersică pentru căldură. Contururi verde închis, fundaluri luminoase și contrast bun.
 - Colțuri ușor diferite, contururi ferme și umbre scurte fără blur, inspirate din desenul crocodilului. Imperfecțiunea este vizuală, nu afectează poziția controalelor sau lizibilitatea.
-- O singură ilustrație principală pe ecran. Logo-ul mic din antet identifică aplicația, mascota mare însoțește începutul; evităm repetarea ei pe fiecare card.
+- O singură ilustrație principală pe ecran. Logo-ul mic din antet identifică aplicația, mascota însoțește începutul; evităm repetarea ei pe fiecare card.
+- Ecranul de început trebuie să pară o aplicație, nu un slide de prezentare. Folosim o singură coloană centrată: mascota fără panou, titlu, o propoziție și acțiunea principală. Explicațiile, activitățile planificate și acronimul stau în secțiunea extensibilă. Fără listă numerotată de promovare, etichete decorative sau card mare cu starea integrării.
 - Textele rămân clare, în engleză, conform STIL.md. Nu sugerăm că desenul trebuie să fie tremurat sau imperfect pentru a trece testul.
 - Font de interfață: Trebuchet MS, cu Segoe UI/Arial ca fallback local. Titluri rotunjite, ferme; textul lung păstrează o dimensiune lizibilă. Nu încărcăm fonturi externe pentru această versiune.
 
@@ -43,4 +46,4 @@ Definite de A în `web/src/styles/app.css`, disponibile pentru B fără schimbar
 
 ## Stare actuală
 
-Aplicat pe ecranul A0: logo în antet, mascotă principală, paletă și forme comune, prezentare a activităților planificate. Start rămâne dezactivat până la integrarea B1. Utilizarea mascotei în tranziții/rezultate se aplică atunci când acele ecrane sunt implementate; nu este un modul de joc deja livrat.
+Aplicat pe ecranul A0: logo corect în antet, mascotă centrală, titlu, text scurt și buton Start. Disponibilitatea este explicată printr-o singură notă sub buton; detaliile sunt în About this prototype. Start rămâne dezactivat până la integrarea B1. Utilizarea mascotei în tranziții/rezultate se aplică atunci când acele ecrane sunt implementate; nu este un modul de joc deja livrat.

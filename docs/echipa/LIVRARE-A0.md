@@ -8,7 +8,7 @@
 - Comenzi dev, test, typecheck, build și preview. Vitest folosește jsdom, Testing Library și cleanup după fiecare test.
 - Ajv 2020-12 + ajv-formats disponibile pentru validatorul Anei; importul JSON din contracts este verificat.
 - Reexportul `web/src/contracts.ts` și două funcții pure în `web/src/screens/flow.ts`: `trialsForProtocol(protocolId)` și `nextTrial(protocolId,current,outcome)`.
-- Ecran CROCO în engleză, cu starea `Drawing module pending integration`. Start session este dezactivat până la B1; nu se colectează date.
+- Ecran CROCO în engleză, cu starea `Challenges are not available in this preview yet.` Start session este dezactivat până la B1; nu se colectează date.
 - Dev server pe 127.0.0.1:5173, strictPort, proxy /api către 127.0.0.1:8000. Nu sunt necesare fișiere .env.
 
 ## Verificări efectuate
@@ -21,6 +21,8 @@
 ## Completare: identitatea vizuală aprobată
 
 Cele două imagini selectate de Ioana sunt în `web/src/assets/`: logo-ul cu ochi pentru antet și crocodilul hibrid pentru intro. Paleta, formele, proprietatea fișierelor și utilizarea lor în ecranele viitoare sunt documentate în [IDENTITATE-VIZUALA](../IDENTITATE-VIZUALA.md). Contractele și comportamentul A0 rămân aceleași; nu este necesară nicio dependență nouă.
+
+Revizuire după feedback: logo-ul cu scris are pupilă pătrată simplă. Intro-ul este compact, pe o singură coloană, cu o acțiune principală și detalii extensibile. Panoul de prezentare și lista numerotată au fost eliminate.
 
 După aplicarea identității: 18 teste, typecheck și build trecute; Chrome verificat la 1365px, 760px, 390px și 320px, cu imagini încărcate în proporțiile originale, fără overflow, erori JavaScript sau cereri externe. Navigarea la explicații din tastatură funcționează. Criterii susținute: UX, originalitate vizuală și prezentare, cu layout funcțional pe desktop și mobil.
 
