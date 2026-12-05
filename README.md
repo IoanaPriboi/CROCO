@@ -8,7 +8,7 @@
 
 Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oameni și ale unui agent care vede doar ecranul; explorăm cum se schimbă utilitatea probelor când agentul învață strategia.
 
-**Stare actuală: A2 verificat și validat de Ioana pentru publicare.** A2 integrează B2 de la Ana: copac 1, punct timp de 20 de secunde, copac 2, rezultate cu suprapunere și replay separat. Poți exporta sesiunea și importa o comparație fără să pierzi originalul. Stop păstrează o sesiune incompletă, iar o probă invalidată oferă Retry. Datele rămân în memoria browserului; exportă înainte de închiderea paginii. Analiza numerică și celelalte probe nu sunt încă integrate. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. [Predarea A2 și verificările](docs/echipa/LIVRARE-A2.md), [versiunea A1](docs/echipa/LIVRARE-A1.md).
+**Stare actuală: A2 publicat (`80bca3f`), A3 implementat local pentru validarea Ioanei înainte de push.** A3 adaugă textul static, loading-ul cu X și backendul Gabrielei pentru analiză și salvare. Rezultatele păstrează suprapunerea, replay-ul și comparația importată. Datele rămân în memorie până la export sau salvare explicită pe server; analiza singură nu le salvează. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. [Predarea A3](docs/echipa/LIVRARE-A3.md), [versiunea A2](docs/echipa/LIVRARE-A2.md).
 
 ## Începe aici
 
@@ -38,7 +38,7 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 - [Regulile comune de stil pentru texte](docs/STIL.md)
 - [Identitatea vizuală: logo, mascotă și utilizarea lor](docs/IDENTITATE-VIZUALA.md)
 
-Traseul complet urmărit: camera opțională -> copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. A2 folosește `mvp-v1`: copac 1 -> punct -> copac 2 -> rezultate locale. A1 publicat folosește `draw-v1`, cu un singur copac. Ambele funcționează fără cameră sau scor.
+Traseul A3 (`full-v1`): copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Camera rămâne extensie opțională ulterioară. Importurile `draw-v1` și `mvp-v1` rămân utilizabile. Nu există un verdict human/AI; fără calibrare compatibilă, backendul întoarce indicatorii disponibili și index null.
 
 Rezultatele sunt experimentale: răbdarea, desenul sau privirea nu dovedesc singure că participantul este om. Nu prezentăm un scor drept probabilitate validată și nu pretindem accesibilitate universală.
 
@@ -52,7 +52,7 @@ npm ci
 npm run dev
 ```
 
-Deschide http://127.0.0.1:5173. Portul este fix: dacă este ocupat, Vite raportează eroare în loc să aleagă altul. Oprește serverul propriu cu Ctrl+C. Nu sunt necesare chei, cameră, backend sau fișiere .env pentru A1/A2.
+Deschide http://127.0.0.1:5173. Portul este fix: dacă este ocupat, Vite raportează eroare în loc să aleagă altul. Oprește serverul propriu cu Ctrl+C. Traseul și exportul funcționează fără chei, cameră sau backend. Analiza și salvarea cer backendul pornit separat.
 
 Comenzi de verificare, din `web/`:
 
@@ -62,7 +62,22 @@ npm run typecheck
 npm run build
 ```
 
-`npm run test` pornește modul watch. Build include typecheck și produce `web/dist/`; `npm run preview` servește buildul pe portul 4173. Proxy-ul `/api` către `http://127.0.0.1:8000` este configurat pentru **serverul de dezvoltare**. Backendul se pornește separat conform runbook-ului C la integrarea A3; A1/A2 funcționează fără el.
+`npm run test` pornește modul watch. Build include typecheck și produce `web/dist/`; `npm run preview` servește buildul pe portul 4173. Proxy-ul `/api` către `http://127.0.0.1:8000` este configurat pentru **serverul de dezvoltare**. Pentru demo-ul A3 folosiți `npm run dev`, împreună cu backendul.
+
+## Pornirea backendului
+
+Într-un al doilea terminal, din rădăcina repository-ului (PowerShell):
+
+```powershell
+python -m venv api/.venv
+api/.venv/Scripts/python.exe -m pip install -e "./api[dev]"
+cd api
+.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Instalarea se face o dată. La reluare sunt suficiente `cd api` și comanda uvicorn. Configurarea completă, inclusiv comenzile pentru alte sisteme, este în [runbook-ul Gabrielei](docs/backend-runbook.md). Verificarea backendului: din `api/`, `.venv/Scripts/python.exe -m pytest -q`. Integrarea A3 a fost verificată și pe Python 3.14.3.
+
+La rezultate, analiza pornește automat. `Save to server` salvează explicit în SQLite (`api/data/croco.sqlite3`, ignorat de Git); nu este necesar token operator. Pentru un server oprit, păstrați exportul și folosiți `Retry analysis` după pornire. Laboratorul cu etichetare și ponderi este A4.
 
 **Pentru Ana și Gabi:** vedeți [livrarea A0](docs/echipa/LIVRARE-A0.md). Salvați lucrul propriu, preluați main și continuați taskurile din propriul START. `web/src/contracts.ts` reexportă tipurile existente; nu creați alte declarații Session sau alt proiect frontend.
 

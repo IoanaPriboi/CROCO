@@ -89,16 +89,19 @@ retry/stop/import and run the build; do not modify B's probes.
 
 ## A3 - text, loading și API
 
+**Implementat local:** vezi [LIVRARE-A3](LIVRARE-A3.md). Integrarea backendului este locală; publicarea urmează după validarea Ioanei.
+
 **Depinde de:** A2; C1/C2 pentru server. Text/loading pot fi construite independent.
 
 **Fișiere:** `screens/Text.tsx`, `screens/Loading.tsx`, `screens/Loading.test.tsx`, `api/client.ts`, `api/client.test.ts`, App/flow/results.
 
-- [ ] Adaugă full-v1. Textul `CROCO8` are 32px, contrast bun, distorsiune ușoară statică. Submit acceptă orice input nevid după trim. Loghează numai metadatele contractului, niciodată caracterele introduse. Paste permis.
-- [ ] Loading: cerc, X de la început, timeout 12000ms, o singură funcție protejată de finalizare. Loghează loadingClose SAU loadingTimeout + un trialEnd. Respectă reduced-motion și regulile pentru tab ascuns din contract.
-- [ ] Teste cu fake timers: X imediat; timeout; click+timeout simultan -> un callback; după unmount nu apare callback. Verifică manual revenirea din tab ascuns.
-- [ ] client.ts exportă `analyzeSession(session: Session): Promise<AnalysisResult>` și `saveSession(session: Session): Promise<SaveResponse>`. Folosește endpointurile relative din contract, fără token operator pentru upload normal.
-- [ ] Afișează valori reale sau motivul null, fără procent de umanitate. La eroare păstrează Session și arată Retry/Export. Un răspuns întârziat al unei sesiuni vechi nu înlocuiește rezultatul sesiunii noi.
-- [ ] Teste client pentru 200/409/422 și server indisponibil. Verifică full-v1 cu server oprit/pornit. Rulează test/build, predă separat de commitul C.
+- [x] Adaugă full-v1. Textul `CROCO8` are 32px, contrast bun, distorsiune ușoară statică. Submit acceptă orice input nevid după trim. Loghează numai metadatele contractului, niciodată caracterele introduse. Paste permis.
+- [x] Loading: cerc, X de la început, timeout 12000ms, o singură funcție protejată de finalizare. Loghează loadingClose SAU loadingTimeout + un trialEnd. Respectă reduced-motion și regulile pentru tab ascuns din contract.
+- [x] Teste cu fake timers: X imediat; timeout; click+timeout simultan -> un callback; după unmount nu apare callback. Revenirea din tab ascuns este acoperită de testul cu ceas controlat; în Chrome a fost verificat și ciclul suspend/resume.
+- [x] client.ts exportă `analyzeSession(session: Session): Promise<AnalysisResult>` și `saveSession(session: Session): Promise<SaveResponse>`. Folosește endpointurile relative din contract, fără token operator pentru upload normal.
+- [x] Afișează valori reale sau motivul null, fără procent de umanitate. La eroare păstrează Session și arată Retry/Export. Un răspuns întârziat al unei sesiuni vechi nu înlocuiește rezultatul sesiunii noi.
+- [x] Teste client pentru 200/409/422 și server indisponibil. Verifică full-v1 cu server oprit/pornit. Rulează test/build. Verificările tehnice sunt încheiate; vezi LIVRARE-A3.
+- [ ] Ioana validează A3 în aplicație înainte de publicare. Predă schimbările A separat de commitul C și publică numai versiunea validată.
 
 ```text
 Implement A3 from my role file. Use the fixed text/loading event contract and

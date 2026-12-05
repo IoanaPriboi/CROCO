@@ -9,7 +9,7 @@ import { createLiveRecorder } from './screens/session';
 type View = { kind: 'start' } | { kind: 'tree'; recorder: Recorder } |
   { kind: 'results'; session: Session; imported: boolean; version: number };
 
-export default function App({ protocol = 'mvp-v1' }: { protocol?: 'draw-v1' | 'mvp-v1' }) {
+export default function App({ protocol = 'full-v1' }: { protocol?: 'draw-v1' | 'mvp-v1' | 'full-v1' }) {
   const [view, setView] = useState<View>({ kind: 'start' });
   const main = useRef<HTMLElement>(null);
   const version = useRef(0);

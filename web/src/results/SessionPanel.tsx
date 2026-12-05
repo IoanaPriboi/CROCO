@@ -4,6 +4,7 @@ import { exportSession } from '../capture/io';
 import { drawingAttempt, drawingStrokes } from './drawing';
 import { Replay } from './Replay';
 import { TreeOverlay } from './TreeOverlay';
+import { AnalysisPanel } from './AnalysisPanel';
 
 export function SessionPanel({ session, imported, exportLabel = 'Export session' }: {
   session: Session; imported: boolean; exportLabel?: string;
@@ -40,7 +41,7 @@ export function SessionPanel({ session, imported, exportLabel = 'Export session'
     <div className="session-actions"><button className="button" type="button" onClick={download}>{exportLabel}</button></div>
     {error && <p role="alert" className="error-message">{error}</p>}
     <p className="result-note">Export to keep a copy before closing this page.</p>
-    <p className="result-note">Numerical analysis unavailable</p>
+    <AnalysisPanel session={session} />
     <details className="session-details">
       <summary>Session details and events</summary>
       <dl><dt>Session ID</dt><dd>{session.id}</dd><dt>Protocol</dt><dd>{session.protocolId}</dd><dt>Input</dt><dd>{inputLabel}</dd><dt>Status</dt><dd>{session.status}</dd></dl>

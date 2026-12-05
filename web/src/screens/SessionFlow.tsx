@@ -3,6 +3,8 @@ import type { Recorder, RecordEvent, Session, Surface, TrialId } from '../contra
 import { nextTrial } from './flow';
 import { Tree } from './Tree';
 import { Tracking } from './Tracking';
+import { Text } from './Text';
+import { Loading } from './Loading';
 
 export function SessionFlow({ recorder, onFinish }: { recorder: Recorder; onFinish: (session: Session) => void }) {
   const [meta] = useState(() => recorder.snapshot('running'));
@@ -33,7 +35,9 @@ export function SessionFlow({ recorder, onFinish }: { recorder: Recorder; onFini
   }
   const props = { recorder, challengeSeed: meta.challengeSeed, onAdvance: advance, onFinish, onEvent, fits };
   return <div ref={frame} className="run-frame" style={{ maxWidth: surface?.width }}>
-    {trial === 'tracking' ? <Tracking key={trial} {...props} />
+    {trial === 'text' ? <Text key={trial} {...props} fits />
+      : trial === 'loading' ? <Loading key={trial} {...props} fits />
+      : trial === 'tracking' ? <Tracking key={trial} {...props} />
       : <Tree key={trial} {...props} trialId={trial === 'tree2' ? 'tree2' : 'tree1'} />}
   </div>;
 }

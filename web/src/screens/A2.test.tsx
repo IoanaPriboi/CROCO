@@ -49,9 +49,9 @@ function file(value: unknown) {
 }
 function lastExport(): Session { return vi.mocked(exportSession).mock.calls.at(-1)![0]; }
 
-it('runs all three probes, hides tree1 during tree2, and exports one valid mvp-v1 sequence', () => {
+it.each(['mvp-v1', 'full-v1'] as const)('runs %s in order, hides tree1 during tree2, and exports a valid sequence', protocol => {
   const frames = rafClock();
-  render(<StrictMode><App /></StrictMode>);
+  render(<StrictMode><App protocol={protocol} /></StrictMode>);
   click('Start session');
   expect(screen.queryByRole('img', { name: 'Tracking area with a moving dot' })).toBeNull();
   tree(50);
@@ -64,14 +64,19 @@ it('runs all three probes, hides tree1 during tree2, and exports one valid mvp-v
   expect(screen.getByRole('heading', { name: 'Draw a tree.' })).toBeVisible();
   expect(document.querySelector('svg')).toBeNull();
   tree(200);
+  if (protocol === 'full-v1') {
+    fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: 'private-test-answer' }, inputType: 'insertFromPaste' });
+    click('Submit'); click('Close');
+  }
   expect(screen.getByRole('img', { name: 'Overlaid trees' })).toBeVisible();
   expect(document.querySelectorAll('svg polyline')).toHaveLength(2);
   click('Export session');
   const session = parseSession(serializeSession(lastExport()));
-  expect(session.protocolId).toBe('mvp-v1');
+  expect(session.protocolId).toBe(protocol);
   expect(session.status).toBe('complete');
-  expect(session.events.filter(e => e.kind === 'trialStart').map(e => e.trialId)).toEqual(['tree1', 'tracking', 'tree2']);
-  expect(session.events.filter(e => e.kind === 'trialEnd')).toHaveLength(3);
+  expect(session.events.filter(e => e.kind === 'trialStart').map(e => e.trialId)).toEqual(protocol === 'mvp-v1' ? ['tree1', 'tracking', 'tree2'] : ['tree1', 'tracking', 'tree2', 'text', 'loading']);
+  expect(session.events.filter(e => e.kind === 'trialEnd')).toHaveLength(protocol === 'mvp-v1' ? 3 : 5);
+  expect(JSON.stringify(session)).not.toContain('private-test-answer');
   expect(session.events.filter(e => e.kind === 'targetJump').map(e => e.data?.jumpIndex)).toEqual([1, 2]);
   click('Tree 1'); click('Play');
   click('Tree 2');
@@ -80,8 +85,8 @@ it('runs all three probes, hides tree1 during tree2, and exports one valid mvp-v
 });
 
 it('retries hidden tracking and stops without losing the completed first tree', () => {
-  rafClock();
-  render(<App />); click('Start session'); tree(50); click('Start tracking');
+  const frames = rafClock();
+  render(<App protocol="mvp-v1" />); click('Start session'); tree(50); click('Start tracking');
   act(() => vi.advanceTimersByTime(64));
   const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
   fireEvent(document, new Event('visibilitychange'));
@@ -95,7 +100,7 @@ it('retries hidden tracking and stops without losing the completed first tree', 
   expect(session.events.filter(e => e.trialId === 'tracking' && e.kind === 'trialStart').map(e => e.attempt)).toEqual([1, 2]);
   expect(session.events.at(-1)?.data?.reason).toBe('session-stopped');
   expect(screen.getByRole('img', { name: 'Recorded tree' })).toBeVisible();
-  expect(vi.getTimerCount()).toBe(0);
+  expect(frames.size).toBe(0);
 });
 
 it('keeps an imported comparison separate and retains both sessions after a rejected import', async () => {
