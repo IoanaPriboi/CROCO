@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 from fastapi import Request
+from starlette.concurrency import run_in_threadpool
 
 from .models import Session
-from .validation import MAX_BODY_BYTES, PayloadTooLargeError, parse_json_bytes, validate_session
+from .validation import MAX_BODY_BYTES, PayloadTooLargeError, validate_session_bytes
 
 
 class ApiException(Exception):
@@ -27,4 +28,5 @@ async def read_session(request: Request) -> Session:
         body.extend(chunk)
         if len(body) > MAX_BODY_BYTES:
             raise PayloadTooLargeError('payload-too-large', 'The session is larger than 5 MiB.')
-    return validate_session(parse_json_bytes(bytes(body)))
+    # Off the event loop, so a long validation does not stall health checks or other requests.
+    return await run_in_threadpool(validate_session_bytes, bytes(body))

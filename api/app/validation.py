@@ -7,9 +7,12 @@ Three layers, all required:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
+import threading
+from collections import OrderedDict
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -153,3 +156,46 @@ def validate_session(value: Any) -> Session:
         raise SessionValidationError('schema', f'Invalid session at {where}: {first["msg"]}') from None
     _check_lifecycle(session)
     return session
+
+
+# The app sends the same session body to /api/analyze, /api/drawing-analysis
+# and PUT /api/sessions. JSON Schema validation dominates their cost (about
+# 1.5 s for 3400 events), so a byte-identical body is validated once.
+# Session models are frozen; only successful results are kept.
+VALIDATED_CACHE_SIZE = 16
+_validated: 'OrderedDict[str, Session]' = OrderedDict()
+_validated_guard = threading.Lock()
+_in_progress: dict[str, threading.Lock] = {}
+
+
+def validate_session_bytes(raw: bytes) -> Session:
+    """parse_json_bytes + validate_session, reusing the result for identical bytes."""
+    key = hashlib.sha256(raw).hexdigest()
+    with _validated_guard:
+        cached = _validated.get(key)
+        if cached is not None:
+            _validated.move_to_end(key)
+            return cached
+        lock = _in_progress.setdefault(key, threading.Lock())
+    with lock:  # concurrent requests with the same body wait for one validation
+        with _validated_guard:
+            cached = _validated.get(key)
+        if cached is not None:
+            return cached
+        try:
+            session = validate_session(parse_json_bytes(raw))
+        except BaseException:
+            with _validated_guard:
+                _in_progress.pop(key, None)
+            raise
+        with _validated_guard:
+            _validated[key] = session
+            while len(_validated) > VALIDATED_CACHE_SIZE:
+                _validated.popitem(last=False)
+            _in_progress.pop(key, None)
+        return session
+
+
+def clear_validated_cache() -> None:
+    with _validated_guard:
+        _validated.clear()

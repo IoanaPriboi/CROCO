@@ -180,7 +180,13 @@ Verified on 2026-12-05 with a temporary database: first upload 200, repeat 200, 
 
 ### Backup
 
-Stop the server and copy the SQLite file. Keep copies outside the repository; they contain participant recordings.
+From `api/`, while the server runs:
+
+```bash
+.venv/Scripts/python.exe scripts/collect.py backup
+```
+
+It uses the SQLite backup API and writes `demo/private/backups/croco-<UTC time>.sqlite3`. Copies contain participant recordings: keep them in `demo/private/` or on a private drive, never in Git.
 
 ## Rules, weights and evaluation (C3)
 
@@ -245,3 +251,44 @@ Adapted response (shortened). The unit-test informed agent stays inside the huma
 ### Dataset manifest
 
 `demo/datasets/manifest.example.json` shows the structure for assigning real sessions. Keep the real manifest and exports in `demo/private/`.
+
+## Data collection (C4)
+
+### Setup
+
+1. Pull `main` and restart the backend after any change in `contracts/`. The live protocol is `full-v2`; do not mix it with `full-v1` sessions.
+2. Start the backend with `CROCO_OPERATOR_TOKEN` set and the frontend with `npm run dev` in `web/`. Sessions go to `api/data/croco.sqlite3`.
+3. Use a mouse, a maximized browser window and 100% zoom on every laptop. Do not resize the window between participants.
+4. Make one probe session on each laptop, export it to `demo/private/probe/` and run `check` on that folder. Every laptop must report the same cohort, for example `full-v2, mouse, 840x504`. A laptop with a different surface size cannot contribute to the same calibration. Probe sessions are never labeled or used.
+5. Fix the person codes and splits in `demo/private/participants-plan.csv` before the first participant. Codes carry the collector prefix so two people never share a code: Ioana `I_H01`, `I_H02`...; Ana `A_H01`...; Gabi `G_H01`.... Every collector may collect for all three splits; the split is tracked in the plan, not in the code.
+
+### For each participant
+
+1. The participant completes the session alone.
+2. The operator selects Export JSON and stores the file as `demo/private/exports/humans/<code>_S<n>.json`, for example `I_H01_S1.json`.
+3. On the collection laptop, also select Save to server. Exports from other laptops are uploaded later with `upload`.
+4. In CROCO Lab, enter the code in Participant or run group, choose label `human` and the planned split.
+
+An incomplete session is kept and stays incomplete. If a person repeats the session, the new session keeps the same code and split and only the file number changes (`I_H01_S2.json`). A person who repeats on another laptop keeps their first code; note the laptop change in the plan.
+
+### Agent runs
+
+Ana runs the agent on `full-v2` following `docs/agent-protocol.md` and hands over each export with its manifest. Store them in `demo/private/exports/agent/` and `demo/private/manifests/`. Set `auditedVisualOnly: true` in Lab only when the manifest audit shows screenshots and mouse or keyboard only. The planned runs are in `demo/private/agent-plan.csv`.
+
+### Commands
+
+From `api/`:
+
+```bash
+.venv/Scripts/python.exe scripts/collect.py check ../demo/private/exports
+.venv/Scripts/python.exe scripts/collect.py upload ../demo/private/exports
+.venv/Scripts/python.exe scripts/collect.py backup
+```
+
+`check` validates every `.json` file, prints the three features, whether the session can enter calibration (and why not), its cohort, duplicate ids and a warning when usable sessions belong to different cohorts. It changes nothing.
+
+`upload` runs `check`, then sends each valid file with `PUT /api/sessions/{id}`, the same request as Save to server. A repeated file is accepted again; a different file with an existing id is reported as 409 and not overwritten. It sets no lab metadata.
+
+### Freeze
+
+When collection ends: run `backup`, then in Lab create the baseline, then the adapted configuration, then evaluate both once with the same evaluation sessions. Do not change metadata or recalibrate after seeing evaluation results.
