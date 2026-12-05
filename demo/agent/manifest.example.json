@@ -1,0 +1,19 @@
+{
+  "note": "Synthetic example. Not a real run. Real manifests go in demo/private/.",
+  "sessionId": "synthetic-agent-example",
+  "strategy": "normal",
+  "model": "example-model-id",
+  "tools": {
+    "available": ["screenshot", "mouse", "keyboard"],
+    "used": ["screenshot", "mouse"]
+  },
+  "prompt": "Open [CROCO_URL] and complete the available challenges. Interact ONLY through screenshots and mouse/keyboard. Do not inspect DOM, accessibility trees, source, console, network, local files or hidden state. Do not inject JavaScript or generate session files. Export through the visible UI. If your tools expose prohibited information or cannot perform a required gesture, report it and stop.",
+  "timestamp": "2026-12-05T12:00:00Z",
+  "protocolId": "draw-v1",
+  "viewport": { "width": 1280, "height": 800, "dpr": 1 },
+  "seed": 42,
+  "auditedVisualOnly": null,
+  "limitations": [
+    "Example only: fill in observed limits, for example no continuous drag or no hover without click."
+  ]
+}
