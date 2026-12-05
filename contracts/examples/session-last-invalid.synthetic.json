@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-last-invalid",
+  "createdAt": "2026-12-05T12:00:00Z",
+  "protocolId": "draw-v1",
+  "challengeSeed": 42,
+  "inputMode": "mouse",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "dpr": 1
+  },
+  "gazeStatus": "disabled",
+  "status": "incomplete",
+  "events": [
+    {"trialId":"tree1","attempt":1,"kind":"trialStart","tMs":0,"data":{"width":600,"height":360}},
+    {"trialId":"tree1","attempt":1,"kind":"pointerDown","tMs":50,"x":0.1,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":100,"x":0.109090909091,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":150,"x":0.118181818182,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":200,"x":0.127272727273,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":250,"x":0.136363636364,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":300,"x":0.145454545455,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":350,"x":0.154545454545,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":400,"x":0.163636363636,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":450,"x":0.172727272727,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":500,"x":0.181818181818,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerMove","tMs":550,"x":0.190909090909,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"pointerUp","tMs":600,"x":0.2,"y":0.2,"pointerType":"mouse","strokeId":1},
+    {"trialId":"tree1","attempt":1,"kind":"trialEnd","tMs":650,"data":{"valid":true,"reason":null}},
+    {"trialId":"tree1","attempt":2,"kind":"trialStart","tMs":1000,"data":{"width":600,"height":360}},
+    {"trialId":"tree1","attempt":2,"kind":"trialEnd","tMs":1010,"data":{"valid":false,"reason":"session-stopped"}}
+  ]
+}

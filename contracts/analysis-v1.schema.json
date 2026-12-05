@@ -1,0 +1,128 @@
+{
+  "type": "object",
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "drawSpeedCV": {
+          "$ref": "#/$defs/FeatureValue"
+        },
+        "treeSpeedChange": {
+          "$ref": "#/$defs/FeatureValue"
+        },
+        "trackingError": {
+          "$ref": "#/$defs/FeatureValue"
+        }
+      },
+      "required": [
+        "drawSpeedCV",
+        "treeSpeedChange",
+        "trackingError"
+      ],
+      "additionalProperties": false
+    },
+    "configVersion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "flags": {
+      "type": "object",
+      "properties": {
+        "drawSpeedCV": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "treeSpeedChange": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "trackingError": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "drawSpeedCV",
+        "treeSpeedChange",
+        "trackingError"
+      ],
+      "additionalProperties": false
+    },
+    "index": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "sessionId",
+    "features",
+    "configVersion",
+    "flags",
+    "index",
+    "message"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CROCO AnalysisResult v1",
+  "$defs": {
+    "FeatureValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "value",
+            "reason"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "null"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "value",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

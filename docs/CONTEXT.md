@@ -26,7 +26,7 @@ React + TypeScript + Vite, Canvas/Pointer Events; Python + FastAPI + SQLite. Fro
 
 Agentul participă prin ecran/mouse/tastatură, într-o sesiune separată. Încercăm o strategie normală și una informată despre probe. Nu generăm artificial înregistrări și nu prezentăm un script cu acces la DOM drept agent vizual.
 
-Indicatori experimentali: variația vitezei la primul copac, schimbarea relativă a vitezei mediane între copaci, eroarea mediană pointer–țintă. Detaliile și schema sunt în secțiunea 3 și sarcinile C ale planului complet.
+Indicatori experimentali: variația vitezei la primul copac, schimbarea relativă a vitezei mediane între copaci, eroarea mediană pointer–țintă. Formulele exacte sunt în [contracts/features.md](../contracts/features.md), iar [contracts/README.md](../contracts/README.md) definește schema, componentele și API-ul. Aceste fișiere sunt sursa tehnică actuală.
 
 Pentru fiecare indicator, `w = max(0, D - F) / 3`, unde D este rata de semnalare a agentului și F rata alarmelor false la oameni. La adaptare, D este media ratelor celor două strategii de agent. Nu renormalizăm ponderile. Folosim seturi reference/weighting/evaluation separate. Gaze, text și loading au pondere zero. Fără date suficiente, afișăm indicatorii disponibili și limitarea, nu o probabilitate inventată.
 

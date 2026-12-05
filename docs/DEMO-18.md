@@ -17,14 +17,14 @@ Bonus numai după acestea: două desene suprapuse, proba cu punctul, o sesiune r
 
 | Țintă | A — interfață / integrare | B — capturare / agent | C — backend / analiză |
 |---|---|---|---|
-| 16:15 | Scaffold unic, contracte/fixtureuri, commit comun | Citește contractul, pregătește recorderul în propriul folder | Modele Python și teste pe schema convenită |
+| Primele 15 minute de implementare | A0: scaffold unic și reexportul tipurilor publicate, commit comun | B0: recorder/validare pe contractul existent | C0: modele Python și teste pe fixtureurile existente |
 | 16:45 | Start → probă → rezultat, conectează canvasul B | Canvas + recorder + export/import, livrează imediat | Health/analyze; indicatori disponibili sau null cu motiv |
 | 17:15 | Redare/overlay dacă există date, funcționează fără server | Punct + a doua probă prin componenta reutilizabilă; verifică anulări | Verifică fixtureurile și sesiunea reală; documentează pornirea |
 | 17:35 | Integrare, probează traseul pe laptopul demo | O încercare de agent dacă instrumentul permite desenul | Integrare API numai dacă nu pune demo-ul în pericol |
 | 17:45 | Înghețare, export de rezervă, repetiție | Verifică export/reimport și proveniența datelor | Pregătește explicația formulei și limitările |
 | 18:00 | Demo funcțional | Explică capturarea și agentul | Explică adaptarea planificată / implementată |
 
-La început, A publică baza comună; B poate pregăti logica recorderului și C modelele independente între timp. După scaffold, toate modulele folosesc același contract. A nu implementează componentele B ca soluție temporară și nu dublează analiza C.
+Contractul comun există în `contracts/`; nu se mai negociază trei formate separate. A publică baza frontend A0; B pregătește B0, C modelele/analiza C0/C1 în paralel. B primește test runnerul prin A0. Dacă orele țintă au trecut, începeți cu această primă livrare și păstrați înghețarea la 17:45, reducând funcțiile. A nu implementează componentele B ca soluție temporară și nu dublează analiza C.
 
 ## Handoff obligatoriu
 

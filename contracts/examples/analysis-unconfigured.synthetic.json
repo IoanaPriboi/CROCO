@@ -1,0 +1,25 @@
+{
+  "sessionId": "synthetic-mvp-complete",
+  "features": {
+    "drawSpeedCV": {
+      "value": 0,
+      "reason": null
+    },
+    "treeSpeedChange": {
+      "value": 0.6666666666666666,
+      "reason": null
+    },
+    "trackingError": {
+      "value": 0,
+      "reason": null
+    }
+  },
+  "configVersion": null,
+  "flags": {
+    "drawSpeedCV": null,
+    "treeSpeedChange": null,
+    "trackingError": null
+  },
+  "index": null,
+  "message": "No compatible calibration available."
+}

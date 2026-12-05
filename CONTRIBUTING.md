@@ -15,12 +15,21 @@ git switch -c codex/ui
 ## Ordinea de start
 
 1. Stabiliți A/B/C și laptopul demo. Citiți propriul START și AGENTS.md.
-2. A construiește scaffoldul și contractele comune, verifică buildul și le integrează pe main.
+2. Contractele comune sunt deja în `contracts/`. A construiește scaffoldul și reexportul de tipuri (A0), verifică buildul și le integrează pe main. Între timp B poate scrie logica independentă B0, iar C poate implementa C0/C1 pe fixtureurile publicate.
 3. B și C își salvează modificările prin commit; apoi `git fetch origin` și `git merge origin/main` pe branchul propriu. Astfel primesc baza comună fără a recrea proiectul.
 4. Fiecare face commit numai cu fișierele sale și publică branchul prin `git push -u origin NUMELE_BRANCHULUI`.
 5. Deschideți PR către main, precizând ce funcționează și ce verificări au fost rulate. A verifică și integrează pe rând. Nu faceți force push.
 
 După integrare, sincronizați cu main înaintea următoarei sarcini. Conflictele în contracte se rezolvă împreună cu A; nu selectați automat „accept all”. Evitați `git add .`; adăugați explicit fișierele rolului vostru, astfel încât exporturile personale și secretele să nu ajungă în commit.
+
+**Comenzi de sincronizare pe branchul propriu, după salvarea lucrului prin commit:**
+
+```bash
+git fetch origin
+git merge origin/main
+```
+
+Nu rulați trei roluri în același folder Git. Fiecare asistent primește promptul START al rolului și un clone separat. La predare folosiți [HANDOFF](docs/echipa/HANDOFF.md); un task „scris” fără verificarea cerută nu este „gata”.
 
 ## Ce nu punem în Git
 

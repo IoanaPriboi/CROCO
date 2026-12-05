@@ -1,0 +1,30 @@
+[
+  {
+    "file": "invalid/coordinate.json",
+    "stage": "schema"
+  },
+  {
+    "file": "invalid/unknown-event.json",
+    "stage": "schema"
+  },
+  {
+    "file": "invalid/participant-label.json",
+    "stage": "schema"
+  },
+  {
+    "file": "invalid/missing-stroke.json",
+    "stage": "schema"
+  },
+  {
+    "file": "invalid/invalid-end-reason.json",
+    "stage": "schema"
+  },
+  {
+    "file": "invalid/out-of-order.json",
+    "stage": "semantic"
+  },
+  {
+    "file": "invalid/false-complete.json",
+    "stage": "semantic"
+  }
+]

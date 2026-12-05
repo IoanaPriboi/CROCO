@@ -24,6 +24,7 @@ __pycache__/
 *.sqlite3
 *.db
 demo/private/
+api/data/
 *.mp4
 *.webm
 *.log

@@ -2,17 +2,24 @@
 
 ## Read first
 
-Read `README.md`, `docs/CONTEXT.md`, `docs/DEMO-18.md`, then the START file for your assigned role in `docs/echipa/`. The current detailed implementation plan is `docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md`. The mentor milestone overrides its timing, not its data contracts. Do not invent missing conversation history.
+Read `README.md`, `docs/CONTEXT.md`, `docs/DEMO-18.md`, then the START file for your assigned role in `docs/echipa/`. Read `contracts/README.md` and `contracts/types.ts` before coding; C also reads `contracts/features.md`. The global plan at `docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md` is an index and schedule; the START files contain the executable steps and copy-ready prompts. The mentor milestone overrides timing, not data contracts. Do not invent missing conversation history.
 
 The team has three people, each with an AI assistant. Do not automatically spawn agents or build another person's module. If no role is assigned, ask which role you own before editing implementation files. Documentation setup alone does not assign a role.
 
 ## File ownership
 
-- A: frontend scaffold/configuration/dependencies, `web/src/App.tsx`, `web/src/contracts.ts`, `web/src/screens/`, `web/src/results/`, `web/src/api/`, `web/src/styles/`, `contracts/`, root project documentation and integration.
+- A: frontend scaffold/configuration/dependencies, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/contracts.ts`, `web/src/screens/`, `web/src/results/`, `web/src/api/`, `web/src/styles/`, `contracts/`, general project documentation and integration.
 - B: `web/src/capture/`, `web/src/probes/`, `web/src/gaze/`, `docs/agent-protocol.md`, `demo/agent/`.
 - C: `api/`, `demo/datasets/`, `docs/backend-runbook.md`.
 
-Do not edit outside your ownership to unblock yourself. Propose the exact interface/dependency change to its owner. A controls frontend manifests and lockfiles. C controls Python dependencies. Use the contracts in section 3 of the plan; A publishes the canonical schema and fixtures before integration. Contract changes require team coordination.
+Each role may update its own START file checkboxes. Do not edit outside your ownership to unblock yourself. Propose the exact interface/dependency change to its owner. A controls frontend manifests and lockfiles. C controls Python dependencies. Canonical types/schemas/fixtures already exist in `contracts/`; do not recreate or copy them independently. A creates the thin frontend type reexport and shared build/test configuration in A0. Contract changes require team coordination. The published contract takes precedence over earlier conversation proposals; report contradictions rather than guessing.
+
+## First deliveries
+
+- A0: scaffold, shared test/build commands, type reexport and basic flow; publish this before visual polish.
+- B0/B1: recorder, validated JSON import/export and reusable DrawingCanvas. B can write pure logic before A0; run frontend checks once the scaffold is merged.
+- C0/C1: strict Python models, numerical features and health/analyze on the published fixtures. No dependency on A0/B1.
+- No optional gaze or lab UI before the core flow. Do not claim a blocked check passed. Use `docs/echipa/HANDOFF.md` for each delivery and a fresh assistant handover.
 
 ## Delivery order
 
@@ -32,4 +39,4 @@ The frontend must preserve local results/export when the API is unavailable. Num
 
 ## Git and handoff
 
-Use the assigned `codex/ui`, `codex/capture` or `codex/backend` branch. A integrates reviewed changes onto `main`; no force pushes. Commit small working increments. Do not overwrite another person's uncommitted changes. Before handing off, report changed files, exported interfaces, actual checks run and remaining blockers. Run relevant build/tests when executable code exists; never claim checks passed without running them.
+Use the assigned `codex/ui`, `codex/capture` or `codex/backend` branch. Each person uses a separate clone; never switch branches for another role in the same working folder. A integrates reviewed changes onto `main`; no force pushes. Commit small working increments. Do not overwrite another person's uncommitted changes. Before handing off, report changed files, exported interfaces, actual checks run and remaining blockers. Run relevant build/tests when executable code exists; never claim checks passed without running them. Update your own task checkboxes only after checks pass; do not generate fake participant sessions to complete a task.

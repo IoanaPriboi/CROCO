@@ -1,13 +1,119 @@
-# Mesaj pentru asistenta/agentul persoanei A
+# A — interfață și integrare: pași și prompturi
 
-> **Start curent:** Citește mai întâi `README.md`, `AGENTS.md` și `docs/DEMO-18.md`. Interfața este integral în engleză. Demo-ul intermediar este la 18:00, 5 decembrie 2026, ora României; calendarul pe 15 ore de mai jos descrie dezvoltarea completă, nu termenul acestui checkpoint.
+**Rol:** AI-ul tău construiește ecranele și conectează modulele B/C. Tu coordonezi și verifici în browser. **Branch:** `codex/ui`. **Ordine:** A0 → A1 → A2 → A3 → A4 → A5. Prima prioritate este baza comună, nu finisajele.
 
-Lucrăm trei persoane în paralel la CROCO, cu termen de 15 ore. Citește `docs/superpowers/specs/2026-12-05-hackathon-mvp-paralel-design.md` și `docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md`. Acestea înlocuiesc calendarul anterior. Rolul meu este A: interfață și integrare.
+## Prompt de pornire — copiază în asistent
 
-Începem cu V0/V1 fără cameră. Creează o singură bază React/TypeScript/Vite, contractele și fixtureurile comune. Nu crea aplicații separate pentru colege. Primele livrabile: început → ecran copac → rezultat vizual; apoi copac/punct/copac, suprapunere, import/export și comparație vizuală.
+```text
+You implement role A (frontend/integration) in CROCO. Read AGENTS.md, README.md,
+contracts/README.md, contracts/types.ts, docs/DEMO-18.md and
+docs/echipa/START-A-interfata.md. Check git status and preserve existing changes.
+Use branch codex/ui and this repository, not a separate project. Implement A0
+now, then continue with the next unblocked task. Write code and run checks
+yourself; English UI only. Do not implement B's recorder/canvas/tracking or C's
+numerical analysis. Do not change the shared contract independently. If an
+export is missing, work on independent files and report that exact dependency;
+do not create a duplicate implementation. At each delivery report task, commit,
+files, interfaces, checks and blockers. Commit only files owned by A.
+```
 
-Dețin exclusiv App, contractele, screens, results, api client, styles și configurarea frontend. B deține capture/probes/gaze; C deține api/ Python. Nu implementa canvasul, recorderul, urmărirea punctului sau algoritmii backend în locul lor. Integrează exporturile și răspunsurile prevăzute de contract.
+## Proprietate și dependențe
 
-Pentru lucru independent folosește fixtureuri numai în modul dezvoltare, etichetate; server indisponibil înseamnă fără analiză numerică, nu scor fals. Fără cameră, sunet, noi dependențe sau efecte elaborate înainte de MVP. Eu integrez commiturile pe rând. Fiecare livrare include fișierele modificate, verificarea efectuată și dependențele rămase. Cere acordul echipei înainte de schimbarea contractului.
+Deții configurația frontend (package.json, lockfile, index.html, Vite/TS/Vitest config, `.env.example`), `web/src/main.tsx`, `App.tsx`, `contracts.ts`, `screens/`, `results/`, `api/`, `styles/`, folderul rădăcină `contracts/` și documentația generală. Nu edita `capture/`, `probes/`, `gaze/` sau backendul.
 
-Prima sarcină este secțiunea „Primele 30 de minute”, apoi A1/A2. Respectă AGENTS.md aplicabile. Nu modifica fișierele B/C.
+**Atenție:** `web/src/api/` este clientul tău; `api/` din rădăcină este serverul C. Contractele sunt deja publicate, nu le recrea. A este singura persoană care schimbă dependențele frontend. Înainte de B1 poți construi rezultatele pe fixtureuri etichetate; înainte de C1 păstrezi analiza numerică indisponibilă.
+
+## A0 — baza comună
+
+**Depinde de:** nimic. **Fișiere:** configurațiile de mai sus, main/App/contracts, `screens/flow.ts`, `screens/flow.test.ts`, `styles/app.css`.
+
+- [ ] Verifică `git status`, `node --version`, `npm --version`. Raportează orice runtime lipsă concret.
+- [ ] Creează o singură aplicație React + TypeScript + Vite în `web/`. Dacă există fișiere B, nu accepta overwrite/delete; generează scaffold temporar și preia numai fișierele tale.
+- [ ] Adaugă Ajv + ajv-formats pentru B; Vitest + jsdom + Testing Library React/user-event pentru teste. Configurează scripturile `dev`, `build`, `typecheck`, `test`; build include typecheck. Activează JSON imports și accesul la contractele din rădăcină.
+- [ ] `web/src/contracts.ts` conține numai `export type * from '../../contracts/types';`. Vite: port 5173, strictPort=true, proxy `/api` → `http://127.0.0.1:8000`.
+- [ ] În flow.ts exportă `trialsForProtocol(protocolId: ProtocolId): TrialId[]` și `nextTrial(protocolId: ProtocolId, current: TrialId, outcome: TrialOutcome): TrialId | 'results'`. Invalid întoarce current; valid → următoarea probă/results; trial incompatibil cu protocol → eroare. Testează draw/mvp/full și invalid→aceeași probă.
+- [ ] Afișează CROCO și `Drawing module pending integration` până vine B1. Nu construi canvas concurent. Rulează din web `npm run test -- --run`, `npm run typecheck`, `npm run build`, apoi `npm run dev` și verifică ecranul în browser.
+- [ ] Publică commitul/PR A0, integrează baza verificată pe main și trimite B/C commitul: `Scaffold ready; sync main`. Adaugă în README comenzile care funcționează efectiv.
+
+**Gata când:** aplicația pornește și B poate folosi test runnerul fără să modifice configurația. B/C nu trebuie să aștepte designul final.
+
+## A1 — primul copac și rezultat local
+
+**Depinde de:** B0 (recorder/I/O), B1 (DrawingCanvas). Până sosesc, construiește doar helperii vizuali pe fixture sintetic etichetat.
+
+**Fișiere:** App, `screens/Start.tsx`, `screens/Tree.tsx`, `results/Results.tsx`, `results/Replay.tsx`, `results/TreeOverlay.tsx`, `results/drawing.ts`, `results/drawing.test.ts`, styles.
+
+- [ ] Start creează id/seed/recorder noi, protocol draw-v1, gazeStatus disabled. Tree afișează exact `Draw a tree.` și montează DrawingCanvas cu trialId=tree1, attempt=1 și callbackurile contractului.
+- [ ] Nu dubla trialStart/trialEnd emise de B. La invalid arată Retry; incrementează attempt la click. Stop închide tentativa deschisă conform contractului și produce snapshot incomplete; unmount nu dublează finalizarea.
+- [ ] Exportă helperul vizual `drawingStrokes(session: Session, trialId: 'tree1' | 'tree2'): TrialEvent[][]` din drawing.ts. Selectează ultima tentativă eligibilă conform contractului, separă strokeId/cancel. Teste: două linii rămân separate; ultima tentativă invalidă nu reutilizează una veche. Nu calcula viteze/scoruri.
+- [ ] Results redă desenul și cronologia din evenimente. Export apelează B.exportSession; importul trece prin B.parseSession. Eroarea nu șterge sesiunea curentă. Fără server arată `Numerical analysis unavailable`.
+- [ ] Fixtureurile apar numai într-un preview de dezvoltare, cu `Synthetic development fixture`, niciodată ca sesiune live implicită.
+- [ ] Rulează test/typecheck/build. Manual: două linii → Done → export → import → replay; liniile nu se unesc. Predă commitul.
+
+**Gata când:** avem demo-ul minim fără backend.
+
+```text
+Continue with A1. Check B0/B1 exports first. Build the draw-v1 flow, real-data
+replay and export/import integration. If B is pending, work only on visual
+helpers with labeled fixtures. Do not fabricate runtime data. Test and build.
+```
+
+## A2 — copac / punct / copac și comparație
+
+**Depinde de:** A1+B2. **Fișiere:** App, `screens/Tracking.tsx`, flow/tests, results/tests/styles.
+
+- [ ] Integrează mvp-v1: tree1 → tracking → tree2 → results. Nu monta probe viitoare în fundal. Tree2 are aceeași cerință, fără primul desen afișat.
+- [ ] Păstrează suprafețe identice pentru probe. Resize/hidden invalid de la B → Retry; vechea tentativă rămâne în log. Stop este disponibil în fiecare probă.
+- [ ] TreeOverlay suprapune desenele în două culori cu legendă. Replay are Play/Pause/Restart, respectă timpii și separarea liniilor.
+- [ ] A doua sesiune importată rămâne separată, cu ID/protocol/inputMode și `Imported session — provenance not verified`. Numele fișierului nu demonstrează că este agent; metadatele operatorului auditat susțin eticheta.
+- [ ] Testează flow complet, invalid→retry, import invalid. Manual verifică overlay/replay/Stop. Rulează test/build și livrează.
+
+```text
+Implement A2 after A1/B2. Integrate the mvp-v1 flow, two-tree overlay and separate
+imported-session comparison. Preserve attempts and explicit provenance. Test
+retry/stop/import and run the build; do not modify B's probes.
+```
+
+## A3 — text, loading și API
+
+**Depinde de:** A2; C1/C2 pentru server. Text/loading pot fi construite independent.
+
+**Fișiere:** `screens/Text.tsx`, `screens/Loading.tsx`, `screens/Loading.test.tsx`, `api/client.ts`, `api/client.test.ts`, App/flow/results.
+
+- [ ] Adaugă full-v1. Textul `CROCO8` are 32px, contrast bun, distorsiune ușoară statică. Submit acceptă orice input nevid după trim. Loghează numai metadatele contractului, niciodată caracterele introduse. Paste permis.
+- [ ] Loading: cerc, X de la început, timeout 12000ms, o singură funcție protejată de finalizare. Loghează loadingClose SAU loadingTimeout + un trialEnd. Respectă reduced-motion și regulile pentru tab ascuns din contract.
+- [ ] Teste cu fake timers: X imediat; timeout; click+timeout simultan → un callback; după unmount nu apare callback. Verifică manual revenirea din tab ascuns.
+- [ ] client.ts exportă `analyzeSession(session: Session): Promise<AnalysisResult>` și `saveSession(session: Session): Promise<SaveResponse>`. Folosește endpointurile relative din contract, fără token operator pentru upload normal.
+- [ ] Afișează valori reale sau motivul null, fără procent de umanitate. La eroare păstrează Session și arată Retry/Export. Un răspuns întârziat al unei sesiuni vechi nu înlocuiește rezultatul sesiunii noi.
+- [ ] Teste client pentru 200/409/422 și server indisponibil. Verifică full-v1 cu server oprit/pornit. Rulează test/build, predă separat de commitul C.
+
+```text
+Implement A3 from my role file. Use the fixed text/loading event contract and
+C's API types. Preserve sessions on errors. Test the click/timeout race and
+offline export. Do not write backend code or numerical classifiers.
+```
+
+## A4 — laboratorul, după traseul stabil
+
+**Depinde de:** A3+C3. **Fișiere:** `screens/Lab.tsx`, `results/WeightsTable.tsx`, client.ts/tests.
+
+- [ ] Creează ecran operator separat. Token introdus explicit, numai în memorie: fără VITE env, localStorage, export sau Git.
+- [ ] Adaugă client: `listLabSessions(token): Promise<{items: LabSession[]}>`, `setLabMetadata(id, metadata, token): Promise<LabSession>`, `recalibrate(request, token): Promise<WeightConfig>`, `evaluate(request, token): Promise<EvaluationResponse>`. id/token sunt string; metadata/request au tipurile exacte din types.ts.
+- [ ] Lista permite PATCH metadate. Afișează erorile C pentru date insuficiente/split/audit; nu „repara” automat cohortele în browser.
+- [ ] Afișează counts, ponderi, versiune și sursele configului. Compară baseline/adapted numai cu aceleași reference/evaluation și cohorta comună human/normal. D/F pot fi calculate din counts pentru afișare; ponderile/indicele nu se recalculează în TypeScript.
+- [ ] Testează 401/503, lipsă cohortă și index=null. Dacă C3 nu este gata, ascunde laboratorul din demo, fără mock prezentat drept real. Rulează test/build.
+
+```text
+Implement A4 using C3's real lab endpoints. Keep the token only in memory.
+Render counts, weights and held-out comparisons from server results. Do not fit
+rules in TypeScript. Verify missing-data/auth errors and build.
+```
+
+## A5 — integrare și înghețare
+
+- [ ] Integrează camera numai după B4 verificat și în timebox; refuz/eroare nu blochează traseul. Fără extensie nu afișa calibrare obligatorie.
+- [ ] Rulează test/build; C confirmă pytest. Parcurge full-v1 real, export/import, Stop/Retry, server oprit, JSON invalid, două linii, text greșit, X și timeout.
+- [ ] La ora 12 de dezvoltare îngheață funcțiile. Pentru checkpointul 18:00 folosește DEMO-18, nu aștepta A4/A5 complete.
+- [ ] README descrie numai ce există și comenzile verificate. Pregătește export de rezervă și două repetiții. Publicarea online este opțională dacă demo-ul local merge.
+
+La fiecare predare folosește [HANDOFF](HANDOFF.md). Nu bifa taskul doar pentru că fișierele există; verifică rezultatul.

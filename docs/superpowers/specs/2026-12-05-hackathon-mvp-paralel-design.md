@@ -4,7 +4,7 @@
 
 ## Decizia actuală
 
-Construim un MVP fără cameră, apoi adăugăm funcții numai peste o versiune funcțională. Trei persoane lucrează pe module distincte în 15 ore de ceas. Primul obiectiv este o comparație vizuală reală om–agent, nu un scor sau gaze tracking. Acest document înlocuiește arhitectura și calendarul din specificația inițială; documentul Word rămâne contextul conceptului, nu ordinea curentă de execuție.
+Construim un MVP fără cameră, apoi adăugăm funcții numai peste o versiune funcțională. Trei persoane lucrează pe module distincte în 15 ore de ceas. Primul obiectiv este o comparație vizuală reală om–agent, nu un scor sau gaze tracking. Contractele implementabile sunt în `contracts/`, taskurile și prompturile în `docs/echipa/START-*.md`, calendarul comun în plan. Documentul Word anterior rămâne context, nu ordinea curentă de execuție.
 
 ## Versiunile produsului
 
@@ -38,7 +38,7 @@ Alternative: agent propriu integrat și backend complex cresc riscul de depăși
 
 ## Analiza
 
-Trei indicatori: variația vitezei la copac 1; diferența relativă între vitezele mediane ale copacilor; eroarea mediană pointer–țintă. Formulele și tratarea datelor lipsă sunt definite în planul curent `docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md`, cu implementare unică în Python. Reguli din oameni reference; ponderi din weighting; evaluare pe evaluation neatins. Aceeași persoană umană nu apare în splituri diferite.
+Trei indicatori: variația vitezei la copac 1; diferența relativă între vitezele mediane ale copacilor; eroarea mediană pointer–țintă. Formulele și tratarea datelor lipsă sunt definite în `contracts/features.md`, cu implementare unică în Python. Schema/evenimentele/API-ul sunt în `contracts/README.md` și `contracts/types.ts`. Reguli din oameni reference; ponderi din weighting; evaluare pe evaluation neatins. Aceeași persoană umană nu apare în splituri diferite.
 
 Pentru fiecare indicator: D este rata de semnalare a agentului, F rata alarmelor false la oameni; pondere=max(0,D−F)/3. La configurația adaptată D este media ratelor pentru agentNormal și agentInformed. Nu normalizăm suma la 1 și nu numim indicele probabilitate. Indice complet numai cu toate trei valorile valide și protocol comparabil. Calculele nu consumă eticheta sesiunii evaluate.
 
