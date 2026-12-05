@@ -4,6 +4,11 @@ Data: 6 decembrie 2026. A a preluat fără conflicte origin/codex/backend la
 e5a214b, care include 005da07 (text) și 2b6c7ef (C4). Codul Gabrielei este
 păstrat. Ioana a confirmat explicit fontul de 5px după inspecția capturii din browser.
 
+Publicat pe main și codex/ui în e23f40b. Buildul collection este publicat pe
+Netlify în deploy-ul 6b149bf7270c48294fbb9c65. Verificarea domeniului public a
+trecut: cinci probe, text 5px cu markerul v4, mărire simulată înregistrată,
+export full-v3 și reimport identic, zero cereri API și zero erori JavaScript.
+
 ## Comportament și date
 
 - Protocolul live rămâne full-v3, cu mișcarea randomizată a punctului.

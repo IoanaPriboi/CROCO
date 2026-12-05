@@ -2,8 +2,10 @@
 
 Site public: https://croco-aingels.netlify.app/.
 Pe 6 decembrie 2026 a fost publicat și verificat buildul full-v3 din commitul
-e560e2c: traseu complet, export/reimport identic, zero cereri API și zero erori
-JavaScript într-un browser fără autentificare. Verificarea este QA, nu date de participant.
+e23f40b, inclusiv textul Gabrielei de 5px cu cod pe sesiune: traseu complet,
+export/reimport identic, zero cereri API și zero erori JavaScript într-un browser
+fără autentificare. Verificarea este QA, nu date de participant.
+Detalii: [integrarea textului și C4](LIVRARE-INTEGRARE-TEXT-C4.md).
 
 Modul collection păstrează full-v3, probele, timpii, suprafețele, capturarea,
 exportul/importul și replay-ul. Schimbă numai informarea despre stocare și
