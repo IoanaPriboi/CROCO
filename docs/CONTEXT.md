@@ -14,7 +14,7 @@ Observăm cum este realizată o probă, nu doar răspunsul final. Comparăm sesi
 2. Copac 1 - un singur copac simplu; desen liber, pointer și timpi. În full-v2, reper vizibil de 30 de secunde de la Start drawing, fără oprire sau penalizare la expirare.
 3. Urmărirea punctului - 20 secunde. În full-v3, traseul variază pe sesiune/reîncercare, cu două salturi între 6-8 și 13-15 secunde și limite fixe de mișcare. Versiunile anterioare păstrează salturile la 7 și 14 secunde. Urmărim pointerul; privirea poate fi adăugată ulterior. Vezi [contractul punctului](../contracts/random-tracking.md).
 4. Copac 2 - aceeași cerință și același reper opțional, fără primul desen afișat. Sesiunile full-v1/full-v2/full-v3 au calibrări separate.
-5. Text static distorsionat, 5 CSS px, cu un cod de șase caractere diferit pe sesiune, derivat din challengeSeed, în revizia static-distorted-v4-5px-seeded; acceptăm orice încercare nevidă. Observăm schimbările de afișare fără a deduce umanitatea din zoom.
+5. Text static distorsionat, caractere de 6-8 CSS px, cu un cod de șase caractere diferit pe sesiune, derivat din challengeSeed, în revizia static-distorted-v5-6to8px-seeded; acceptăm orice încercare nevidă. Observăm schimbările de afișare fără a deduce umanitatea din zoom.
 6. Loading cu cerc, X vizibil imediat, închidere automată în maximum 12 secunde. Nu blocăm utilizatorul ca să obținem frustrare.
 7. Rezultate - copaci suprapuși, redare/timeline, import și comparație cu agentul.
 

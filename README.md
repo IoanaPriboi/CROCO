@@ -12,7 +12,7 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 
 ## Începe aici
 
-Integrarea curentă include [modificările Gabrielei și verificările finale](docs/echipa/LIVRARE-INTEGRARE-TEXT-C4.md): text de 5px cu cod derivat din seed, cache pentru validarea backendului și scriptul de colectare. Dimensiunea de 5px a fost confirmată de Ioana după review.
+Integrarea curentă include [modificările Gabrielei și verificările finale](docs/echipa/LIVRARE-INTEGRARE-TEXT-C4.md): text de 6-8px cu cod derivat din seed, cache pentru validarea backendului și scriptul de colectare. Revizia ulterioară cerută de Ioana mărește caracterele la 6-8px; detalii în contracts/text-display.md.
 
 Actualizare aprobată pentru publicare: `full-v3` introduce un traseu al punctului variabil
 pe sesiune și reîncercare, cu două salturi la momente variabile și limite fixe de
@@ -97,7 +97,7 @@ La rezultate, analiza pornește automat. `Save to server` salvează explicit în
 
 Butonul `Lab` apare pe început și rezultate, niciodată în timpul unei probe. La revenire, sesiunea și comparația importată sunt păstrate, iar analiza este actualizată.
 
-Revizia curentă păstrează apăsările/mișcările pointerului și zona interacțiunii din loading și adaugă `cursorSample` la interval nominal de 50 ms pe fiecare probă activă, inclusiv între trasări. În rezultate, `Session details and events` filtrează proba și canalul. Textul static distorsionat are 5 CSS px, marker `static-distorted-v4-5px-seeded`, cu un cod de șase caractere derivat din challengeSeed și observarea schimbărilor de afișare. Zoomul nu este dovadă de umanitate. Mărirea simulată prin Chrome a fost verificată; aceasta nu înlocuiește o verificare manuală a zoomului desktop. `Analyze drawing process` oferă măsurători descriptive Python, fără ponderi noi. Sesiunile vechi rămân valide; lipsa unui canal înseamnă nemăsurat, nu lipsa reacției. [Predarea curentă](docs/echipa/LIVRARE-INTEGRARE-TEXT-C4.md).
+Revizia curentă păstrează apăsările/mișcările pointerului și zona interacțiunii din loading și adaugă `cursorSample` la interval nominal de 50 ms pe fiecare probă activă, inclusiv între trasări. În rezultate, `Session details and events` filtrează proba și canalul. Textul static distorsionat are caractere de 6-8 CSS px, marker `static-distorted-v5-6to8px-seeded`, cu un cod de șase caractere derivat din challengeSeed și observarea schimbărilor de afișare. Zoomul nu este dovadă de umanitate. Mărirea simulată prin Chrome a fost verificată; aceasta nu înlocuiește o verificare manuală a zoomului desktop. `Analyze drawing process` oferă măsurători descriptive Python, fără ponderi noi. Sesiunile vechi rămân valide; lipsa unui canal înseamnă nemăsurat, nu lipsa reacției. [Predarea curentă](docs/echipa/LIVRARE-INTEGRARE-TEXT-C4.md).
 
 Laboratorul cere un token operator configurat în procesul backendului. Un server pornit fără `CROCO_OPERATOR_TOKEN` răspunde cu 503; acesta este comportamentul intenționat. Configurați tokenul înainte de pornire, conform [runbook-ului backend](docs/backend-runbook.md). Nu trimiteți tokenul în chat sau în Git. Pentru introducere fără afișarea valorii în terminal, din `api/`, după oprirea backendului anterior:
 

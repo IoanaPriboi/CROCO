@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { createRecorder } from '../capture/recorder';
 import fixture from '../../../contracts/examples/session-complete.synthetic.json';
@@ -31,8 +31,15 @@ it('shows the seeded code and records the new presentation without storing the c
   const recorder = createRecorder({ ...meta, schemaVersion: 1, protocolId: 'full-v2', inputMode: 'mouse', gazeStatus: 'disabled' });
   render(<StrictMode><Text recorder={recorder} challengeSeed={42} onAdvance={vi.fn()} onFinish={vi.fn()} onEvent={vi.fn()} fits /></StrictMode>);
   const code = textCodeFor(42);
-  expect(screen.getByLabelText(`Text to copy: ${code}`).textContent).toBe(code);
+  const challenge = screen.getByLabelText(`Text to copy: ${code}`);
+  expect(challenge.textContent).toBe(code);
+  const sizes = () => Array.from(challenge.children, letter => getComputedStyle(letter).fontSize);
+  const initialSizes = sizes();
+  expect([...initialSizes].sort()).toEqual(['6px', '6px', '7px', '7px', '8px', '8px']);
+  fireEvent.input(screen.getByRole('textbox'), { target: { value: 'editing' } });
+  expect(sizes()).toEqual(initialSizes);
   const start = recorder.snapshot('running').events.find(e => e.kind === 'trialStart');
-  expect(start?.data).toMatchObject({ presentation: 'static-distorted-v4-5px-seeded' });
+  expect(start?.data).toMatchObject({ presentation: 'static-distorted-v5-6to8px-seeded',
+    textCharacterFontSizesCssPx: initialSizes.map(size => Number.parseFloat(size)).join(',') });
   expect(JSON.stringify(recorder.snapshot('running'))).not.toContain(code);
 });

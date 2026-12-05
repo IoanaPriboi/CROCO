@@ -125,7 +125,7 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .text-panel, .loading-panel { background: var(--paper); border: 1px solid #8a8f98; border-radius: 12px; padding: 40px; }
 .text-panel form { max-width: 360px; margin: auto; display: grid; gap: 16px; }
 .text-panel input { width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; color: var(--ink); background: white; border: 2px solid #899c7b; border-radius: 8px; }
-.challenge-text { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 4px; width: min(100%, 290px); min-height: 100px; font: 700 5px/1.5 "Trebuchet MS", sans-serif; color: #123d26; margin: 0 auto 28px; padding: 16px 6px; }
+.challenge-text { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 4px; width: min(100%, 290px); min-height: 100px; font: 700 7px/1.5 "Trebuchet MS", sans-serif; color: #123d26; margin: 0 auto 28px; padding: 16px 6px; }
 .challenge-text span { display: inline-block; transform-origin: center; }
 .challenge-text span:nth-child(1) { transform: translateY(5px) rotate(-23deg) skewX(-12deg) scaleX(.9); }
 .challenge-text span:nth-child(2) { transform: translateY(-9px) rotate(19deg) skewX(14deg); }

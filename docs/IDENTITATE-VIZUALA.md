@@ -46,6 +46,10 @@ Definite de A în `web/src/styles/app.css`, disponibile pentru B fără schimbar
 
 ## Stare actuală
 
+Revizia de text curentă folosește caractere de 6-8px, cu markerul
+static-distorted-v5-6to8px-seeded, la cererea Ioanei după review-ul variantei
+de 5px. Distribuția este stabilă pe sesiune; distorsiunea și restul stilului rămân.
+
 Aplicat în A1: logo corect în antet, mascota cu scrisul simplu pe intro, titlu, text scurt și Start funcțional. Nota sub buton explică înregistrarea locală. Proba afișează cerința, suprafața Anei și controalele; rezultatele afișează desenul și replay-ul. Fără mascota decorativă în zona măsurată. Varianta generată care combină crocodilul cu scrisul cu ochi nu a fost selectată și nu este folosită.
 
 A2 păstrează aceeași identitate. Suprafața rămâne identică pentru copac/punct/copac; probele sunt afișate pe rând. În rezultate, Tree 1 este verde continuu și Tree 2 albastru întrerupt, cu legendă textuală pentru a nu depinde numai de culoare. Replay-ul fiecărui copac este separat. Comparația importată apare alături pe desktop și dedesubt pe mobil, cu proveniența neverificată explicită.

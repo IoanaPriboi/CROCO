@@ -1,5 +1,24 @@
 # Integrare Gabi: text v4 și pregătirea colectării
 
+## Revizie curentă: caractere de 6-8px
+
+La cererea ulterioară a Ioanei, textul folosește markerul
+static-distorted-v5-6to8px-seeded: două caractere de 6px, două de 7px și două
+de 8px, amestecate determinist din seed. Codul rămâne cel generat de Gabi;
+dimensiunile nu se schimbă în timpul tastării. textFontSizesFor este exportat
+din screens/textCode.ts; textDisplayState înregistrează dimensiunile CSS
+efective în textCharacterFontSizesCssPx, în ordinea caracterelor.
+
+Verificări ale reviziei: 193 teste frontend trecute, TypeScript și ambele builduri
+trecute, traseu complet în Chrome cu export/reimport identic și mărire simulată
+înregistrată. Fonturile efective măsurate au fost 8,7,8,6,6,7px în sesiunea QA.
+Analyze, drawing-analysis și salvarea au acceptat noul export într-o bază
+temporară separată; exporturile anterioare sunt încă acceptate. Formulele și
+backendul nu se schimbă. Contractul exact este în contracts/text-display.md.
+Aceasta susține calitatea datelor și UX; nu adaugă un semnal de clasificare.
+
+## Livrarea anterioară de 5px
+
 Data: 6 decembrie 2026. A a preluat fără conflicte origin/codex/backend la
 e5a214b, care include 005da07 (text) și 2b6c7ef (C4). Codul Gabrielei este
 păstrat. Ioana a confirmat explicit fontul de 5px după inspecția capturii din browser.

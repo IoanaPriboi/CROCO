@@ -153,7 +153,7 @@ Detalii și pași pentru colege: [LIVRARE-ANALIZA-DESEN-CURSOR](LIVRARE-ANALIZA-
 
 Extensie curentă pentru colectare: [punctul randomizat și protocolul full-v3](LIVRARE-PUNCT-RANDOM.md), cu [reperul opțional de 30 de secunde](LIVRARE-REPER-DESEN.md) păstrat. full-v1 și full-v2 rămân importabile. Nu schimbați sau amestecați protocoalele datelor existente.
 
-Revizia următoare, preluată de la Gabi: [text de 5px, cod pe sesiune și unelte C4](LIVRARE-INTEGRARE-TEXT-C4.md). Ioana a confirmat păstrarea celor 5px după review. Proba are pondere zero, iar markerul de prezentare separă această revizie de textul anterior de 20px.
+Revizia următoare, preluată de la Gabi: [text de 5px, cod pe sesiune și unelte C4](LIVRARE-INTEGRARE-TEXT-C4.md). Ioana a cerut ulterior mărirea caracterelor la 6-8px, cu markerul static-distorted-v5-6to8px-seeded; vezi contracts/text-display.md. Proba are pondere zero, iar markerul de prezentare separă această revizie de textul anterior de 20px.
 
 - [ ] Calitate și UX: traseul, Stop/Retry, importul și stările de eroare funcționează; instrucțiunile sunt lizibile, cu focus vizibil și controale accesibile din tastatură.
 - [ ] Originalitate: overlay/replay și adaptarea implementată sunt vizibile; cele planificate sunt marcate ca atare.
