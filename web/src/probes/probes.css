@@ -1,0 +1,55 @@
+.croco-probe {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.croco-probe__surface {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  border: 1px solid #8a8f98;
+  border-radius: 4px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.croco-probe__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.croco-probe__surface[data-state='idle'] .croco-probe__canvas {
+  cursor: default;
+}
+
+.croco-probe__surface[data-state='active'] .croco-probe__canvas {
+  cursor: crosshair;
+}
+
+.croco-probe__dot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  background: #1f6feb;
+  pointer-events: none;
+}
+
+.croco-probe__controls {
+  display: flex;
+  gap: 8px;
+}
+
+.croco-probe__controls button {
+  min-height: 40px;
+  padding: 0 16px;
+  font: inherit;
+}
