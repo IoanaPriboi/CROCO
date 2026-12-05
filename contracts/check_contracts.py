@@ -15,6 +15,7 @@ PROTOCOLS = {
     'draw-v1': ['tree1'],
     'mvp-v1': ['tree1', 'tracking', 'tree2'],
     'full-v1': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
+    'full-v2': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
     'full-gaze-v1': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
 }
 
@@ -44,6 +45,7 @@ def check_lifecycle(session):
     last_attempt = {}
     last_end = {}
     last_index = -1
+    started_at, reminder_seen = 0, False
     for event in session['events']:
         trial, attempt, kind = event['trialId'], event['attempt'], event['kind']
         if event['tMs'] < last_time:
@@ -63,11 +65,16 @@ def check_lifecycle(session):
             if index > 0 and index > last_index and not last_end.get(required[index - 1], False):
                 raise ValueError('Advanced past an unfinished/invalid trial')
             open_attempt = key
+            started_at, reminder_seen = event['tMs'], False
             last_attempt[trial] = attempt
             last_end[trial] = False
             last_index = index
         elif open_attempt != key:
             raise ValueError('Event outside its active attempt')
+        elif kind == 'drawingReminder':
+            if reminder_seen or event['tMs'] - started_at < 30000 or event['data']['elapsedMs'] > event['tMs'] - started_at:
+                raise ValueError('Premature, duplicated or inconsistent drawing reminder')
+            reminder_seen = True
         elif kind == 'trialEnd':
             last_end[trial] = event['data']['valid']
             open_attempt = None

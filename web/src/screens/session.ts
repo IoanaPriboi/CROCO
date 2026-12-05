@@ -1,7 +1,7 @@
 import type { Recorder, Session, TrialEvent } from '../contracts';
 import { createRecorder } from '../capture/recorder';
 
-export function createLiveRecorder(protocolId: 'draw-v1' | 'mvp-v1' | 'full-v1' = 'draw-v1'): Recorder {
+export function createLiveRecorder(protocolId: 'draw-v1' | 'mvp-v1' | 'full-v1' | 'full-v2' = 'draw-v1'): Recorder {
   return createRecorder({
     schemaVersion: 1,
     id: crypto.randomUUID(),

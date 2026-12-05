@@ -17,6 +17,7 @@
         "draw-v1",
         "mvp-v1",
         "full-v1",
+        "full-v2",
         "full-gaze-v1"
       ]
     },
@@ -129,7 +130,8 @@
             "visibility",
             "resize",
             "gazeSample",
-            "cursorSample"
+            "cursorSample",
+            "drawingReminder"
           ]
         },
         "tMs": {
@@ -953,8 +955,132 @@
               }
             ]
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "drawingReminder"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ],
+            "properties": {
+              "trialId": {
+                "enum": [
+                  "tree1",
+                  "tree2"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "required": [
+                  "elapsedMs"
+                ],
+                "properties": {
+                  "elapsedMs": {
+                    "type": "number",
+                    "minimum": 30000
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "x"
+                  ]
+                },
+                {
+                  "required": [
+                    "y"
+                  ]
+                },
+                {
+                  "required": [
+                    "pointerType"
+                  ]
+                },
+                {
+                  "required": [
+                    "strokeId"
+                  ]
+                }
+              ]
+            }
+          }
         }
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "protocolId": {
+            "const": "full-v2"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "events": {
+            "items": {
+              "if": {
+                "properties": {
+                  "trialId": {
+                    "enum": [
+                      "tree1",
+                      "tree2"
+                    ]
+                  },
+                  "kind": {
+                    "const": "trialStart"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "data": {
+                    "required": [
+                      "drawingPresentation",
+                      "guideTargetMs"
+                    ],
+                    "properties": {
+                      "drawingPresentation": {
+                        "const": "single-tree-soft-30s-v1"
+                      },
+                      "guideTargetMs": {
+                        "const": 30000
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "events": {
+            "items": {
+              "not": {
+                "properties": {
+                  "kind": {
+                    "const": "drawingReminder"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

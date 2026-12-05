@@ -23,6 +23,7 @@ export function EventLog({ events }: { events: TrialEvent[] }) {
           : `position unknown: ${String(event.data?.reason)}`})</>}
         {event.trialId === 'loading' && event.data?.region && <> ({String(event.data.region)}{event.x !== undefined && event.y !== undefined ? `, x ${event.x.toFixed(3)}, y ${event.y.toFixed(3)}` : ''})</>}
         {event.trialId === 'loading' && typeof event.data?.elapsedMs === 'number' && <> ({(event.data.elapsedMs / 1000).toFixed(2)} s elapsed)</>}
+        {event.kind === 'drawingReminder' && typeof event.data?.elapsedMs === 'number' && <> (optional guide shown after {(event.data.elapsedMs / 1000).toFixed(2)} s)</>}
         {event.trialId === 'text' && event.data?.displayCapture === 'text-viewport-v1' && <> (display: {String(event.data.viewportWidth)} x {String(event.data.viewportHeight)} CSS px;
           {' '}pixel ratio {event.data.pixelRatio === null ? 'unavailable' : String(event.data.pixelRatio)};
           {' '}pinch scale {event.data.visualScale === null ? 'unavailable' : String(event.data.visualScale)})</>}

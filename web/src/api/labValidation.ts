@@ -19,7 +19,7 @@ export function validWeightConfig(v: unknown): v is WeightConfig {
   if (!keys(v, ['version', 'phase', 'rules', 'weightingSessionIds', 'weights', 'counts']) || typeof v.version !== 'string' || !v.version
     || !['baseline', 'adapted'].includes(v.phase as string) || !ids(v.weightingSessionIds)
     || !keys(v.rules, ['protocolId', 'inputMode', 'surface', 'referenceSessionIds', 'rules']) || !ids(v.rules.referenceSessionIds)
-    || !['draw-v1', 'mvp-v1', 'full-v1', 'full-gaze-v1'].includes(v.rules.protocolId as string)
+    || !['draw-v1', 'mvp-v1', 'full-v1', 'full-v2', 'full-gaze-v1'].includes(v.rules.protocolId as string)
     || !['mouse', 'touch', 'pen', 'keyboard', 'mixed'].includes(v.rules.inputMode as string)
     || !keys(v.rules.surface, ['width', 'height']) || !finite(v.rules.surface.width) || v.rules.surface.width <= 0 || !finite(v.rules.surface.height) || v.rules.surface.height <= 0
     || !keys(v.rules.rules, features) || !keys(v.weights, features) || !keys(v.counts, features)) return false;

@@ -40,6 +40,6 @@ export function SessionFlow({ recorder: baseRecorder, onFinish }: { recorder: Re
     {trial === 'text' ? <Text key={trial} {...props} fits />
       : trial === 'loading' ? <Loading key={trial} {...props} fits />
       : trial === 'tracking' ? <Tracking key={trial} {...props} />
-      : <Tree key={trial} {...props} trialId={trial === 'tree2' ? 'tree2' : 'tree1'} />}
+      : <Tree key={trial} {...props} trialId={trial === 'tree2' ? 'tree2' : 'tree1'} guided={meta.protocolId === 'full-v2'} />}
   </div>;
 }

@@ -21,7 +21,7 @@ from pydantic import (
 )
 
 TrialId = Literal['tree1', 'tracking', 'tree2', 'text', 'loading']
-ProtocolId = Literal['draw-v1', 'mvp-v1', 'full-v1', 'full-gaze-v1']
+ProtocolId = Literal['draw-v1', 'mvp-v1', 'full-v1', 'full-v2', 'full-gaze-v1']
 InputMode = Literal['mouse', 'touch', 'pen', 'keyboard', 'mixed']
 GazeStatus = Literal['disabled', 'denied', 'unreliable', 'usable']
 SessionStatus = Literal['running', 'complete', 'incomplete']
@@ -29,7 +29,7 @@ EventKind = Literal[
     'trialStart', 'trialEnd',
     'pointerDown', 'pointerMove', 'pointerUp', 'pointerCancel',
     'targetSample', 'targetJump', 'textEdit', 'submit',
-    'loadingClose', 'loadingTimeout', 'visibility', 'resize', 'gazeSample', 'cursorSample',
+    'loadingClose', 'loadingTimeout', 'visibility', 'resize', 'gazeSample', 'cursorSample', 'drawingReminder',
 ]
 PointerType = Literal['mouse', 'touch', 'pen']
 FeatureId = Literal['drawSpeedCV', 'treeSpeedChange', 'trackingError']
@@ -42,6 +42,7 @@ PROTOCOL_TRIALS: dict[str, list[str]] = {
     'draw-v1': ['tree1'],
     'mvp-v1': ['tree1', 'tracking', 'tree2'],
     'full-v1': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
+    'full-v2': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
     'full-gaze-v1': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
 }
 

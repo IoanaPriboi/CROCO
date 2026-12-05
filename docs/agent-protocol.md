@@ -22,7 +22,7 @@ Acest document descrie cum rulăm un agent AI ca participant în CROCO, ce înre
 - **normal**: promptul „Participant normal” din START-B, cu URL-ul înlocuit.
 - **informat**: promptul „Informat” din START-B, într-un context nou, cu aceleași restricții. Agentul află ce măsurăm, dar nu primește informații ascunse.
 - O rulare per conversație. Nu reutiliza contextul unei rulări pentru următoarea.
-- Prima încercare este desenul (draw-v1), imediat ce interfața îl integrează. Datasetul final folosește full-v1 stabil.
+- Prima încercare istorică a fost desenul (draw-v1). Lotul nou folosește full-v2, cu reperul opțional de 30 de secunde la ambii copaci. Agentul vede aceleași instrucțiuni; reperul nu oprește desenul. Nu combinați aceste sesiuni cu full-v1 la calibrare/evaluare. Vezi contracts/drawing-guide.md.
 
 ## Audit după rulare
 

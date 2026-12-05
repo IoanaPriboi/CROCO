@@ -87,6 +87,7 @@ def _check_lifecycle(session: Session) -> None:
     last_attempt: dict[str, int] = {}
     last_end_valid: dict[str, bool] = {}
     last_index = -1
+    started_at, reminder_seen = 0, False
 
     def fail(code: str, message: str, position: int) -> None:
         raise SessionValidationError(code, f'{message} (event {position}).')
@@ -112,11 +113,16 @@ def _check_lifecycle(session: Session) -> None:
             if index > last_index and index > 0 and not last_end_valid.get(required[index - 1], False):
                 fail('trial-order', 'A trial started before the previous trial ended validly', position)
             open_attempt = key
+            started_at, reminder_seen = event.tMs, False
             last_attempt[trial] = event.attempt
             last_end_valid[trial] = False
             last_index = index
         elif open_attempt != key:
             fail('event-outside-attempt', 'Event does not belong to the active trial attempt', position)
+        elif event.kind == 'drawingReminder':
+            if reminder_seen or event.tMs - started_at < 30000 or event.data['elapsedMs'] > event.tMs - started_at:
+                fail('invalid-drawing-reminder', 'Drawing reminder is premature, duplicated or inconsistent', position)
+            reminder_seen = True
         elif event.kind == 'trialEnd':
             last_end_valid[trial] = bool(event.data and event.data.get('valid') is True)
             open_attempt = None

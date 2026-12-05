@@ -13,6 +13,7 @@ Read in order: this document -> `types.ts` -> `features.md` for C -> `examples/R
 - `cursor-capture.md`: viewport sampling, held/unknown positions, timestamps and compatibility rules.
 - `text-display.md`: text presentation versions and raw display observations, without inferred human/AI labels.
 - `data-inventory.md`: why each field is collected, intentional overlap, correlated summaries and collection limits.
+- `drawing-guide.md`: full-v2, a nonblocking 30-second guide and the single recorded reminder per tree attempt.
 - `examples/`: synthetic development inputs and expected outputs, never experimental evidence.
 - `check_contracts.py`: fixture/schema consistency checks. Setup/run instructions in the examples README.
 
@@ -25,6 +26,7 @@ A creates `web/src/contracts.ts` with **only** `export type * from '../../contra
 | `draw-v1` | tree1 (early mentor demo) |
 | `mvp-v1` | tree1, tracking, tree2 |
 | `full-v1` | tree1, tracking, tree2, text, loading |
+| `full-v2` | same sequence, with the optional 30-second drawing guide; current live default |
 | `full-gaze-v1` | same as full-v1, with optional camera setup before the trials |
 
 `schemaVersion` describes payload shape; `protocolId` describes the experiment. Changed instructions, geometry or target trajectory require a new protocol, not silently replacing an existing experiment. Do not pool protocols for fitting/evaluation.

@@ -49,7 +49,7 @@ function file(value: unknown) {
 }
 function lastExport(): Session { return vi.mocked(exportSession).mock.calls.at(-1)![0]; }
 
-it.each(['mvp-v1', 'full-v1'] as const)('runs %s in order, hides tree1 during tree2, and exports a valid sequence', protocol => {
+it.each(['mvp-v1', 'full-v1', 'full-v2'] as const)('runs %s in order, hides tree1 during tree2, and exports a valid sequence', protocol => {
   const frames = rafClock();
   render(<StrictMode><App protocol={protocol} /></StrictMode>);
   click('Start session');
@@ -61,10 +61,10 @@ it.each(['mvp-v1', 'full-v1'] as const)('runs %s in order, hides tree1 during tr
   fireEvent.pointerMove(screen.getByRole('img', { name: 'Tracking area with a moving dot' }), { pointerType: 'mouse', pointerId: 1, clientX: 250, clientY: 180 });
   act(() => vi.advanceTimersByTime(20016));
   expect(screen.getByText('Tree 2 of 2')).toBeVisible();
-  expect(screen.getByRole('heading', { name: 'Draw a tree.' })).toBeVisible();
+  expect(screen.getByRole('heading', { name: protocol === 'full-v2' ? 'Draw one simple tree.' : 'Draw a tree.' })).toBeVisible();
   expect(document.querySelector('svg')).toBeNull();
   tree(200);
-  if (protocol === 'full-v1') {
+  if (protocol === 'full-v1' || protocol === 'full-v2') {
     fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: 'private-test-answer' }, inputType: 'insertFromPaste' });
     click('Submit'); click('Close');
   }
@@ -74,6 +74,9 @@ it.each(['mvp-v1', 'full-v1'] as const)('runs %s in order, hides tree1 during tr
   const session = parseSession(serializeSession(lastExport()));
   expect(session.protocolId).toBe(protocol);
   expect(session.status).toBe('complete');
+  if (protocol === 'full-v2') {
+    expect(session.events.filter(e => e.kind === 'trialStart' && e.trialId.startsWith('tree')).map(e => e.data?.guideTargetMs)).toEqual([30000, 30000]);
+  }
   expect(session.events.filter(e => e.kind === 'trialStart').map(e => e.trialId)).toEqual(protocol === 'mvp-v1' ? ['tree1', 'tracking', 'tree2'] : ['tree1', 'tracking', 'tree2', 'text', 'loading']);
   expect(session.events.filter(e => e.kind === 'trialEnd')).toHaveLength(protocol === 'mvp-v1' ? 3 : 5);
   expect(JSON.stringify(session)).not.toContain('private-test-answer');

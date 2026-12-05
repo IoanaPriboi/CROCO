@@ -7,6 +7,7 @@ export function trialsForProtocol(protocolId: ProtocolId): TrialId[] {
     case 'mvp-v1':
       return ['tree1', 'tracking', 'tree2'];
     case 'full-v1':
+    case 'full-v2':
     case 'full-gaze-v1':
       return ['tree1', 'tracking', 'tree2', 'text', 'loading'];
     default:

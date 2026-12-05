@@ -1,6 +1,6 @@
 /** CROCO wire contracts v1. Types only: do not add runtime code here. */
 export type TrialId = 'tree1' | 'tracking' | 'tree2' | 'text' | 'loading';
-export type ProtocolId = 'draw-v1' | 'mvp-v1' | 'full-v1' | 'full-gaze-v1';
+export type ProtocolId = 'draw-v1' | 'mvp-v1' | 'full-v1' | 'full-v2' | 'full-gaze-v1';
 export type InputMode = 'mouse' | 'touch' | 'pen' | 'keyboard' | 'mixed';
 export type GazeStatus = 'disabled' | 'denied' | 'unreliable' | 'usable';
 export type SessionStatus = 'running' | 'complete' | 'incomplete';
@@ -8,7 +8,7 @@ export type EventKind =
   | 'trialStart' | 'trialEnd'
   | 'pointerDown' | 'pointerMove' | 'pointerUp' | 'pointerCancel'
   | 'targetSample' | 'targetJump' | 'textEdit' | 'submit'
-  | 'loadingClose' | 'loadingTimeout' | 'visibility' | 'resize' | 'gazeSample' | 'cursorSample';
+  | 'loadingClose' | 'loadingTimeout' | 'visibility' | 'resize' | 'gazeSample' | 'cursorSample' | 'drawingReminder';
 export type Scalar = number | string | boolean | null;
 export type TrialEvent = {
   trialId: TrialId;

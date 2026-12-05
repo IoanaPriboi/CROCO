@@ -39,7 +39,7 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 - [Regulile comune de stil pentru texte](docs/STIL.md)
 - [Identitatea vizuală: logo, mascotă și utilizarea lor](docs/IDENTITATE-VIZUALA.md)
 
-Traseul A3 (`full-v1`): copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Camera rămâne extensie opțională ulterioară. Importurile `draw-v1` și `mvp-v1` rămân utilizabile. Nu există un verdict human/AI; fără calibrare compatibilă, backendul întoarce indicatorii disponibili și index null.
+Traseul curent (`full-v2`): copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Ambii copaci cer un singur copac simplu și au un reper de 30 de secunde de la Start drawing. La expirare apare "Finish when you're ready."; desenul continuă până la Done, fără penalizare. [Contractul reperului](contracts/drawing-guide.md). Camera rămâne extensie opțională ulterioară. Importurile `draw-v1`, `mvp-v1` și `full-v1` rămân utilizabile, dar full-v1/full-v2 nu se amestecă la calibrare. Nu există un verdict human/AI; fără calibrare compatibilă, backendul întoarce indicatorii disponibili și index null.
 
 Rezultatele sunt experimentale: răbdarea, desenul sau privirea nu dovedesc singure că participantul este om. Nu prezentăm un scor drept probabilitate validată și nu pretindem accesibilitate universală.
 

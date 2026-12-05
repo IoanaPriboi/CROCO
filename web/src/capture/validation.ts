@@ -11,6 +11,7 @@ export const PROTOCOL_TRIALS: Record<ProtocolId, readonly TrialId[]> = {
   'draw-v1': ['tree1'],
   'mvp-v1': ['tree1', 'tracking', 'tree2'],
   'full-v1': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
+  'full-v2': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
   'full-gaze-v1': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
 };
 
@@ -61,6 +62,8 @@ export function checkLifecycle(session: Session): void {
   const lastAttempt = new Map<TrialId, number>();
   const lastValid = new Map<TrialId, boolean>();
   let lastIndex = -1;
+  let startedAt = 0;
+  let reminderSeen = false;
 
   session.events.forEach((event, i) => {
     const at = `events[${i}]`;
@@ -83,6 +86,7 @@ export function checkLifecycle(session: Session): void {
         fail(`${at} starts ${event.trialId} before ${required[index - 1]} ended validly.`);
       }
       open = { trialId: event.trialId, attempt: event.attempt };
+      startedAt = event.tMs; reminderSeen = false;
       lastAttempt.set(event.trialId, event.attempt);
       lastValid.set(event.trialId, false);
       lastIndex = index;
@@ -90,6 +94,12 @@ export function checkLifecycle(session: Session): void {
     }
     if (!open || open.trialId !== event.trialId || open.attempt !== event.attempt) {
       fail(`${at} (${event.kind}) is outside an active attempt of ${event.trialId}.`);
+    }
+    if (event.kind === 'drawingReminder') {
+      if (reminderSeen || event.tMs - startedAt < 30000 || Number(event.data?.elapsedMs) > event.tMs - startedAt) {
+        fail(`${at} has a premature, duplicated or inconsistent drawing reminder.`);
+      }
+      reminderSeen = true;
     }
     if (event.kind === 'trialEnd') {
       lastValid.set(event.trialId, event.data?.valid === true);

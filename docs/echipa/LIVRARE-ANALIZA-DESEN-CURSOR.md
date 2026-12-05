@@ -74,6 +74,8 @@ Nu folosiți reset sau force push. Preluați împreună UI, contracts și api. R
 
 ## Începerea colectării umane
 
+Actualizare autorizată ulterior: lotul nou folosește **full-v2**, cu un singur copac simplu și reper de 30 de secunde la ambele desene. Reperul începe la Start drawing și nu oprește desenul. La expirare apare "Finish when you're ready.". Nu amestecați full-v1/full-v2 în calibrare sau evaluare și nu reetichetați exporturile vechi ca full-v2. Detalii: [contract](../../contracts/drawing-guide.md), [predarea reperului](LIVRARE-REPER-DESEN.md). Reporniți backendul după preluarea noii versiuni.
+
 1. Porniți frontendul și backendul din aceeași versiune, conform README. Pe calculatorul de colectare, parcurgeți o verificare tehnică, exportați, reimportați și confirmați Save to server. Excludeți această sesiune din lotul experimental.
 2. Pentru primul lot folosiți același calculator, browser, dispozitiv de intrare și dimensiune inițială a ferestrei. Distingeți în evidența operatorului mouse de touchpad, chiar dacă exportul spune mouse. Nu blocați utilizarea zoomului; documentați condițiile de pornire. Dispozitivele/suprafețele diferite se tratează separat la calibrare.
 3. Alocați ID-uri pseudonime și setul reference/weighting/evaluation înainte de analiză. Contractul actual cere cel puțin două persoane distincte în fiecare set, șase în total, fără suprapunere. Este minimul tehnic pentru demo, nu validare statistică suficientă.

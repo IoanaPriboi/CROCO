@@ -536,6 +536,7 @@
         "draw-v1",
         "mvp-v1",
         "full-v1",
+        "full-v2",
         "full-gaze-v1"
       ],
       "title": "Protocolid",

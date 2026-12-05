@@ -6,6 +6,7 @@ const sequences: [ProtocolId, TrialId[]][] = [
   ['draw-v1', ['tree1']],
   ['mvp-v1', ['tree1', 'tracking', 'tree2']],
   ['full-v1', ['tree1', 'tracking', 'tree2', 'text', 'loading']],
+  ['full-v2', ['tree1', 'tracking', 'tree2', 'text', 'loading']],
   ['full-gaze-v1', ['tree1', 'tracking', 'tree2', 'text', 'loading']],
 ];
 

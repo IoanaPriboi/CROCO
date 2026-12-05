@@ -8,6 +8,7 @@ Every file here is deliberately constructed for integration tests. Do not includ
 | `session-complete.synthetic.json` | Completed mvp-v1, two constant-speed strokes and a synthetic stationary tracking target. |
 | `session-incomplete.synthetic.json` | Only tree1 finished in mvp-v1; accepted as incomplete, never a complete index. |
 | `session-full.synthetic.json` | Complete full-v1, including text metadata and a single loadingClose. |
+| `session-guided.synthetic.json` | Complete full-v2, guide metadata on both trees and one nonblocking drawingReminder. Constructed integration input, never a participant recording. |
 | `session-loading-pointer.synthetic.json` | Minimal full-v1 with viewport loading movement/presses, capture marker and the new text presentation. Insufficient samples for a full numerical index; never experiment data. |
 | `session-retry.synthetic.json` | First drawing attempt invalidated by hidden tab; second valid attempt is selected. |
 | `session-last-invalid.synthetic.json` | Valid first attempt followed by invalid last attempt; do not reuse the earlier drawing for analysis. |

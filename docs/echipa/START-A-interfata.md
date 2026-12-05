@@ -151,6 +151,8 @@ Detalii și pași pentru colege: [LIVRARE-ANALIZA-DESEN-CURSOR](LIVRARE-ANALIZA-
 
 ## Verificarea ta pentru jurizare și stil
 
+Extensie curentă pentru colectare: [reperul opțional de 30 de secunde](LIVRARE-REPER-DESEN.md). full-v2 este noul protocol live; full-v1 rămâne importabil. Nu schimbați sau amestecați protocoalele datelor existente.
+
 - [ ] Calitate și UX: traseul, Stop/Retry, importul și stările de eroare funcționează; instrucțiunile sunt lizibile, cu focus vizibil și controale accesibile din tastatură.
 - [ ] Originalitate: overlay/replay și adaptarea implementată sunt vizibile; cele planificate sunt marcate ca atare.
 - [ ] Impact și prezentare: explici utilizarea concretă și limitele; pregătești demo-ul și exportul de rezervă cu B/C.

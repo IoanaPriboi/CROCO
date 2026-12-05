@@ -10,7 +10,7 @@ import { Lab } from './screens/Lab';
 type View = { kind: 'start' } | { kind: 'tree'; recorder: Recorder } |
   { kind: 'results'; session: Session; imported: boolean; version: number };
 
-export default function App({ protocol = 'full-v1' }: { protocol?: 'draw-v1' | 'mvp-v1' | 'full-v1' }) {
+export default function App({ protocol = 'full-v2' }: { protocol?: 'draw-v1' | 'mvp-v1' | 'full-v1' | 'full-v2' }) {
   const [view, setView] = useState<View>({ kind: 'start' });
   const [labOpen, setLabOpen] = useState(false);
   const [analysisRefresh, setAnalysisRefresh] = useState(0);

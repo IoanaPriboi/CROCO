@@ -1,0 +1,4808 @@
+{
+  "schemaVersion": 1,
+  "id": "synthetic-full-guided",
+  "createdAt": "2026-12-05T12:00:00Z",
+  "protocolId": "full-v2",
+  "challengeSeed": 42,
+  "inputMode": "mouse",
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "dpr": 1
+  },
+  "gazeStatus": "disabled",
+  "status": "complete",
+  "events": [
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "trialStart",
+      "tMs": 0,
+      "data": {
+        "width": 600,
+        "height": 360,
+        "drawingPresentation": "single-tree-soft-30s-v1",
+        "guideTargetMs": 30000
+      }
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerDown",
+      "tMs": 50,
+      "x": 0.1,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 100,
+      "x": 0.109090909091,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 150,
+      "x": 0.118181818182,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 200,
+      "x": 0.127272727273,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 250,
+      "x": 0.136363636364,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 300,
+      "x": 0.145454545455,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 350,
+      "x": 0.154545454545,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 400,
+      "x": 0.163636363636,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 450,
+      "x": 0.172727272727,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 500,
+      "x": 0.181818181818,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 550,
+      "x": 0.190909090909,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "pointerUp",
+      "tMs": 600,
+      "x": 0.2,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "drawingReminder",
+      "tMs": 30000,
+      "data": {
+        "elapsedMs": 30000
+      }
+    },
+    {
+      "trialId": "tree1",
+      "attempt": 1,
+      "kind": "trialEnd",
+      "tMs": 30010,
+      "data": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "trialStart",
+      "tMs": 30360,
+      "data": {
+        "width": 600,
+        "height": 360
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 30360,
+      "x": 0.5,
+      "y": 0.5,
+      "pointerType": "mouse"
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 0
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 50
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 30960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 31960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 1950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 32960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 2950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 33960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 3950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 34960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 4950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 35960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 5950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 36960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 6950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 37960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 7950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 38960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 8950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 39960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 9950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 40960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 10950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 41960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 11950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 42960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 12950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 43960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 13950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 44960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 14950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 45960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 15950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 46960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 16950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 47960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 17950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 48960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 18950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49360,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19000
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49410,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19050
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49460,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19100
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49510,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19150
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49560,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19200
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49610,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19250
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49660,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19300
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49710,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19350
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49760,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19400
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49810,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19450
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49860,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19500
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49910,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19550
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 49960,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19600
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 50010,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19650
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 50060,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19700
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 50110,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19750
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 50160,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19800
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 50210,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19850
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 50260,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19900
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "targetSample",
+      "tMs": 50310,
+      "x": 0.5,
+      "y": 0.5,
+      "data": {
+        "elapsedMs": 19950
+      }
+    },
+    {
+      "trialId": "tracking",
+      "attempt": 1,
+      "kind": "trialEnd",
+      "tMs": 50360,
+      "data": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "trialStart",
+      "tMs": 51360,
+      "data": {
+        "width": 600,
+        "height": 360,
+        "drawingPresentation": "single-tree-soft-30s-v1",
+        "guideTargetMs": 30000
+      }
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerDown",
+      "tMs": 51410,
+      "x": 0.1,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51460,
+      "x": 0.118181818182,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51510,
+      "x": 0.136363636364,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51560,
+      "x": 0.154545454545,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51610,
+      "x": 0.172727272727,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51660,
+      "x": 0.190909090909,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51710,
+      "x": 0.209090909091,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51760,
+      "x": 0.227272727273,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51810,
+      "x": 0.245454545455,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51860,
+      "x": 0.263636363636,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerMove",
+      "tMs": 51910,
+      "x": 0.281818181818,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "pointerUp",
+      "tMs": 51960,
+      "x": 0.3,
+      "y": 0.2,
+      "pointerType": "mouse",
+      "strokeId": 1
+    },
+    {
+      "trialId": "tree2",
+      "attempt": 1,
+      "kind": "trialEnd",
+      "tMs": 52010,
+      "data": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "trialId": "text",
+      "attempt": 1,
+      "kind": "trialStart",
+      "tMs": 52360,
+      "data": {
+        "width": 600,
+        "height": 360
+      }
+    },
+    {
+      "trialId": "text",
+      "attempt": 1,
+      "kind": "textEdit",
+      "tMs": 52860,
+      "data": {
+        "inputType": "insertText",
+        "length": 6,
+        "isDeletion": false
+      }
+    },
+    {
+      "trialId": "text",
+      "attempt": 1,
+      "kind": "submit",
+      "tMs": 53360,
+      "data": {
+        "length": 6
+      }
+    },
+    {
+      "trialId": "text",
+      "attempt": 1,
+      "kind": "trialEnd",
+      "tMs": 53360,
+      "data": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "trialId": "loading",
+      "attempt": 1,
+      "kind": "trialStart",
+      "tMs": 53460,
+      "data": {
+        "width": 600,
+        "height": 360
+      }
+    },
+    {
+      "trialId": "loading",
+      "attempt": 1,
+      "kind": "loadingClose",
+      "tMs": 53660,
+      "data": {
+        "elapsedMs": 200
+      }
+    },
+    {
+      "trialId": "loading",
+      "attempt": 1,
+      "kind": "trialEnd",
+      "tMs": 53660,
+      "data": {
+        "valid": true,
+        "reason": null
+      }
+    }
+  ]
+}
