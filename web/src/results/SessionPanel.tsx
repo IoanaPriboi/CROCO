@@ -8,8 +8,8 @@ import { AnalysisPanel } from './AnalysisPanel';
 import { EventLog } from './EventLog';
 import { DrawingDetails } from './DrawingDetails';
 
-export function SessionPanel({ session, imported, exportLabel = 'Export session', analysisRefresh = 0 }: {
-  session: Session; imported: boolean; exportLabel?: string; analysisRefresh?: number;
+export function SessionPanel({ session, imported, exportLabel = 'Export session', analysisRefresh = 0, collectionOnly = false }: {
+  session: Session; imported: boolean; exportLabel?: string; analysisRefresh?: number; collectionOnly?: boolean;
 }) {
   const [error, setError] = useState('');
   const first = useMemo(() => drawingStrokes(session, 'tree1'), [session]);
@@ -42,9 +42,11 @@ export function SessionPanel({ session, imported, exportLabel = 'Export session'
     </div> : <Replay key={view} session={session} trialId={view === 'tree2' ? 'tree2' : 'tree1'} />}
     <div className="session-actions"><button className="button" type="button" onClick={download}>{exportLabel}</button></div>
     {error && <p role="alert" className="error-message">{error}</p>}
-    <p className="result-note">Export to keep a copy before closing this page.</p>
-    <AnalysisPanel session={session} refreshKey={analysisRefresh} />
-    <DrawingDetails session={session} />
+    <p className="result-note">{collectionOnly
+      ? 'Export this session, then send the JSON file and your participant code to the organizer. Nothing is uploaded automatically.'
+      : 'Export to keep a copy before closing this page.'}</p>
+    {!collectionOnly && <><AnalysisPanel session={session} refreshKey={analysisRefresh} />
+      <DrawingDetails session={session} /></>}
     <details className="session-details">
       <summary>Session details and events</summary>
       <dl><dt>Session ID</dt><dd>{session.id}</dd><dt>Protocol</dt><dd>{session.protocolId}</dd><dt>Input</dt><dd>{inputLabel}</dd><dt>Status</dt><dd>{session.status}</dd></dl>

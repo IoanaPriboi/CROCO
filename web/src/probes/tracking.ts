@@ -1,6 +1,7 @@
 import type { RecordEvent, TrialOutcome } from '../contracts';
 import { asPointerType, normalizePoint, type Point, type Rect } from './geometry';
 import { phaseAt, targetAt, TRACKING_DURATION_MS } from './target';
+import { createRandomTarget } from './randomTarget';
 
 export const MAX_FRAME_GAP_MS = 250;
 
@@ -17,6 +18,7 @@ export type TrackingState = 'idle' | 'active' | 'ended' | 'disposed';
 export type TrackingControllerOptions = {
   attempt: number;
   challengeSeed: number;
+  targetMode?: 'legacy-v1' | 'random-v1';
   record: RecordEvent;
   onComplete: (outcome: TrialOutcome) => void;
   onChange?: () => void;
@@ -30,6 +32,7 @@ export type TrackingControllerOptions = {
 export function createTrackingController(options: TrackingControllerOptions) {
   const trialId = 'tracking' as const;
   const { attempt, challengeSeed } = options;
+  const randomTarget = options.targetMode === 'random-v1' ? createRandomTarget(challengeSeed, attempt) : null;
   let state: TrackingState = 'idle';
   let surface: { width: number; height: number } | null = null;
   let startedAt = 0;
@@ -81,7 +84,9 @@ export function createTrackingController(options: TrackingControllerOptions) {
       state = 'active';
       surface = { width: size.width, height: size.height };
       lastPhase = 0;
-      options.record({ trialId, attempt, kind: 'trialStart', data: { width: size.width, height: size.height } });
+      options.record({ trialId, attempt, kind: 'trialStart', data: { width: size.width, height: size.height,
+        ...(randomTarget ? { trackingPresentation: 'random-waypoints-v1', durationMs: TRACKING_DURATION_MS, targetDiameterPx: 20 } : {}),
+      } });
       startedAt = clock();
       lastFrameAt = startedAt;
       changed();
@@ -100,13 +105,15 @@ export function createTrackingController(options: TrackingControllerOptions) {
       }
       lastFrameAt = Math.max(lastFrameAt, nowMs);
       const elapsedMs = Math.min(Math.max(0, nowMs - startedAt), TRACKING_DURATION_MS);
-      const position = targetAt(elapsedMs, challengeSeed);
+      const position = randomTarget ? randomTarget.targetAt(elapsedMs) : targetAt(elapsedMs, challengeSeed);
       target = position;
       options.record({ trialId, attempt, kind: 'targetSample', ...position, data: { elapsedMs } });
-      const phase = phaseAt(elapsedMs);
+      const phase = randomTarget ? randomTarget.phaseAt(elapsedMs) : phaseAt(elapsedMs);
       if (phase > lastPhase) {
         lastPhase = phase;
-        options.record({ trialId, attempt, kind: 'targetJump', ...position, data: { elapsedMs, jumpIndex: phase } });
+        options.record({ trialId, attempt, kind: 'targetJump', ...position, data: { elapsedMs, jumpIndex: phase,
+          ...(randomTarget ? { plannedElapsedMs: randomTarget.jumpTimesMs[phase - 1] } : {}),
+        } });
       }
       if (elapsedMs >= TRACKING_DURATION_MS) {
         finish({ valid: true, reason: null });

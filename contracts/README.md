@@ -14,6 +14,7 @@ Read in order: this document -> `types.ts` -> `features.md` for C -> `examples/R
 - `text-display.md`: text presentation versions and raw display observations, without inferred human/AI labels.
 - `data-inventory.md`: why each field is collected, intentional overlap, correlated summaries and collection limits.
 - `drawing-guide.md`: full-v2, a nonblocking 30-second guide and the single recorded reminder per tree attempt.
+- `random-tracking.md`: full-v3, bounded per-attempt variable target paths; retains the drawing guide.
 - `examples/`: synthetic development inputs and expected outputs, never experimental evidence.
 - `check_contracts.py`: fixture/schema consistency checks. Setup/run instructions in the examples README.
 
@@ -26,7 +27,8 @@ A creates `web/src/contracts.ts` with **only** `export type * from '../../contra
 | `draw-v1` | tree1 (early mentor demo) |
 | `mvp-v1` | tree1, tracking, tree2 |
 | `full-v1` | tree1, tracking, tree2, text, loading |
-| `full-v2` | same sequence, with the optional 30-second drawing guide; current live default |
+| `full-v2` | same sequence, with the optional 30-second drawing guide and legacy target path |
+| `full-v3` | same guided sequence with randomized tracking; current live default |
 | `full-gaze-v1` | same as full-v1, with optional camera setup before the trials |
 
 `schemaVersion` describes payload shape; `protocolId` describes the experiment. Changed instructions, geometry or target trajectory require a new protocol, not silently replacing an existing experiment. Do not pool protocols for fitting/evaluation.
@@ -91,7 +93,13 @@ Default clock is performance.now. Recorder owns timestamps and defensive copies;
 
 DrawingCanvas contains surface + `Start drawing` + `Done` controls. TrackingTrial contains surface + `Start tracking`; it completes at elapsed 20000ms. Neither contains global navigation, app title or results. A owns the shared instruction text (`Draw a tree.` for both trees; `Keep your pointer on the moving dot.`), progress, Stop, Retry and transitions. Probe component props come from types.ts; do not add required props without coordination.
 
-Target algorithm v1: clamp activeMs to [0,20000]; phase=0 before 7000, 1 before 14000, otherwise 2. Phase centers: (0.25,0.35), (0.70,0.65), (0.35,0.70). Let u=(activeMs−phase×7000)/1000 and direction=+1 for even seed, −1 for odd seed. x=centerX+direction×0.08×sin(2πu/6); y=centerY+0.06×sin(2πu/4). Target diameter=20 CSS pixels. Render via requestAnimationFrame; seed determines only direction. Never feed unrendered theoretical target points into analysis.
+Legacy target algorithm v1 (through full-v2): clamp activeMs to [0,20000]; phase=0 before 7000, 1 before 14000, otherwise 2. Phase centers: (0.25,0.35), (0.70,0.65), (0.35,0.70). Let u=(activeMs−phase×7000)/1000 and direction=+1 for even seed, −1 for odd seed. x=centerX+direction×0.08×sin(2πu/6); y=centerY+0.06×sin(2πu/4). Target diameter=20 CSS pixels. Render via requestAnimationFrame; seed determines only direction. Never feed unrendered theoretical target points into analysis.
+
+full-v3 uses [random-waypoints-v1](random-tracking.md). TrackingTrialProps adds
+optional targetMode ('legacy-v1' by default, 'random-v1' for full-v3). The target
+generator and jump schedule vary by seed and attempt. Canonical full-v3 markers
+are required on tracking starts, and the drawing guide applies as in full-v2.
+The recorded target samples remain the numerical source of truth.
 
 ## Exact A ↔ C API
 

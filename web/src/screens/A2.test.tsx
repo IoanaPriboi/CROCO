@@ -49,9 +49,13 @@ function file(value: unknown) {
 }
 function lastExport(): Session { return vi.mocked(exportSession).mock.calls.at(-1)![0]; }
 
-it.each(['mvp-v1', 'full-v1', 'full-v2'] as const)('runs %s in order, hides tree1 during tree2, and exports a valid sequence', protocol => {
+it.each([
+  ['mvp-v1', false], ['full-v1', false], ['full-v2', false], ['full-v2', true], ['full-v3', false], ['full-v3', true],
+] as const)('runs %s (collection only: %s) in order and exports a valid sequence', (protocol, collectionOnly) => {
   const frames = rafClock();
-  render(<StrictMode><App protocol={protocol} /></StrictMode>);
+  const fetcher = vi.fn().mockRejectedValue(new Error('No backend in this test.'));
+  vi.stubGlobal('fetch', fetcher);
+  render(<StrictMode><App protocol={protocol} collectionOnly={collectionOnly} /></StrictMode>);
   click('Start session');
   expect(screen.queryByRole('img', { name: 'Tracking area with a moving dot' })).toBeNull();
   tree(50);
@@ -61,10 +65,10 @@ it.each(['mvp-v1', 'full-v1', 'full-v2'] as const)('runs %s in order, hides tree
   fireEvent.pointerMove(screen.getByRole('img', { name: 'Tracking area with a moving dot' }), { pointerType: 'mouse', pointerId: 1, clientX: 250, clientY: 180 });
   act(() => vi.advanceTimersByTime(20016));
   expect(screen.getByText('Tree 2 of 2')).toBeVisible();
-  expect(screen.getByRole('heading', { name: protocol === 'full-v2' ? 'Draw one simple tree.' : 'Draw a tree.' })).toBeVisible();
+  expect(screen.getByRole('heading', { name: ['full-v2', 'full-v3'].includes(protocol) ? 'Draw one simple tree.' : 'Draw a tree.' })).toBeVisible();
   expect(document.querySelector('svg')).toBeNull();
   tree(200);
-  if (protocol === 'full-v1' || protocol === 'full-v2') {
+  if (protocol !== 'mvp-v1') {
     fireEvent.input(screen.getByRole('textbox', { name: 'Your answer' }), { target: { value: 'private-test-answer' }, inputType: 'insertFromPaste' });
     click('Submit'); click('Close');
   }
@@ -74,17 +78,30 @@ it.each(['mvp-v1', 'full-v1', 'full-v2'] as const)('runs %s in order, hides tree
   const session = parseSession(serializeSession(lastExport()));
   expect(session.protocolId).toBe(protocol);
   expect(session.status).toBe('complete');
-  if (protocol === 'full-v2') {
+  if (protocol === 'full-v2' || protocol === 'full-v3') {
     expect(session.events.filter(e => e.kind === 'trialStart' && e.trialId.startsWith('tree')).map(e => e.data?.guideTargetMs)).toEqual([30000, 30000]);
   }
   expect(session.events.filter(e => e.kind === 'trialStart').map(e => e.trialId)).toEqual(protocol === 'mvp-v1' ? ['tree1', 'tracking', 'tree2'] : ['tree1', 'tracking', 'tree2', 'text', 'loading']);
   expect(session.events.filter(e => e.kind === 'trialEnd')).toHaveLength(protocol === 'mvp-v1' ? 3 : 5);
   expect(JSON.stringify(session)).not.toContain('private-test-answer');
   expect(session.events.filter(e => e.kind === 'targetJump').map(e => e.data?.jumpIndex)).toEqual([1, 2]);
+  if (protocol === 'full-v3') {
+    expect(session.events.find(e => e.trialId === 'tracking' && e.kind === 'trialStart')?.data).toMatchObject({ trackingPresentation: 'random-waypoints-v1' });
+    const withoutMarker = structuredClone(session);
+    delete withoutMarker.events.find(e => e.trialId === 'tracking' && e.kind === 'trialStart')!.data!.trackingPresentation;
+    expect(() => parseSession(JSON.stringify(withoutMarker))).toThrow();
+  }
   click('Tree 1'); click('Play');
   click('Tree 2');
   expect(screen.getByRole('button', { name: 'Play' })).toBeVisible();
   expect(frames.size).toBe(0);
+  if (collectionOnly) {
+    expect(fetcher).not.toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: 'Lab' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Save to server' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Analyze drawing process' })).toBeNull();
+    expect(screen.getByText(/send the JSON file and your participant code/)).toBeVisible();
+  }
 });
 
 it('retries hidden tracking and stops without losing the completed first tree', () => {
@@ -123,4 +140,16 @@ it('keeps an imported comparison separate and retains both sessions after a reje
   click('Export comparison'); expect(lastExport()).toEqual(other);
   click('Remove comparison');
   expect(screen.queryByRole('region', { name: 'Imported comparison' })).toBeNull();
+});
+
+it('imports and exports unchanged data in collection mode without contacting a backend', async () => {
+  const fetcher = vi.fn();
+  vi.stubGlobal('fetch', fetcher);
+  render(<App collectionOnly />);
+  expect(screen.getByText(/Interactions stay in this page/)).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Lab' })).toBeNull();
+  await userEvent.upload(screen.getByLabelText('Import session file'), file(fixture));
+  click('Export session');
+  expect(lastExport()).toEqual(fixture);
+  expect(fetcher).not.toHaveBeenCalled();
 });

@@ -7,7 +7,7 @@ import './probes.css';
 
 /** 20 s moving-dot probe. A supplies the instruction text, Stop and Retry. */
 export function TrackingTrial(props: TrackingTrialProps) {
-  const { attempt, challengeSeed } = props;
+  const { attempt, challengeSeed, targetMode } = props;
   const surfaceRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const controllerRef = useRef<TrackingController | null>(null);
@@ -20,6 +20,7 @@ export function TrackingTrial(props: TrackingTrialProps) {
     const controller = createTrackingController({
       attempt,
       challengeSeed,
+      targetMode,
       record: (event) => propsRef.current.record(event),
       onComplete: (outcome) => propsRef.current.onComplete(outcome),
       onChange: () => {
@@ -54,7 +55,7 @@ export function TrackingTrial(props: TrackingTrialProps) {
       controller.dispose();
       if (controllerRef.current === controller) controllerRef.current = null;
     };
-  }, [attempt, challengeSeed]);
+  }, [attempt, challengeSeed, targetMode]);
 
   const loop = (controller: TrackingController) => {
     rafRef.current = requestAnimationFrame(() => {
