@@ -26,7 +26,7 @@ function setup() {
 it('marks the new presentation and records missing visual-viewport data as null', () => {
   const test = setup();
   expect(test.events()).toHaveLength(1);
-  expect(test.events()[0].data).toMatchObject({ presentation: 'static-distorted-v3-20px', displayCapture: 'text-viewport-v1',
+  expect(test.events()[0].data).toMatchObject({ presentation: 'static-distorted-v4-5px-seeded', displayCapture: 'text-viewport-v1',
     viewportWidth: 1000, viewportHeight: 800, pixelRatio: 1, visualScale: null });
 });
 it('records desktop display changes even when the panel has the same size, with no claimed zoom verdict', () => {

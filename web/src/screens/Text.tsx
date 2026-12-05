@@ -3,13 +3,15 @@ import type { TrialProps } from '../contracts';
 import { TrialFrame } from './TrialFrame';
 import type { ProbeScreenProps } from './TrialFrame';
 import { usePanelTrial } from './usePanelTrial';
+import { textCodeFor } from './textCode';
 
 function TextTrial(props: TrialProps & { nowMs: () => number }) {
   const [answer, setAnswer] = useState('');
-  const { panel, record, finish } = usePanelTrial(props, undefined, { presentation: 'static-distorted-v3-20px' });
+  const code = textCodeFor(props.challengeSeed);
+  const { panel, record, finish } = usePanelTrial(props, undefined, { presentation: 'static-distorted-v4-5px-seeded' });
   return <div ref={panel} className="text-panel">
-    <p className="challenge-text" aria-label="Text to copy: CROCO8">
-      {'CROCO8'.split('').map((letter, index) => <span key={index} aria-hidden="true">{letter}</span>)}
+    <p className="challenge-text" aria-label={`Text to copy: ${code}`}>
+      {code.split('').map((letter, index) => <span key={index} aria-hidden="true">{letter}</span>)}
     </p>
     <form onSubmit={event => { event.preventDefault(); if (answer.trim()) finish('submit', { length: answer.trim().length }); }}>
       <label htmlFor="text-answer">Your answer</label>
