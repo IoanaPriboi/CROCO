@@ -5,6 +5,7 @@ import { drawingAttempt, drawingStrokes } from './drawing';
 import { Replay } from './Replay';
 import { TreeOverlay } from './TreeOverlay';
 import { AnalysisPanel } from './AnalysisPanel';
+import { EventLog } from './EventLog';
 
 export function SessionPanel({ session, imported, exportLabel = 'Export session', analysisRefresh = 0 }: {
   session: Session; imported: boolean; exportLabel?: string; analysisRefresh?: number;
@@ -45,10 +46,7 @@ export function SessionPanel({ session, imported, exportLabel = 'Export session'
     <details className="session-details">
       <summary>Session details and events</summary>
       <dl><dt>Session ID</dt><dd>{session.id}</dd><dt>Protocol</dt><dd>{session.protocolId}</dd><dt>Input</dt><dd>{inputLabel}</dd><dt>Status</dt><dd>{session.status}</dd></dl>
-      <ol className="event-log">{session.events.slice(0, 200).map((event, index) =>
-        <li key={index}><time>{(event.tMs / 1000).toFixed(2)} s</time> {event.trialId}, attempt {event.attempt}: {event.kind}</li>)}
-      </ol>
-      {session.events.length > 200 && <p>Showing the first 200 events. Export includes all {session.events.length} events.</p>}
+      <EventLog events={session.events} />
     </details>
   </>;
 }

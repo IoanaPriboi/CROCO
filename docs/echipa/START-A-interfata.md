@@ -95,8 +95,9 @@ retry/stop/import and run the build; do not modify B's probes.
 
 **Fișiere:** `screens/Text.tsx`, `screens/Loading.tsx`, `screens/Loading.test.tsx`, `api/client.ts`, `api/client.test.ts`, App/flow/results.
 
-- [x] Adaugă full-v1. Textul `CROCO8` are 32px, contrast bun, distorsiune ușoară statică. Submit acceptă orice input nevid după trim. Loghează numai metadatele contractului, niciodată caracterele introduse. Paste permis.
+- [x] Adaugă full-v1. Textul `CROCO8` are 32px, contrast bun, distorsiune statică. Revizia cerută după A4 mărește deformarea și înregistrează `static-distorted-v2`. Submit acceptă orice input nevid după trim. Loghează numai metadatele contractului, niciodată caracterele introduse. Paste permis.
 - [x] Loading: cerc, X de la început, timeout 12000ms, o singură funcție protejată de finalizare. Loghează loadingClose SAU loadingTimeout + un trialEnd. Respectă reduced-motion și regulile pentru tab ascuns din contract.
+- [x] Revizie cerută după A4: pointer down/up/cancel în pagina aplicației și mișcări eșantionate la minimum 34ms, numai în timpul loading-ului. Datele au coordonate viewport și zonă; contractul comun include extensia. Filtrul din rezultate permite inspectarea evenimentelor Loading. Nu schimbă scorul.
 - [x] Teste cu fake timers: X imediat; timeout; click+timeout simultan -> un callback; după unmount nu apare callback. Revenirea din tab ascuns este acoperită de testul cu ceas controlat; în Chrome a fost verificat și ciclul suspend/resume.
 - [x] client.ts exportă `analyzeSession(session: Session): Promise<AnalysisResult>` și `saveSession(session: Session): Promise<SaveResponse>`. Folosește endpointurile relative din contract, fără token operator pentru upload normal.
 - [x] Afișează valori reale sau motivul null, fără procent de umanitate. La eroare păstrează Session și arată Retry/Export. Un răspuns întârziat al unei sesiuni vechi nu înlocuiește rezultatul sesiunii noi.

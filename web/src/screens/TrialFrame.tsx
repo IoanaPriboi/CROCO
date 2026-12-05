@@ -34,7 +34,7 @@ export function TrialFrame({ recorder, challengeSeed, onAdvance, onFinish, onEve
   return <section className="trial-screen" aria-labelledby="page-title">
     <div className="screen-heading">
       <div><p className="screen-caption">{caption}</p><h1 id="page-title" tabIndex={-1}>{title}</h1></div>
-      <button type="button" className="button secondary" onClick={stop}>Stop session</button>
+      <button type="button" className="button secondary" data-loading-action={trialId === 'loading' ? 'stop' : undefined} onClick={stop}>Stop session</button>
     </div>
     {!fits && <p className="notice" role="status">Restore the window size to keep the challenge areas the same size.</p>}
     <div inert={!fits}>

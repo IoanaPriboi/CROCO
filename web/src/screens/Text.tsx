@@ -6,7 +6,7 @@ import { usePanelTrial } from './usePanelTrial';
 
 function TextTrial(props: TrialProps & { nowMs: () => number }) {
   const [answer, setAnswer] = useState('');
-  const { panel, record, finish } = usePanelTrial(props);
+  const { panel, record, finish } = usePanelTrial(props, undefined, { presentation: 'static-distorted-v2' });
   return <div ref={panel} className="text-panel">
     <p className="challenge-text" aria-label="Text to copy: CROCO8">
       {'CROCO8'.split('').map((letter, index) => <span key={index} aria-hidden="true">{letter}</span>)}

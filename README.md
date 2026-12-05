@@ -83,6 +83,8 @@ La rezultate, analiza pornește automat. `Save to server` salvează explicit în
 
 Butonul `Lab` apare pe început și rezultate, niciodată în timpul unei probe. La revenire, sesiunea și comparația importată sunt păstrate, iar analiza este actualizată.
 
+Revizia locală cerută după testarea A4 înregistrează și apăsările/mișcările pointerului în pagina aplicației pe durata loading-ului. În rezultate, deschideți `Session details and events`, apoi `Show events for: Loading`. Exportul include toate evenimentele, coordonate viewport și zona interacțiunii. Textul are o distorsiune statică mai pronunțată, marcată `static-distorted-v2`. Sesiunile vechi rămân valide; absența datelor de loading în ele înseamnă că nu erau măsurate. [Predarea reviziei text/loading](docs/echipa/LIVRARE-loading-text.md).
+
 Laboratorul cere un token operator configurat în procesul backendului. Un server pornit fără `CROCO_OPERATOR_TOKEN` răspunde cu 503; acesta este comportamentul intenționat. Configurați tokenul înainte de pornire, conform [runbook-ului backend](docs/backend-runbook.md). Nu trimiteți tokenul în chat sau în Git. Pentru introducere fără afișarea valorii în terminal, din `api/`, după oprirea backendului anterior:
 
 ```powershell

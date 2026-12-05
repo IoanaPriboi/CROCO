@@ -749,11 +749,35 @@
                 "enum": [
                   "tree1",
                   "tracking",
-                  "tree2"
+                  "tree2",
+                  "loading"
                 ]
               }
             },
             "required": []
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trialId": { "const": "loading" },
+              "kind": { "enum": ["pointerDown", "pointerMove", "pointerUp", "pointerCancel"] }
+            }
+          },
+          "then": {
+            "required": ["data"],
+            "properties": {
+              "data": {
+                "type": "object",
+                "required": ["coordinateSpace", "viewportWidth", "viewportHeight", "region"],
+                "properties": {
+                  "coordinateSpace": { "const": "viewport" },
+                  "viewportWidth": { "type": "number", "exclusiveMinimum": 0 },
+                  "viewportHeight": { "type": "number", "exclusiveMinimum": 0 },
+                  "region": { "enum": ["panel", "page", "close", "stop"] }
+                }
+              }
+            }
           }
         }
       ]
