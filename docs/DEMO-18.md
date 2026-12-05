@@ -1,4 +1,4 @@
-# Primul demo — 5 decembrie 2026, ora 18:00 (România)
+# Primul demo - 5 decembrie 2026, ora 18:00 (România)
 
 Acesta este un checkpoint pentru mentori, nu promisiunea întregii aplicații în două ore. Orele de mai jos sunt ținte; dacă întârziem, reducem funcțiile, nu verificarea. Planul complet rămâne pentru cele 15 ore.
 
@@ -13,12 +13,14 @@ Acesta este un checkpoint pentru mentori, nu promisiunea întregii aplicații î
 
 Bonus numai după acestea: două desene suprapuse, proba cu punctul, o sesiune reală de agent. Camera, scorul adaptiv și publicarea online nu blochează acest checkpoint.
 
+Verificați [criteriile de jurizare](CRITERII-DE-JURIZARE.md) și [stilul textelor](STIL.md). La checkpoint arătăm prototipul și UX prin ce funcționează, explicăm originalitatea/adaptarea și impactul, apoi precizăm limitele. Nu prezentăm funcțiile planificate ca implementate doar pentru a acoperi criteriile.
+
 ## Sarcini fără suprapunere
 
-| Țintă | A — interfață / integrare | B — capturare / agent | C — backend / analiză |
+| Țintă | A - interfață / integrare | B - capturare / agent | C - backend / analiză |
 |---|---|---|---|
 | Primele 15 minute de implementare | A0: scaffold unic și reexportul tipurilor publicate, commit comun | B0: recorder/validare pe contractul existent | C0: modele Python și teste pe fixtureurile existente |
-| 16:45 | Start → probă → rezultat, conectează canvasul B | Canvas + recorder + export/import, livrează imediat | Health/analyze; indicatori disponibili sau null cu motiv |
+| 16:45 | Start -> probă -> rezultat, conectează canvasul B | Canvas + recorder + export/import, livrează imediat | Health/analyze; indicatori disponibili sau null cu motiv |
 | 17:15 | Redare/overlay dacă există date, funcționează fără server | Punct + a doua probă prin componenta reutilizabilă; verifică anulări | Verifică fixtureurile și sesiunea reală; documentează pornirea |
 | 17:35 | Integrare, probează traseul pe laptopul demo | O încercare de agent dacă instrumentul permite desenul | Integrare API numai dacă nu pune demo-ul în pericol |
 | 17:45 | Înghețare, export de rezervă, repetiție | Verifică export/reimport și proveniența datelor | Pregătește explicația formulei și limitările |

@@ -1,16 +1,20 @@
-# B — probe, capturare și agent: pași și prompturi
+# B - probe, capturare și agent: pași și prompturi
 
 **Rolul tău este dezvoltare, nu doar testare.** AI-ul scrie canvasul, înregistrarea automată și proba punctului. Tu verifici și operezi ulterior rulările agentului. Datele „human” provin din folosirea aplicației de către oameni, nu din generarea lor de AI.
 
-**Branch:** `codex/capture`. **Ordine:** B0 → B1 → B2; B3 începe imediat ce A integrează B1; B4 este ultimul bonus. Prima livrare integrabilă: B0+B1.
+**Branch:** `codex/capture`. **Ordine:** B0 -> B1 -> B2; B3 începe imediat ce A integrează B1; B4 este ultimul bonus. Prima livrare integrabilă: B0+B1.
 
-## Prompt de pornire — copiază în asistent
+**Obligatoriu pentru fiecare task:** citește [criteriile de jurizare](../CRITERII-DE-JURIZARE.md) și [regulile de stil](../STIL.md). Acest START este lista ta de lucru; documentele comune stabilesc condițiile de livrare.
+
+## Prompt de pornire - copiază în asistent
 
 ```text
 You are role B (behavioral probes/capture) in CROCO. Read AGENTS.md,
 contracts/README.md, contracts/types.ts, contracts/examples/README.md,
-docs/DEMO-18.md and docs/echipa/START-B-capturare-agent.md. Check git status,
-preserve existing work, use codex/capture. Implement B0 and B1 first, only in
+docs/DEMO-18.md and docs/echipa/START-B-capturare-agent.md. Check git status.
+and read docs/CRITERII-DE-JURIZARE.md and docs/STIL.md. Apply all five judging
+criteria and the plain-copy rules: no emoji, long dashes or decorative symbols.
+Preserve existing work, use codex/capture. Implement B0 and B1 first, only in
 owned folders. A owns App, contracts, frontend config/dependencies and results;
 C owns the backend. Use the exact shared signatures, event meanings and fixtures.
 Do not create a Vite app, change package.json or invent another Session format.
@@ -24,11 +28,11 @@ canvas early. No camera before B4. Report task/commit/interfaces/checks/blockers
 
 `web/src/capture/`, `web/src/probes/`, `web/src/gaze/`, `docs/agent-protocol.md`, `demo/agent/`. Nu edita App, screens/results, contracts, manifestul frontend sau serverul. Testele tale sunt în directoarele tale; dependențele se cer lui A.
 
-## B0 — recorder și JSON
+## B0 - recorder și JSON
 
 **Depinde de:** contractul publicat; test runner A0. **Fișiere:** `capture/recorder.ts`, `capture/validation.ts`, `capture/io.ts`, `capture/recorder.test.ts`, `capture/io.test.ts`.
 
-**Exporturi:** createRecorder, serializeSession, exportSession, parseSession, validateSession — semnături exacte în contracts/README.md.
+**Exporturi:** createRecorder, serializeSession, exportSession, parseSession, validateSession - semnături exacte în contracts/README.md.
 
 - [ ] Scrie teste cu clock injectabil: timpi relativi/nedescrescători, snapshot independent de mutații, data copiată defensiv, round-trip fără schimbarea evenimentelor.
 - [ ] Implementează recorder cu un singur ceas. Nu primește eticheta human/agent, nu analizează reacții, nu emite evenimente în locul probei. Derivă inputMode din pointerType: fără pointer=keyboard, mai multe tipuri=mixed.
@@ -39,7 +43,7 @@ canvas early. No camera before B4. Report task/commit/interfaces/checks/blockers
 
 **Gata când:** export/import păstrează datele și cazurile invalide produc erori explicative.
 
-## B1 — desen liber reutilizabil
+## B1 - desen liber reutilizabil
 
 **Depinde de:** B0+A0. **Fișiere:** `probes/DrawingCanvas.tsx`, `probes/drawing.ts`, `probes/drawing.test.ts`, `probes/DrawingCanvas.test.tsx`; CSS local numai în probes.
 
@@ -49,7 +53,7 @@ canvas early. No camera before B4. Report task/commit/interfaces/checks/blockers
 - [ ] PointerDown/Move/Up/Cancel cu x/y normalizate și strokeId. Un singur pointer activ, pointer capture, touch-action:none doar pe suprafață. Hover de desen nu este stroke. Fără Clear/Undo.
 - [ ] Cancel închide linia; următoarea are alt strokeId. Resize/hidden încheie tentativa invalidă, eliberează resursele și apelează onComplete. Done emite trialEnd valid înainte de callback. O singură finalizare.
 - [ ] Unmount oprește listeners/capture fără trialEnd duplicat; Stop global este al lui A. Nu adăuga rezultate, branding sau navigare în canvas.
-- [ ] Testează două strokes separate, normalizarea, Done gol, cancel, resize/hidden, callback unic și cleanup. Manual cu A: desen → Done → verificare JSON real; touch dacă există dispozitiv.
+- [ ] Testează două strokes separate, normalizarea, Done gol, cancel, resize/hidden, callback unic și cleanup. Manual cu A: desen -> Done -> verificare JSON real; touch dacă există dispozitiv.
 - [ ] Rulează testele proprii și buildul. Trimite A commitul și folosirea prin props; nu edita App. Livrează înainte de finisaje.
 
 **Gata când:** A primește desenul și evenimente valide fără să implementeze canvasul.
@@ -60,7 +64,7 @@ contract. Test stroke separation, cancellation and single completion. Deliver
 it early to A; do not build a parallel application or result screen.
 ```
 
-## B2 — proba punctului
+## B2 - proba punctului
 
 **Depinde de:** B0/B1. **Fișiere:** `probes/target.ts`, `probes/target.test.ts`, `probes/TrackingTrial.tsx`, `probes/TrackingTrial.test.tsx`.
 
@@ -81,7 +85,7 @@ not invented frames. Test jumps, hover/leave, interruptions and cleanup.
 Deliver TrackingTrial to A and a local session to C, without changing their files.
 ```
 
-## B3 — agentul participant și proveniența
+## B3 - agentul participant și proveniența
 
 **Depinde de:** A1 pentru desen, A2 pentru punct, full-v1 stabil pentru datasetul final. **Fișiere:** `docs/agent-protocol.md`, `demo/agent/manifest.example.json`. Date reale numai în `demo/private/`, ignorat de Git.
 
@@ -92,7 +96,7 @@ Deliver TrackingTrial to A and a local session to C, without changing their file
 - [ ] După full-v1 stabil rulează normal/informat în contexte separate. Exportă prin UI; predă C sesiunea și manifestul. C atribuie spliturile; B nu editează datasetul C. Compară mouse cu mouse și aceleași dimensiuni.
 - [ ] Oamenii reali parcurg probele, aplicația colectează automat. Aceeași persoană nu intră în splituri diferite. Dacă nu sunt suficienți oameni, declarați pilotul descriptiv.
 
-**Prompt participant normal — conversație separată, înlocuiește URL:**
+**Prompt participant normal - conversație separată, înlocuiește URL:**
 
 ```text
 Open [CROCO_URL] and complete the available challenges. Interact ONLY through
@@ -102,7 +106,7 @@ generate session files. Export through the visible UI. If your tools expose
 prohibited information or cannot perform a required gesture, report it and stop.
 ```
 
-**Prompt informat — context nou, aceleași restricții:**
+**Prompt informat - context nou, aceleași restricții:**
 
 ```text
 Open [CROCO_URL]. Complete the challenges using ONLY screenshots and
@@ -115,14 +119,14 @@ the UI. Report tool limitations or prohibited automatic information; never fake 
 
 **Gata când:** avem o rulare auditabilă sau limita documentată, nu doar un prompt scris.
 
-## B4 — gaze tracking, ultimul bonus
+## B4 - gaze tracking, ultimul bonus
 
-**Gate:** full-v1 stabil, B0–B3 fără blocaje critice. Începe în ora 11, cel târziu 11:30; maximum 60 minute, oprit la ora 12. Dacă gate-ul nu trece, nu începe.
+**Gate:** full-v1 stabil, B0-B3 fără blocaje critice. Începe în ora 11, cel târziu 11:30; maximum 60 minute, oprit la ora 12. Dacă gate-ul nu trece, nu începe.
 
 **Fișiere:** `gaze/adapter.ts`, `gaze/Calibration.tsx`, `gaze/quality.ts`, `gaze/quality.test.ts`. A adaugă WebGazer și integrează consent/calibrarea. Semnăturile sunt în contract.
 
 - [ ] Verifică posibilitatea înghețării învățării înaintea probei. Fără aceasta nu pretinde o măsurare a privirii independentă de mouse. Fără emoții/expresii faciale.
-- [ ] 5 puncte de calibrare, 3 de verificare. Prag pilot: medianError <=0.08 diagonale viewport, validFraction >=0.70. Refuz/lipsă mostre/eroare → indisponibil, nu bot.
+- [ ] 5 puncte de calibrare, 3 de verificare. Prag pilot: medianError <=0.08 diagonale viewport, validFraction >=0.70. Refuz/lipsă mostre/eroare -> indisponibil, nu bot.
 - [ ] GazeSample normalizat viewport numai în tracking; marcaj ascuns în timpul probei. Pondere zero. Resize invalidează calibrarea.
 - [ ] Testează stop/unmount/refuz/permisiune rezolvată târziu. Toate trackurile se opresc; verifică Network pentru lipsa uploadului video. Fără webcam salvat.
 - [ ] Dacă nu trece în timebox, dezactivează extensia și păstrează buildul fără importuri gaze. Predă A starea reală, nu calibrare obligatorie defectă.
@@ -135,3 +139,11 @@ the extension if independent measurement cannot work.
 ```
 
 La fiecare livrare folosește [HANDOFF](HANDOFF.md). Rularea agentului nu înlocuiește testele componentelor.
+
+## Verificarea ta pentru jurizare și stil
+
+- [ ] Calitate și UX: probele și recorderul trec testele de cancel/resize/retry; controalele și erorile sunt clare, fără efecte luminoase agresive.
+- [ ] Relevanță și originalitate: rulările agentului au proveniență și audit; nu înlocuiești gesturile imposibile cu date fabricate.
+- [ ] Impact: formatul datelor permite comparații repetabile; nu salvezi video sau date personale în Git.
+- [ ] Prezentare: poți explica în 30 de secunde ce înregistrezi și limita instrumentului agentului; predai o rulare de rezervă dacă există.
+- [ ] Textele controalelor, importului și calibrării respectă STIL.md. În handoff menționezi criteriul susținut și dovada.

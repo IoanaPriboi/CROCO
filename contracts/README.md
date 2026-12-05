@@ -2,7 +2,7 @@
 
 This folder is the integration authority for A, B and C. **It already exists: do not independently recreate it.** `types.ts` is the canonical TypeScript declaration; the JSON schemas validate wire payloads. Runtime code belongs to its owner, not here. Changes require coordination through A and compatible updates to types, schemas, fixtures and documentation.
 
-Read in order: this document → `types.ts` → `features.md` for C → `examples/README.md`. The role START files explain the implementation steps. All interface names and UI strings are English.
+Read in order: this document -> `types.ts` -> `features.md` for C -> `examples/README.md`. The role START files explain the implementation steps. All interface names and UI strings are English.
 
 ## Files and imports
 
@@ -39,7 +39,7 @@ A creates `web/src/contracts.ts` with **only** `export type * from '../../contra
 
 The probe surface has a 600×360 CSS-pixel desktop size and a 5:3 aspect ratio. It may shrink to fit the screen. Record the actual bounding-box dimensions at trialStart; do not use canvas backing-store dimensions. DPR only affects rendering. Both trees and tracking use the same surface dimensions within a session. A controls the surrounding layout; B controls the actual probe surface.
 
-`x/y` are finite numbers in [0,1] relative to the probe bounding box; viewport-normalized gaze is the exception. No raw clientX/clientY in exports. Pointer positions outside a captured drawing are clamped at the edge. For comparison/calibration, match protocol, inputMode and actual surface dimensions; mixed input is not eligible for a full index. InputMode is derived from actual pointer events; switch to mixed if more than one pointer type occurs. No pointer data → keyboard. UI selection is not ground truth.
+`x/y` are finite numbers in [0,1] relative to the probe bounding box; viewport-normalized gaze is the exception. No raw clientX/clientY in exports. Pointer positions outside a captured drawing are clamped at the edge. For comparison/calibration, match protocol, inputMode and actual surface dimensions; mixed input is not eligible for a full index. InputMode is derived from actual pointer events; switch to mixed if more than one pointer type occurs. No pointer data -> keyboard. UI selection is not ground truth.
 
 | kind | Required fields/data and meaning |
 |---|---|
@@ -81,7 +81,7 @@ Target algorithm v1: clamp activeMs to [0,20000]; phase=0 before 7000, 1 before 
 
 ## Exact A ↔ C API
 
-Frontend uses relative `/api` URLs. A configures Vite dev proxy `/api` → `http://127.0.0.1:8000`; dev port 5173 with strictPort=true. Local demo uses this proxy. Production routing is a later deployment concern, not a second API design.
+Frontend uses relative `/api` URLs. A configures Vite dev proxy `/api` -> `http://127.0.0.1:8000`; dev port 5173 with strictPort=true. Local demo uses this proxy. Production routing is a later deployment concern, not a second API design.
 
 | Method/path | Request | Response |
 |---|---|---|

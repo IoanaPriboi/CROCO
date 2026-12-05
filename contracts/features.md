@@ -1,4 +1,4 @@
-# CROCO numerical rules v1 — implemented only by C
+# CROCO numerical rules v1 - implemented only by C
 
 These are deterministic pilot rules, not validated biometric classifiers. Do not infer identity, emotion or human probability. Computation lives in Python; A only renders API results and raw drawings.
 
@@ -12,9 +12,9 @@ For geometric probes, read w/h from trialStart. Convert normalized deltas into d
 
 For each tree, group points by attempt and strokeId; include pointerDown/Move/Up coordinates in timestamp order. Do not use hover points or join strokes. At duplicate timestamps keep the last point. Break interpolation runs at gaps >200ms and pointerCancel. For each run, interpolate linearly on a 50ms grid starting at that run's first point, ending at its last point without extrapolation. Each adjacent grid pair yields one velocity. Require at least 10 velocities per tree for its speed statistics. A stationary segment has speed zero (do not discard it).
 
-- `drawSpeedCV`: population standard deviation of tree1 velocities divided by their mean. Mean zero → null with reason `zero-mean-speed`.
-- `treeSpeedChange`: abs(median(v1)−median(v2))/((median(v1)+median(v2))/2). Denominator zero → null with reason `zero-median-speed`. Both trees need >=10 velocity segments. Range [0,2].
-- Empty/short/unclosed/cancelled data with insufficient segments → null with a specific reason (e.g. `insufficient-tree1-samples`). Never interpolate across a cancelled stroke into the next stroke.
+- `drawSpeedCV`: population standard deviation of tree1 velocities divided by their mean. Mean zero -> null with reason `zero-mean-speed`.
+- `treeSpeedChange`: abs(median(v1)−median(v2))/((median(v1)+median(v2))/2). Denominator zero -> null with reason `zero-median-speed`. Both trees need >=10 velocity segments. Range [0,2].
+- Empty/short/unclosed/cancelled data with insufficient segments -> null with a specific reason (e.g. `insufficient-tree1-samples`). Never interpolate across a cancelled stroke into the next stroke.
 
 ## Tracking error
 
@@ -32,8 +32,8 @@ Only complete, comparable sessions with all three feature values may enter fitti
 2. Weighting needs at least two distinct human groups and two agentNormal sessions. Adapted weighting also needs at least two agentInformed sessions. These minimums allow a small demo, not an accuracy claim.
 3. Flag a feature if value < lower OR value > upper (boundaries are not flagged).
 4. For feature j: F=humanFlagged/humanValid; normalD=normalFlagged/normalValid. Baseline D=normalD. Adapted D=(normalD+informedFlagged/informedValid)/2. Weight[j]=max(0,D−F)/3. Missing required denominator blocks fitting; zero is not a replacement for a missing group.
-5. Index=sum(weight[j] for flagged features). No normalization of weights, no conversion to probability, no automatic human/bot verdict or threshold. All weights zero → index=0 and message `No separating evidence in this configuration.`
-6. Missing feature, incomplete session or incompatible cohort → index=null, English explanation. Return available raw features; never infer bot from missing input/camera. For no compatible config all flags remain null. With a compatible config flags can be computed for valid features, but an incomplete index stays null.
+5. Index=sum(weight[j] for flagged features). No normalization of weights, no conversion to probability, no automatic human/bot verdict or threshold. All weights zero -> index=0 and message `No separating evidence in this configuration.`
+6. Missing feature, incomplete session or incompatible cohort -> index=null, English explanation. Return available raw features; never infer bot from missing input/camera. For no compatible config all flags remain null. With a compatible config flags can be computed for valid features, but an incomplete index stays null.
 
 Baseline and adapted configurations used for a before/after comparison MUST use the same reference IDs, same human/normal weighting IDs and same evaluation IDs; adapted adds informed weighting IDs. Do not refit rules when adding an informed strategy. Store configs immutably with unique versions, source IDs, counts and weights. The latest config per compatible cohort may become active for /analyze; /evaluate takes an explicit version.
 
@@ -54,10 +54,10 @@ fit_rules checks numerical/protocol compatibility; lab orchestration checks huma
 
 ## Required numerical checks
 
-- Constant nonzero tree1 speed → drawSpeedCV=0; medians 1 and 2 → treeSpeedChange=2/3 (relative/absolute tolerance 1e-9).
-- Same median speeds → 0; both zero → unavailable treeSpeedChange, not 0.
-- Pointer always at recorded target → trackingError=0; 49% coverage → unavailable; 50% coverage → defined.
+- Constant nonzero tree1 speed -> drawSpeedCV=0; medians 1 and 2 -> treeSpeedChange=2/3 (relative/absolute tolerance 1e-9).
+- Same median speeds -> 0; both zero -> unavailable treeSpeedChange, not 0.
+- Pointer always at recorded target -> trackingError=0; 49% coverage -> unavailable; 50% coverage -> defined.
 - Invalid last attempt must not reuse a prior valid attempt; no interpolation across stroke/gap/cancel boundaries.
-- D=.8,F=.2 → weight=.2; D=.4,F=.2 → weight=1/15; D<F → 0.
-- Adapted normalD=.8,informedD=.2,F=.2 → weight=.1.
-- All weights zero → no human verdict; missing cohort blocks calibration; exact rule boundary → false flag.
+- D=.8,F=.2 -> weight=.2; D=.4,F=.2 -> weight=1/15; D<F -> 0.
+- Adapted normalD=.8,informedD=.2,F=.2 -> weight=.1.
+- All weights zero -> no human verdict; missing cohort blocks calibration; exact rule boundary -> false flag.

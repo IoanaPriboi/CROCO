@@ -1,4 +1,4 @@
-# Synthetic development fixtures — not human or agent recordings
+# Synthetic development fixtures - not human or agent recordings
 
 Every file here is deliberately constructed for integration tests. Do not include these sessions in a dataset, lab calibration or demo results presented as real. The `synthetic-` IDs and `.synthetic.json` filenames are intentional.
 

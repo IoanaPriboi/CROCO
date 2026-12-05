@@ -1,6 +1,6 @@
 # CROCO
 
-**Challenge–Response Observation for Classifying Operators**
+**Challenge-Response Observation for Classifying Operators**
 
 *Human or AI?*
 
@@ -17,11 +17,13 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 3. Citiți [regulile pentru AI](AGENTS.md) și [modul de lucru Git](CONTRIBUTING.md).
 4. [Contractul comun](contracts/README.md) există deja. A începe A0 (baza frontend); B începe B0 (recorder/validare), C începe C0/C1 (modele/analiză). B așteaptă A0 numai pentru rularea testelor frontend. Nu creați trei aplicații.
 
+**Ce urmăriți:** fiecare lucrează din propriul START, în ordinea taskurilor și cu checkboxurile de acolo. Înainte de primul task citește și AGENTS.md, [criteriile de jurizare](docs/CRITERII-DE-JURIZARE.md), [regulile de stil](docs/STIL.md) și contractul comun. Planul lung este pentru ordinea integrării, nu un al doilea set de taskuri de executat separat.
+
 | Rol | Responsabilitate | Instrucțiuni | Branch |
 |---|---|---|---|
-| A — de atribuit | Interfață, rezultate vizuale, integrare | [START A](docs/echipa/START-A-interfata.md) | `codex/ui` |
-| B — de atribuit | Canvas, evenimente, punct, agent | [START B](docs/echipa/START-B-capturare-agent.md) | `codex/capture` |
-| C — de atribuit | Backend, indicatori, date, ponderi | [START C](docs/echipa/START-C-backend-analiza.md) | `codex/backend` |
+| A - de atribuit | Interfață, rezultate vizuale, integrare | [START A](docs/echipa/START-A-interfata.md) | `codex/ui` |
+| B - de atribuit | Canvas, evenimente, punct, agent | [START B](docs/echipa/START-B-capturare-agent.md) | `codex/capture` |
+| C - de atribuit | Backend, indicatori, date, ponderi | [START C](docs/echipa/START-C-backend-analiza.md) | `codex/backend` |
 
 ## Documentele de referință
 
@@ -32,8 +34,10 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 - [Exemple sintetice și verificarea contractelor](contracts/examples/README.md)
 - [Prompturi de continuare și template de predare](docs/echipa/HANDOFF.md)
 - [Taskboard pentru primul demo](docs/DEMO-18.md)
+- [Cele cinci criterii de jurizare și dovezile necesare](docs/CRITERII-DE-JURIZARE.md)
+- [Regulile comune de stil pentru texte](docs/STIL.md)
 
-Traseul complet urmărit: camera opțională → copac 1 → punct → copac 2 → text static distorsionat → loading cu cerc și X → rezultate. Prima versiune se construiește fără cameră și fără scor. Comenzile de instalare/pornire vor fi adăugate de A și C odată cu codul executabil.
+Traseul complet urmărit: camera opțională -> copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Prima versiune se construiește fără cameră și fără scor. Comenzile de instalare/pornire vor fi adăugate de A și C odată cu codul executabil.
 
 Rezultatele sunt experimentale: răbdarea, desenul sau privirea nu dovedesc singure că participantul este om. Nu prezentăm un scor drept probabilitate validată și nu pretindem accesibilitate universală.
 
