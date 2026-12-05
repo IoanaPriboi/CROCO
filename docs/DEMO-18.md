@@ -1,0 +1,39 @@
+# Primul demo — 5 decembrie 2026, ora 18:00 (România)
+
+Acesta este un checkpoint pentru mentori, nu promisiunea întregii aplicații în două ore. Orele de mai jos sunt ținte; dacă întârziem, reducem funcțiile, nu verificarea. Planul complet rămâne pentru cele 15 ore.
+
+## Ce demonstrăm obligatoriu
+
+- [ ] CROCO pornește pe laptopul demo, cu interfață în engleză.
+- [ ] Un utilizator desenează un copac liber.
+- [ ] Sunt înregistrate punctele și timpii reali.
+- [ ] Rezultatul este redat din date, nu dintr-o imagine pregătită.
+- [ ] Exportul JSON și reimportul păstrează desenul.
+- [ ] Explicăm adaptarea și ce nu am validat încă.
+
+Bonus numai după acestea: două desene suprapuse, proba cu punctul, o sesiune reală de agent. Camera, scorul adaptiv și publicarea online nu blochează acest checkpoint.
+
+## Sarcini fără suprapunere
+
+| Țintă | A — interfață / integrare | B — capturare / agent | C — backend / analiză |
+|---|---|---|---|
+| 16:15 | Scaffold unic, contracte/fixtureuri, commit comun | Citește contractul, pregătește recorderul în propriul folder | Modele Python și teste pe schema convenită |
+| 16:45 | Start → probă → rezultat, conectează canvasul B | Canvas + recorder + export/import, livrează imediat | Health/analyze; indicatori disponibili sau null cu motiv |
+| 17:15 | Redare/overlay dacă există date, funcționează fără server | Punct + a doua probă prin componenta reutilizabilă; verifică anulări | Verifică fixtureurile și sesiunea reală; documentează pornirea |
+| 17:35 | Integrare, probează traseul pe laptopul demo | O încercare de agent dacă instrumentul permite desenul | Integrare API numai dacă nu pune demo-ul în pericol |
+| 17:45 | Înghețare, export de rezervă, repetiție | Verifică export/reimport și proveniența datelor | Pregătește explicația formulei și limitările |
+| 18:00 | Demo funcțional | Explică capturarea și agentul | Explică adaptarea planificată / implementată |
+
+La început, A publică baza comună; B poate pregăti logica recorderului și C modelele independente între timp. După scaffold, toate modulele folosesc același contract. A nu implementează componentele B ca soluție temporară și nu dublează analiza C.
+
+## Handoff obligatoriu
+
+La fiecare livrare trimiteți: commit/PR, fișierele schimbate, ce exportă modulul, comanda și rezultatul verificării, ce lipsește. A integrează câte un modul și verifică din nou traseul. Nu lăsați integrarea pentru 17:55.
+
+## Prezentare de 90 de secunde
+
+1. Problema: AI rezolvă răspunsuri; explorăm comportamentul în timpul rezolvării.
+2. Demonstrație live: desen și datele reale rezultate.
+3. Comparație cu agentul, numai dacă avem o rulare reală; altfel explicăm protocolul pregătit.
+4. Diferențiator: ponderi care scad când un indicator nu mai separă bine oamenii de agenți.
+5. Limitări: eșantion mic, teste vizuale/motorii, fără verdict universal. Cereți mentorilor feedback despre ipoteză și accesibilitate.

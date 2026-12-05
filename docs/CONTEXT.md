@@ -1,0 +1,35 @@
+# CROCO — context și decizii curente
+
+Tema: în anul 2080, CAPTCHA tradițional nu mai separă oamenii de AI. Construim o aplicație care explorează această graniță. Avem trei persoane, 15 ore de dezvoltare, experiență limitată și putem utiliza AI. Mentorii trebuie să vadă un prim prototip la **18:00, 5 decembrie 2026, ora României**.
+
+## Ideea
+
+Observăm cum este realizată o probă, nu doar răspunsul final. Comparăm sesiuni umane cu sesiuni reale ale unui agent vizual. Dacă un indicator separă mai slab agenții de oameni, contribuția sa scade în configurația recalibrată. Aceasta este o ipoteză experimentală de demonstrat, nu un sistem de securitate validat.
+
+## Traseul complet
+
+1. Camera/calibrarea — opțională, extensie după MVP. Refuzul nu penalizează.
+2. Copac 1 — desen liber; pointer și timpi.
+3. Urmărirea punctului — 20 secunde, schimbări de poziție la 7 și 14 secunde. În MVP urmărim pointerul; privirea poate fi adăugată ulterior.
+4. Copac 2 — aceeași cerință, fără primul desen afișat.
+5. Text static ușor distorsionat, mare și contrastant; acceptăm orice încercare nevidă.
+6. Loading cu cerc, X vizibil imediat, închidere automată în maximum 12 secunde. Nu blocăm utilizatorul ca să obținem frustrare.
+7. Rezultate — copaci suprapuși, redare/timeline, import și comparație cu agentul.
+
+Fără flash-uri. Respectăm preferința de reducere a mișcării în efectele decorative. Probele vizuale/motorii obligatorii au limite de accesibilitate pe care le declarăm. Lipsa unei reacții vizibile nu dovedește că cineva este AI; răbdarea nu este un separator garantat.
+
+## Tehnologii și date
+
+React + TypeScript + Vite, Canvas/Pointer Events; Python + FastAPI + SQLite. Frontendul funcționează local cu export/import înaintea integrării backendului. Salvăm evenimente din aplicație: coordonate, timpi, strokes, editări, focus/visibility/resize. Nu colectăm istoricul navigării sau cookie-uri externe. Camera, dacă încape în timp, este procesată local fără stocarea video; nu analizăm emoții.
+
+## Agent și adaptare
+
+Agentul participă prin ecran/mouse/tastatură, într-o sesiune separată. Încercăm o strategie normală și una informată despre probe. Nu generăm artificial înregistrări și nu prezentăm un script cu acces la DOM drept agent vizual.
+
+Indicatori experimentali: variația vitezei la primul copac, schimbarea relativă a vitezei mediane între copaci, eroarea mediană pointer–țintă. Detaliile și schema sunt în secțiunea 3 și sarcinile C ale planului complet.
+
+Pentru fiecare indicator, `w = max(0, D - F) / 3`, unde D este rata de semnalare a agentului și F rata alarmelor false la oameni. La adaptare, D este media ratelor celor două strategii de agent. Nu renormalizăm ponderile. Folosim seturi reference/weighting/evaluation separate. Gaze, text și loading au pondere zero. Fără date suficiente, afișăm indicatorii disponibili și limitarea, nu o probabilitate inventată.
+
+## Ordinea priorităților
+
+Demo de la 18:00: desen real → rezultat vizual → export/import. Dacă merge, copac/punct/copac și comparație reală cu agentul. Restul celor 15 ore: traseu complet, backend, apoi adaptare; camera ultima. După ora 12 de dezvoltare înghețăm funcțiile și testăm/prezentăm.

@@ -1,0 +1,27 @@
+# Lucru în paralel
+
+Repository privat: https://github.com/IoanaPriboi/CROCO. Colegele au nevoie de acces acordat de proprietara repository-ului înainte de clone/push.
+
+Fiecare lucrează pe laptopul propriu, într-un singur clone. Pentru un clone nou:
+
+```bash
+git clone https://github.com/IoanaPriboi/CROCO.git
+cd CROCO
+git switch -c codex/ui
+```
+
+Înlocuiește `codex/ui` cu `codex/capture` pentru B sau `codex/backend` pentru C. Dacă branchul există deja pe server, folosește `git switch --track origin/codex/capture` (cu numele rolului tău), nu crea un branch duplicat.
+
+## Ordinea de start
+
+1. Stabiliți A/B/C și laptopul demo. Citiți propriul START și AGENTS.md.
+2. A construiește scaffoldul și contractele comune, verifică buildul și le integrează pe main.
+3. B și C își salvează modificările prin commit; apoi `git fetch origin` și `git merge origin/main` pe branchul propriu. Astfel primesc baza comună fără a recrea proiectul.
+4. Fiecare face commit numai cu fișierele sale și publică branchul prin `git push -u origin NUMELE_BRANCHULUI`.
+5. Deschideți PR către main, precizând ce funcționează și ce verificări au fost rulate. A verifică și integrează pe rând. Nu faceți force push.
+
+După integrare, sincronizați cu main înaintea următoarei sarcini. Conflictele în contracte se rezolvă împreună cu A; nu selectați automat „accept all”. Evitați `git add .`; adăugați explicit fișierele rolului vostru, astfel încât exporturile personale și secretele să nu ajungă în commit.
+
+## Ce nu punem în Git
+
+Tokenuri, fișiere .env reale, video, baze de date, înregistrări personale, instalări node_modules/venv, rezultate locale și documente vechi. Fixtureurile sintetice pot fi versionate numai etichetate explicit. Datele reale pentru comparație se păstrează local în `demo/private/`; în repo se pun protocolul și exemplele anonimizate aprobate de participanți.
