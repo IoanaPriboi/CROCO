@@ -17,6 +17,11 @@ temporară separată; exporturile anterioare sunt încă acceptate. Formulele ș
 backendul nu se schimbă. Contractul exact este în contracts/text-display.md.
 Aceasta susține calitatea datelor și UX; nu adaugă un semnal de clasificare.
 
+Publicat pe main și codex/ui în ef3f3fb, deploy Netlify
+6b149e3c4c5c01a3a67f11fd. Toate cele cinci fișiere publice sunt identice prin
+SHA256 cu buildul verificat în Chrome. Backendul nu necesită schimbări sau restart
+pentru această revizie a prezentării.
+
 ## Livrarea anterioară de 5px
 
 Data: 6 decembrie 2026. A a preluat fără conflicte origin/codex/backend la
