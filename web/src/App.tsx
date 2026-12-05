@@ -10,7 +10,9 @@ import { Lab } from './screens/Lab';
 type View = { kind: 'start' } | { kind: 'tree'; recorder: Recorder } |
   { kind: 'results'; session: Session; imported: boolean; version: number };
 
-export default function App({ protocol = 'full-v2' }: { protocol?: 'draw-v1' | 'mvp-v1' | 'full-v1' | 'full-v2' }) {
+export default function App({ protocol = 'full-v3', collectionOnly = import.meta.env.MODE === 'collection' }: {
+  protocol?: 'draw-v1' | 'mvp-v1' | 'full-v1' | 'full-v2' | 'full-v3'; collectionOnly?: boolean;
+}) {
   const [view, setView] = useState<View>({ kind: 'start' });
   const [labOpen, setLabOpen] = useState(false);
   const [analysisRefresh, setAnalysisRefresh] = useState(0);
@@ -26,14 +28,14 @@ export default function App({ protocol = 'full-v2' }: { protocol?: 'draw-v1' | '
     <header className="site-header">
       <img className="wordmark" src={wordmark} width={2172} height={724} alt="CROCO" />
       <div className="header-actions"><span className="preview-label">{labOpen ? 'Laboratory' : view.kind === 'start' ? 'Prototype' : view.kind === 'tree' ? 'Session in progress' : 'Results'}</span>
-        {!labOpen && view.kind !== 'tree' && <button className="button secondary" onClick={() => setLabOpen(true)}>Lab</button>}</div>
+        {!collectionOnly && !labOpen && view.kind !== 'tree' && <button className="button secondary" onClick={() => setLabOpen(true)}>Lab</button>}</div>
     </header>
     <main id="main" ref={main} tabIndex={-1} className={labOpen ? 'activity-screen lab-main' : view.kind === 'start' ? 'start-screen' : 'activity-screen'}>
       <div hidden={labOpen}>
-      {view.kind === 'start' && <Start protocol={protocol} onStart={start} onImport={session => results(session, true)} />}
+      {view.kind === 'start' && <Start protocol={protocol} collectionOnly={collectionOnly} onStart={start} onImport={session => results(session, true)} />}
       {view.kind === 'tree' && <SessionFlow recorder={view.recorder} onFinish={session => results(session, false)} />}
       {view.kind === 'results' && <Results key={view.version} session={view.session} imported={view.imported}
-        onNew={start} analysisRefresh={analysisRefresh} />}
+        onNew={start} analysisRefresh={analysisRefresh} collectionOnly={collectionOnly} />}
       </div>
       {labOpen && <Lab onClose={() => { setLabOpen(false); setAnalysisRefresh(value => value + 1); }} />}
     </main>

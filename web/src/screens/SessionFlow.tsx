@@ -39,7 +39,7 @@ export function SessionFlow({ recorder: baseRecorder, onFinish }: { recorder: Re
   return <div ref={frame} className="run-frame" style={{ maxWidth: surface?.width }}>
     {trial === 'text' ? <Text key={trial} {...props} fits />
       : trial === 'loading' ? <Loading key={trial} {...props} fits />
-      : trial === 'tracking' ? <Tracking key={trial} {...props} />
-      : <Tree key={trial} {...props} trialId={trial === 'tree2' ? 'tree2' : 'tree1'} guided={meta.protocolId === 'full-v2'} />}
+      : trial === 'tracking' ? <Tracking key={trial} {...props} randomized={meta.protocolId === 'full-v3'} />
+      : <Tree key={trial} {...props} trialId={trial === 'tree2' ? 'tree2' : 'tree1'} guided={meta.protocolId === 'full-v2' || meta.protocolId === 'full-v3'} />}
   </div>;
 }

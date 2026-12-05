@@ -12,6 +12,12 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 
 ## Începe aici
 
+Actualizare aprobată pentru publicare: `full-v3` introduce un traseu al punctului variabil
+pe sesiune și reîncercare, cu două salturi la momente variabile și limite fixe de
+mișcare. [Contractul](contracts/random-tracking.md) și
+[predarea pentru Ana și Gabi](docs/echipa/LIVRARE-PUNCT-RANDOM.md).
+Sesiunile `full-v2` rămân importabile, dar nu se amestecă la calibrare cu `full-v3`.
+
 1. Citește [contextul și deciziile](docs/CONTEXT.md) și [obiectivul pentru ora 18:00](docs/DEMO-18.md).
 2. Alegeți o singură persoană pentru fiecare rol. Fiecare deschide propriul clone în asistent și copiază **Promptul de pornire** din START-ul său. AI-ul scrie codul; voi verificați livrările.
 3. Citiți [regulile pentru AI](AGENTS.md) și [modul de lucru Git](CONTRIBUTING.md).
@@ -39,11 +45,16 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 - [Regulile comune de stil pentru texte](docs/STIL.md)
 - [Identitatea vizuală: logo, mascotă și utilizarea lor](docs/IDENTITATE-VIZUALA.md)
 
-Traseul curent (`full-v2`): copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Ambii copaci cer un singur copac simplu și au un reper de 30 de secunde de la Start drawing. La expirare apare "Finish when you're ready."; desenul continuă până la Done, fără penalizare. [Contractul reperului](contracts/drawing-guide.md). Camera rămâne extensie opțională ulterioară. Importurile `draw-v1`, `mvp-v1` și `full-v1` rămân utilizabile, dar full-v1/full-v2 nu se amestecă la calibrare. Nu există un verdict human/AI; fără calibrare compatibilă, backendul întoarce indicatorii disponibili și index null.
+Traseul curent (`full-v3`): copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Ambii copaci cer un singur copac simplu și au un reper de 30 de secunde de la Start drawing. La expirare apare "Finish when you're ready."; desenul continuă până la Done, fără penalizare. [Contractul reperului](contracts/drawing-guide.md). Camera rămâne extensie opțională ulterioară. Importurile `draw-v1`, `mvp-v1`, `full-v1` și `full-v2` rămân utilizabile; fiecare protocol are calibrare separată. Nu există un verdict human/AI; fără calibrare compatibilă, backendul întoarce indicatorii disponibili și index null.
 
 Rezultatele sunt experimentale: răbdarea, desenul sau privirea nu dovedesc singure că participantul este om. Nu prezentăm un scor drept probabilitate validată și nu pretindem accesibilitate universală.
 
 ## Pornirea frontendului
+
+Pentru participanți aflați la distanță, varianta fără backend se construiește cu
+`npm run build:collection` din `web/`. Se publică numai `web/dist-collection/`.
+Participanții exportă JSON, iar operatorii importă și etichetează local.
+[Pașii de publicare și colectare prin fișiere](docs/echipa/COLECTARE-ONLINE.md).
 
 Necesită Node compatibil cu dependențele: 22.22.2+ din seria 22, 24.15.0+ din seria 24 sau 26+. Verificat pe Node 24.22.1 și npm 11.19.1. Din rădăcina repository-ului:
 

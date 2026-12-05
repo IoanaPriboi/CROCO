@@ -49,6 +49,11 @@ it('returns server weights, rejects nonfinite weights and wrong configuration ph
   await expect(api.recalibrate(request, 'test')).rejects.toThrow(/invalid response/i);
   await expect(api.recalibrate(request, 'test')).rejects.toThrow(/invalid response/i);
 });
+it('accepts a full-v3 configuration returned by the calibration server', async () => {
+  const randomized: WeightConfig = { ...config, rules: { ...config.rules, protocolId: 'full-v3' } };
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(randomized)));
+  expect(await api.recalibrate({ phase: 'baseline', referenceIds: ['r1', 'r2'], weightingIds: ['w1', 'w2'] }, 'test')).toEqual(randomized);
+});
 it('evaluates the requested version and rejects missing or unrelated results', async () => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValueOnce(response({ configVersion: 'wrong', results: [] }))
     .mockResolvedValueOnce(response({ configVersion: 'baseline-test', results: [] })));

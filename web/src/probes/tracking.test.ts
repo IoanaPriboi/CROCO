@@ -7,10 +7,10 @@ const rect = { left: 0, top: 0, width: 600, height: 360 };
 const mouse = (x: number, y: number, pointerId = 1) => ({ pointerId, pointerType: 'mouse', clientX: x * 600, clientY: y * 360 });
 const touch = (x: number, y: number, pointerId = 2) => ({ pointerId, pointerType: 'touch', clientX: x * 600, clientY: y * 360 });
 
-function setup(seed = 3) {
+function setup(seed = 3, targetMode: 'legacy-v1' | 'random-v1' = 'legacy-v1', attempt = 1) {
   const events: Omit<TrialEvent, 'tMs'>[] = [];
   const onComplete = vi.fn();
-  const c = createTrackingController({ attempt: 1, challengeSeed: seed, record: (e) => events.push(e), onComplete });
+  const c = createTrackingController({ attempt, challengeSeed: seed, targetMode, record: (e) => events.push(e), onComplete });
   return { c, events, onComplete, kinds: () => events.map((e) => e.kind) };
 }
 
@@ -22,6 +22,50 @@ function runFrames(c: ReturnType<typeof setup>['c'], start: number, step: number
 }
 
 describe('tracking controller', () => {
+  it('uses more than seed parity and records the randomized stimulus version', () => {
+    const first = setup(10, 'random-v1'), second = setup(42, 'random-v1');
+    first.c.start(rect, () => 0); second.c.start(rect, () => 0);
+    expect(first.c.frame(100)).not.toEqual(second.c.frame(100));
+    expect(first.events[0].data).toMatchObject({ trackingPresentation: 'random-waypoints-v1', durationMs: 20000, targetDiameterPx: 20 });
+  });
+
+  it('gives a retry a different target path', () => {
+    const first = setup(0, 'random-v1', 1), retry = setup(0, 'random-v1', 2);
+    first.c.start(rect, () => 0); retry.c.start(rect, () => 0);
+    expect(first.c.frame(100)).not.toEqual(retry.c.frame(100));
+  });
+
+  it('records randomized jumps on the actual first frame after each planned boundary', () => {
+    const { c, events, onComplete } = setup(42, 'random-v1');
+    c.start(rect, () => 0);
+    runFrames(c, 0, 137);
+    const jumps = events.filter(e => e.kind === 'targetJump');
+    expect(jumps).toHaveLength(2);
+    jumps.forEach((jump, index) => {
+      const planned = Number(jump.data?.plannedElapsedMs), actual = Number(jump.data?.elapsedMs);
+      expect(planned).toBeGreaterThanOrEqual(index === 0 ? 6000 : 13000);
+      expect(planned).toBeLessThanOrEqual(index === 0 ? 8000 : 15000);
+      expect(actual).toBeGreaterThanOrEqual(planned);
+      expect(actual - planned).toBeLessThan(137);
+      expect(jump.data?.jumpIndex).toBe(index + 1);
+      const sample = events[events.indexOf(jump) - 1];
+      expect(sample.kind).toBe('targetSample');
+      expect([sample.x, sample.y, sample.data?.elapsedMs]).toEqual([jump.x, jump.y, actual]);
+    });
+    expect(onComplete).toHaveBeenCalledExactlyOnceWith({ valid: true, reason: null });
+  });
+
+  it('has frame-rate-independent motion and still stops on a stalled browser', () => {
+    const slow = setup(91, 'random-v1'), fast = setup(91, 'random-v1');
+    slow.c.start(rect, () => 0); fast.c.start(rect, () => 0);
+    for (let time = 20; time <= 10000; time += 20) {
+      const position = fast.c.frame(time);
+      if (time % 100 === 0) expect(slow.c.frame(time)).toEqual(position);
+    }
+    expect(fast.c.frame(10251)).toBeNull();
+    expect(fast.onComplete).toHaveBeenCalledExactlyOnceWith({ valid: false, reason: 'frame-stall' });
+  });
+
   it('reads the start time after trialStart is recorded', () => {
     const order: string[] = [];
     const c = createTrackingController({

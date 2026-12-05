@@ -18,6 +18,7 @@
         "mvp-v1",
         "full-v1",
         "full-v2",
+        "full-v3",
         "full-gaze-v1"
       ]
     },
@@ -1023,7 +1024,10 @@
       "if": {
         "properties": {
           "protocolId": {
-            "const": "full-v2"
+            "enum": [
+              "full-v2",
+              "full-v3"
+            ]
           }
         }
       },
@@ -1074,6 +1078,80 @@
                 "properties": {
                   "kind": {
                     "const": "drawingReminder"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "protocolId": {
+            "const": "full-v3"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "events": {
+            "items": {
+              "if": {
+                "properties": {
+                  "trialId": {
+                    "const": "tracking"
+                  },
+                  "kind": {
+                    "const": "trialStart"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "data": {
+                    "required": [
+                      "trackingPresentation",
+                      "durationMs",
+                      "targetDiameterPx"
+                    ],
+                    "properties": {
+                      "trackingPresentation": {
+                        "const": "random-waypoints-v1"
+                      },
+                      "durationMs": {
+                        "const": 20000
+                      },
+                      "targetDiameterPx": {
+                        "const": 20
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "events": {
+            "items": {
+              "not": {
+                "required": [
+                  "data"
+                ],
+                "properties": {
+                  "data": {
+                    "required": [
+                      "trackingPresentation"
+                    ],
+                    "properties": {
+                      "trackingPresentation": {
+                        "const": "random-waypoints-v1"
+                      }
+                    }
                   }
                 }
               }

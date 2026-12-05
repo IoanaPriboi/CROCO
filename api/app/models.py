@@ -21,7 +21,7 @@ from pydantic import (
 )
 
 TrialId = Literal['tree1', 'tracking', 'tree2', 'text', 'loading']
-ProtocolId = Literal['draw-v1', 'mvp-v1', 'full-v1', 'full-v2', 'full-gaze-v1']
+ProtocolId = Literal['draw-v1', 'mvp-v1', 'full-v1', 'full-v2', 'full-v3', 'full-gaze-v1']
 InputMode = Literal['mouse', 'touch', 'pen', 'keyboard', 'mixed']
 GazeStatus = Literal['disabled', 'denied', 'unreliable', 'usable']
 SessionStatus = Literal['running', 'complete', 'incomplete']
@@ -43,6 +43,7 @@ PROTOCOL_TRIALS: dict[str, list[str]] = {
     'mvp-v1': ['tree1', 'tracking', 'tree2'],
     'full-v1': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
     'full-v2': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
+    'full-v3': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
     'full-gaze-v1': ['tree1', 'tracking', 'tree2', 'text', 'loading'],
 }
 
