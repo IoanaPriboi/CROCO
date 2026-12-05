@@ -25,6 +25,12 @@
   -webkit-user-select: none;
 }
 
+.croco-probe__interactive {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .croco-probe__surface[data-state='idle'] .croco-probe__canvas {
   cursor: default;
 }
@@ -41,6 +47,7 @@
   border-radius: 50%;
   background: #1f6feb;
   pointer-events: none;
+  visibility: hidden;
 }
 
 .croco-probe__controls {
