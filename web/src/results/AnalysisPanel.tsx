@@ -6,7 +6,7 @@ const labels: Record<FeatureId, string> = {
   drawSpeedCV: 'Drawing speed variation', treeSpeedChange: 'Change between drawings', trackingError: 'Pointer-to-target distance',
 };
 function reasonLabel(reason: string) { const text = reason.replace(/-/g, ' '); return text[0].toUpperCase() + text.slice(1); }
-export function AnalysisPanel({ session }: { session: Session }) {
+export function AnalysisPanel({ session, refreshKey = 0 }: { session: Session; refreshKey?: number }) {
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
   const [error, setError] = useState('');
   const [attempt, setAttempt] = useState(0);
@@ -25,7 +25,7 @@ export function AnalysisPanel({ session }: { session: Session }) {
       if (current) setError(reason instanceof Error ? reason.message : 'Analysis is unavailable.');
     });
     return () => { current = false; };
-  }, [session, attempt]);
+  }, [session, attempt, refreshKey]);
   async function save() {
     if (saveState === 'saving' || saveState === 'saved') return;
     const token = ++saveAttempt.current;

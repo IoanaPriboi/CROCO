@@ -3,7 +3,7 @@ import type { Session } from '../contracts';
 import { SessionImport } from '../screens/SessionImport';
 import { SessionPanel } from './SessionPanel';
 
-export function Results({ session, imported, onNew }: { session: Session; imported: boolean; onNew: () => void }) {
+export function Results({ session, imported, onNew, analysisRefresh = 0 }: { session: Session; imported: boolean; onNew: () => void; analysisRefresh?: number }) {
   const [comparison, setComparison] = useState<{ session: Session; version: number } | null>(null);
   const version = useRef(0);
   return <section className="results-screen" aria-labelledby="page-title">
@@ -13,14 +13,14 @@ export function Results({ session, imported, onNew }: { session: Session; import
     </div>
     <div className="session-reports">
       <section aria-label="Current session" className="session-report">
-        <SessionPanel session={session} imported={imported} />
+        <SessionPanel session={session} imported={imported} analysisRefresh={analysisRefresh} />
       </section>
       {comparison && <section className="session-report comparison-panel" aria-labelledby="comparison-title">
         <div className="comparison-heading"><h2 id="comparison-title">Imported comparison</h2>
           <button type="button" className="button secondary" onClick={() => setComparison(null)}>Remove comparison</button></div>
         {(session.protocolId !== comparison.session.protocolId || session.inputMode !== comparison.session.inputMode) &&
           <p className="notice">Different protocol or input type. This is a visual comparison only.</p>}
-        <SessionPanel key={comparison.version} session={comparison.session} imported exportLabel="Export comparison" />
+        <SessionPanel key={comparison.version} session={comparison.session} imported exportLabel="Export comparison" analysisRefresh={analysisRefresh} />
       </section>}
     </div>
     <div className="comparison-import">

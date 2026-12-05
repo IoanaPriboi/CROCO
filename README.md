@@ -8,7 +8,7 @@
 
 Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oameni și ale unui agent care vede doar ecranul; explorăm cum se schimbă utilitatea probelor când agentul învață strategia.
 
-**Stare actuală: A2 publicat (`80bca3f`), A3 implementat local pentru validarea Ioanei înainte de push.** A3 adaugă textul static, loading-ul cu X și backendul Gabrielei pentru analiză și salvare. Rezultatele păstrează suprapunerea, replay-ul și comparația importată. Datele rămân în memorie până la export sau salvare explicită pe server; analiza singură nu le salvează. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. [Predarea A3](docs/echipa/LIVRARE-A3.md), [versiunea A2](docs/echipa/LIVRARE-A2.md).
+**Stare actuală: A2 publicat (`80bca3f`), A3 și A4 disponibile local pentru validarea Ioanei înainte de push.** A3 (`d51e336`) adaugă text/loading și analiza/salvarea în backend. A4 adaugă laboratorul operator pentru etichetare, configurații baseline/adapted și evaluare separată. Corecția Anei pentru tracking și protocolul agentului sunt integrate din `44584bf`, prin `b6ce4ff`. Rezultatele păstrează suprapunerea, replay-ul și comparația importată. Datele rămân în memorie până la export sau salvare explicită; analiza singură nu le salvează. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. [Predarea A4](docs/echipa/LIVRARE-A4.md), [predarea A3](docs/echipa/LIVRARE-A3.md), [versiunea A2](docs/echipa/LIVRARE-A2.md).
 
 ## Începe aici
 
@@ -77,7 +77,31 @@ cd api
 
 Instalarea se face o dată. La reluare sunt suficiente `cd api` și comanda uvicorn. Configurarea completă, inclusiv comenzile pentru alte sisteme, este în [runbook-ul Gabrielei](docs/backend-runbook.md). Verificarea backendului: din `api/`, `.venv/Scripts/python.exe -m pytest -q`. Integrarea A3 a fost verificată și pe Python 3.14.3.
 
-La rezultate, analiza pornește automat. `Save to server` salvează explicit în SQLite (`api/data/croco.sqlite3`, ignorat de Git); nu este necesar token operator. Pentru un server oprit, păstrați exportul și folosiți `Retry analysis` după pornire. Laboratorul cu etichetare și ponderi este A4.
+La rezultate, analiza pornește automat. `Save to server` salvează explicit în SQLite (`api/data/croco.sqlite3`, ignorat de Git); nu este necesar token operator. Pentru un server oprit, păstrați exportul și folosiți `Retry analysis` după pornire.
+
+## Laboratorul A4
+
+Butonul `Lab` apare pe început și rezultate, niciodată în timpul unei probe. La revenire, sesiunea și comparația importată sunt păstrate, iar analiza este actualizată.
+
+Laboratorul cere un token operator configurat în procesul backendului. Un server pornit fără `CROCO_OPERATOR_TOKEN` răspunde cu 503; acesta este comportamentul intenționat. Configurați tokenul înainte de pornire, conform [runbook-ului backend](docs/backend-runbook.md). Nu trimiteți tokenul în chat sau în Git. Pentru introducere fără afișarea valorii în terminal, din `api/`, după oprirea backendului anterior:
+
+```powershell
+$crocoOperatorSecret = Read-Host "Choose an operator token, then enter the same value in CROCO Lab" -AsSecureString
+$env:CROCO_OPERATOR_TOKEN = [System.Net.NetworkCredential]::new('', $crocoOperatorSecret).Password
+try {
+    .venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+} finally {
+    Remove-Item Env:CROCO_OPERATOR_TOKEN -ErrorAction SilentlyContinue
+    $crocoOperatorSecret.Dispose()
+}
+```
+
+1. În `Lab`, introduceți același token și apăsați `Connect`. Tokenul rămâne numai în memoria interfeței până la Disconnect, ieșirea din laborator sau refresh.
+2. În `Sessions`, etichetați sesiunile salvate cu participant/run group, human/agentNormal/agentInformed și reference/weighting/evaluation. Auditul agenților se confirmă explicit. Selectați sesiunile dorite; etichetele nu sunt deduse din numele fișierului.
+3. În `Calibration`, `Create baseline` folosește selecțiile reference și human/normal weighting. `Create adapted` păstrează sursele baseline-ului ales și adaugă numai informed weighting selectate. Fiecare creare salvează și activează ultima configurație compatibilă pe server; interfața explică acest efect înaintea acțiunii.
+4. În `Evaluation`, evaluați versiunea explicită sau comparați baseline/adapted pe exact aceleași sesiuni selectate din evaluation. Pentru o versiune salvată anterior puteți introduce ID-ul cunoscut. Nu modificați fitting-ul în funcție de rezultatele evaluării.
+
+Lista configurațiilor din UI conține numai ce a fost creat în vizita curentă; endpointul propus pentru listarea configurațiilor salvate nu există încă. Counts/F/D din tabel sunt datele de ponderare, nu o validare independentă. Evaluarea afișează rezultatele individuale returnate de Python. Nu există mod pilot cu aceleași persoane în mai multe seturi: contractul actual cere cel puțin șase persoane distincte în total și rulările de agent specificate în runbook. Cu date insuficiente, nu inventăm ponderi.
 
 **Pentru Ana și Gabi:** vedeți [livrarea A0](docs/echipa/LIVRARE-A0.md). Salvați lucrul propriu, preluați main și continuați taskurile din propriul START. `web/src/contracts.ts` reexportă tipurile existente; nu creați alte declarații Session sau alt proiect frontend.
 

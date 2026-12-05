@@ -111,13 +111,16 @@ offline export. Do not write backend code or numerical classifiers.
 
 ## A4 - laboratorul, după traseul stabil
 
+**Implementat și verificat local:** vezi [LIVRARE-A4](LIVRARE-A4.md). Folosește contractul existent; cele trei propuneri suplimentare de la Gabi rămân neimplementate. Validarea Ioanei și publicarea sunt separate.
+
 **Depinde de:** A3+C3. **Fișiere:** `screens/Lab.tsx`, `results/WeightsTable.tsx`, client.ts/tests.
 
-- [ ] Creează ecran operator separat. Token introdus explicit, numai în memorie: fără VITE env, localStorage, export sau Git.
-- [ ] Adaugă client: `listLabSessions(token): Promise<{items: LabSession[]}>`, `setLabMetadata(id, metadata, token): Promise<LabSession>`, `recalibrate(request, token): Promise<WeightConfig>`, `evaluate(request, token): Promise<EvaluationResponse>`. id/token sunt string; metadata/request au tipurile exacte din types.ts.
-- [ ] Lista permite PATCH metadate. Afișează erorile C pentru date insuficiente/split/audit; nu „repara” automat cohortele în browser.
-- [ ] Afișează counts, ponderi, versiune și sursele configului. Compară baseline/adapted numai cu aceleași reference/evaluation și cohorta comună human/normal. D/F pot fi calculate din counts pentru afișare; ponderile/indicele nu se recalculează în TypeScript.
-- [ ] Testează 401/503, lipsă cohortă și index=null. Dacă C3 nu este gata, ascunde laboratorul din demo, fără mock prezentat drept real. Rulează test/build.
+- [x] Creează ecran operator separat. Token introdus explicit, numai în memorie: fără VITE env, localStorage, export sau Git.
+- [x] Adaugă client: `listLabSessions(token): Promise<{items: LabSession[]}>`, `setLabMetadata(id, metadata, token): Promise<LabSession>`, `recalibrate(request, token): Promise<WeightConfig>`, `evaluate(request, token): Promise<EvaluationResponse>`. id/token sunt string; metadata/request au tipurile exacte din types.ts.
+- [x] Lista permite PATCH metadate. Afișează erorile C pentru date insuficiente/split/audit; nu „repara” automat cohortele în browser.
+- [x] Afișează counts, ponderi, versiune și sursele configului. Compară baseline/adapted numai cu aceleași reference/evaluation și cohorta comună human/normal. D/F pot fi calculate din counts pentru afișare; ponderile/indicele nu se recalculează în TypeScript.
+- [x] Testează 401/503, lipsă cohortă și index=null. C3 este integrat. Testele, buildul și verificarea în Chrome cu API real au trecut; datele sintetice de QA rămân separate de experimente.
+- [ ] Ioana validează laboratorul înainte de publicare. Datele reale suficiente și rulările auditate ale agentului rămân condiții pentru demonstrarea experimentală a ponderilor.
 
 ```text
 Implement A4 using C3's real lab endpoints. Keep the token only in memory.

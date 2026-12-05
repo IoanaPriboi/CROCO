@@ -8,6 +8,15 @@ const session = fixture as Session;
 function result(id = session.id) { return { sessionId: id, features: { drawSpeedCV: { value: 0.125, reason: null }, treeSpeedChange: { value: 0, reason: null }, trackingError: { value: null, reason: 'insufficient-tracking-coverage' } }, flags: { drawSpeedCV: null, treeSpeedChange: null, trackingError: null }, configVersion: null, index: null, message: 'No compatible calibration available.' }; }
 function response(data: unknown, status = 200) { return new Response(JSON.stringify(data), { status }); }
 afterEach(() => vi.unstubAllGlobals());
+it('refreshes analysis after returning from the lab without saving the session again', async () => {
+  const fetcher = vi.fn().mockResolvedValueOnce(response(result())).mockResolvedValueOnce(response({ ...result(), message: 'Analysis refreshed after laboratory changes.' }));
+  vi.stubGlobal('fetch', fetcher);
+  const view = render(<AnalysisPanel session={session} refreshKey={0} />);
+  await screen.findByText('No compatible calibration available.');
+  view.rerender(<AnalysisPanel session={session} refreshKey={1} />);
+  expect(await screen.findByText('Analysis refreshed after laboratory changes.')).toBeVisible();
+  expect(fetcher.mock.calls.every(([, options]) => options.method === 'POST')).toBe(true);
+});
 it('shows real values and missing-data reasons, saves only on request, and retries analysis after failure', async () => {
   const fetcher = vi.fn().mockRejectedValueOnce(new TypeError('offline')).mockResolvedValueOnce(response(result())).mockResolvedValueOnce(response({ id: session.id, saved: true }));
   vi.stubGlobal('fetch', fetcher);

@@ -1,7 +1,8 @@
 import Ajv2020 from 'ajv/dist/2020';
 import schema from '../../../contracts/analysis-v1.schema.json';
-import type { AnalysisResult, SaveResponse, Session } from '../contracts';
+import type { AnalysisResult, SaveResponse, Session, LabMetadata, LabSession, RecalibrateRequest, WeightConfig, EvaluateRequest, EvaluationResponse } from '../contracts';
 import { serializeSession } from '../capture/io';
+import { validLabSession, validWeightConfig } from './labValidation';
 
 const validateAnalysis = new Ajv2020({ strict: false, strictNumbers: true }).compile<AnalysisResult>(schema);
 export class ApiRequestError extends Error {
@@ -17,12 +18,13 @@ function errorMessage(data: unknown, status: number): string {
   if (detail && typeof detail === 'object' && 'message' in detail && typeof detail.message === 'string') return detail.message;
   return `The server could not process this request (${status}).`;
 }
-async function request(path: string, method: 'POST' | 'PUT', session: Session): Promise<unknown> {
-  const body = serializeSession(session);
+async function request(path: string, method: 'GET' | 'POST' | 'PUT' | 'PATCH', body?: string, token?: string): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
   try {
-    const response = await fetch(path, { method, headers: { 'Content-Type': 'application/json' }, body, signal: controller.signal });
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const response = await fetch(path, { method, headers, body, signal: controller.signal });
     let data: unknown;
     try { data = await response.json(); }
     catch { throw new ApiRequestError(`The server returned an invalid response (${response.status}).`, response.status); }
@@ -34,14 +36,47 @@ async function request(path: string, method: 'POST' | 'PUT', session: Session): 
   } finally { clearTimeout(timer); }
 }
 export async function analyzeSession(session: Session): Promise<AnalysisResult> {
-  const data = await request('/api/analyze', 'POST', session);
+  const data = await request('/api/analyze', 'POST', serializeSession(session));
   if (!validateAnalysis(data) || data.sessionId !== session.id) throw new ApiRequestError('The server returned an invalid response for this session.');
   return data;
 }
 export async function saveSession(session: Session): Promise<SaveResponse> {
-  const data = await request(`/api/sessions/${encodeURIComponent(session.id)}`, 'PUT', session);
+  const data = await request(`/api/sessions/${encodeURIComponent(session.id)}`, 'PUT', serializeSession(session));
   if (!data || typeof data !== 'object' || Object.keys(data).length !== 2 || !('id' in data) || data.id !== session.id || !('saved' in data) || data.saved !== true) {
     throw new ApiRequestError('The server returned an invalid response for this session.');
   }
   return { id: session.id, saved: true };
+}
+
+function invalidLabResponse(): never { throw new ApiRequestError('The server returned an invalid response for this laboratory request.'); }
+function operator(token: string): string {
+  if (!token.trim()) throw new ApiRequestError('Enter an operator token.');
+  return token.trim();
+}
+export async function listLabSessions(token: string): Promise<{ items: LabSession[] }> {
+  const data = await request('/api/lab/sessions', 'GET', undefined, operator(token));
+  if (!data || typeof data !== 'object' || Object.keys(data).length !== 1 || !('items' in data) || !Array.isArray(data.items)
+    || !data.items.every(validLabSession) || new Set(data.items.map(item => item.session.id)).size !== data.items.length) return invalidLabResponse();
+  return { items: data.items };
+}
+export async function setLabMetadata(id: string, metadata: LabMetadata, token: string): Promise<LabSession> {
+  const data = await request(`/api/lab/sessions/${encodeURIComponent(id)}`, 'PATCH', JSON.stringify(metadata), operator(token));
+  if (!validLabSession(data) || data.session.id !== id || !data.metadata
+    || (Object.keys(metadata) as (keyof LabMetadata)[]).some(key => data.metadata![key] !== metadata[key])) return invalidLabResponse();
+  return data;
+}
+export async function recalibrate(input: RecalibrateRequest, token: string): Promise<WeightConfig> {
+  const data = await request('/api/lab/recalibrate', 'POST', JSON.stringify(input), operator(token));
+  if (!validWeightConfig(data) || data.phase !== input.phase
+    || data.rules.referenceSessionIds.some(id => !input.referenceIds.includes(id))
+    || data.weightingSessionIds.some(id => !input.weightingIds.includes(id))) return invalidLabResponse();
+  return data;
+}
+export async function evaluate(input: EvaluateRequest, token: string): Promise<EvaluationResponse> {
+  const data = await request('/api/lab/evaluate', 'POST', JSON.stringify(input), operator(token));
+  if (!data || typeof data !== 'object' || Object.keys(data).length !== 2 || !('configVersion' in data) || data.configVersion !== input.configVersion
+    || !('results' in data) || !Array.isArray(data.results) || data.results.length !== input.sessionIds.length
+    || !data.results.every((result): result is AnalysisResult => validateAnalysis(result) && result.configVersion === input.configVersion && input.sessionIds.includes(result.sessionId))
+    || new Set(data.results.map(result => result.sessionId)).size !== data.results.length) return invalidLabResponse();
+  return { configVersion: input.configVersion, results: data.results };
 }
