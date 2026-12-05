@@ -124,5 +124,7 @@ it('Stop while a pointer is held exports an incomplete attempt without late even
   await userEvent.click(screen.getByRole('button', { name: 'Export session' }));
   const result = parseSession(serializeSession(exported()));
   expect(result.status).toBe('incomplete');
-  expect(result.events.map(event => event.kind)).toEqual(['trialStart', 'pointerDown', 'pointerMove', 'trialEnd']);
+  expect(result.events.filter(event => event.kind !== 'cursorSample').map(event => event.kind)).toEqual(['trialStart', 'pointerDown', 'pointerMove', 'trialEnd']);
+  expect(result.events.at(-1)?.kind).toBe('trialEnd');
+  expect(result.events.some(event => event.kind === 'cursorSample')).toBe(true);
 });

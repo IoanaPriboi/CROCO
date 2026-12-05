@@ -29,7 +29,7 @@ EventKind = Literal[
     'trialStart', 'trialEnd',
     'pointerDown', 'pointerMove', 'pointerUp', 'pointerCancel',
     'targetSample', 'targetJump', 'textEdit', 'submit',
-    'loadingClose', 'loadingTimeout', 'visibility', 'resize', 'gazeSample',
+    'loadingClose', 'loadingTimeout', 'visibility', 'resize', 'gazeSample', 'cursorSample',
 ]
 PointerType = Literal['mouse', 'touch', 'pen']
 FeatureId = Literal['drawSpeedCV', 'treeSpeedChange', 'trackingError']

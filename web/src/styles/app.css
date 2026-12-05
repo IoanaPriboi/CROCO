@@ -112,16 +112,20 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .comparison-heading h2 { font-size: 20px; margin: 0; }
 .analysis-panel { margin-top: 28px; padding-top: 20px; border-top: 1px solid #b7c8a9; }
 .analysis-panel h2 { margin: 0 0 16px; font-size: 20px; }
+.drawing-details details { padding: 14px 0; border-bottom: 1px solid #b7c8a9; }
+.drawing-details summary { cursor: pointer; font-weight: 600; }
+.lab-table.drawing-table { min-width: 520px; }
+.metric-count { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; white-space: nowrap; }
 .feature-values { margin: 0; }
 .feature-values > div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid #d5dfc9; }
 .feature-values dt { color: var(--muted); font-size: 14px; }
-.feature-values dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.feature-values dd { margin: 0; min-width: 8ch; max-width: 50%; flex-shrink: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: normal; }
 .feature-flag { display: block; font-size: 12px; color: var(--muted); }
 .server-save { margin-top: 18px; }
 .text-panel, .loading-panel { background: var(--paper); border: 1px solid #8a8f98; border-radius: 12px; padding: 40px; }
 .text-panel form { max-width: 360px; margin: auto; display: grid; gap: 16px; }
 .text-panel input { width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; color: var(--ink); background: white; border: 2px solid #899c7b; border-radius: 8px; }
-.challenge-text { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 4px; width: min(100%, 290px); min-height: 100px; font: 700 32px/1.5 "Trebuchet MS", sans-serif; color: #123d26; margin: 0 auto 28px; padding: 16px 6px; }
+.challenge-text { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 4px; width: min(100%, 290px); min-height: 100px; font: 700 20px/1.5 "Trebuchet MS", sans-serif; color: #123d26; margin: 0 auto 28px; padding: 16px 6px; }
 .challenge-text span { display: inline-block; transform-origin: center; }
 .challenge-text span:nth-child(1) { transform: translateY(5px) rotate(-23deg) skewX(-12deg) scaleX(.9); }
 .challenge-text span:nth-child(2) { transform: translateY(-9px) rotate(19deg) skewX(14deg); }

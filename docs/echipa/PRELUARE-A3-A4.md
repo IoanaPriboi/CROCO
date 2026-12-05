@@ -1,5 +1,7 @@
 # Preluarea versiunii comune A3/A4
 
+Document istoric pentru livrarea A3/A4. Pentru versiunea curentă, modificările Python, captura cursorului/textului și pașii de colectare urmați [LIVRARE-ANALIZA-DESEN-CURSOR](LIVRARE-ANALIZA-DESEN-CURSOR.md). Ioana a permis ulterior colectarea umană înainte de agent; condiția de la finalul acestui document este înlocuită de noua predare.
+
 Ioana a autorizat verificarea finală și publicarea pe main și codex/ui pe 5 decembrie 2026. Codul verificat include revizia `6b9190e`, laboratorul `630680f`, integrarea Anei `44584bf` și backendul Gabrielei `3facffa`. Nu se rescrie istoricul ramurilor colegelor.
 
 ## Pentru Ana și Gabi

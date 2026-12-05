@@ -5,8 +5,10 @@ import { Tree } from './Tree';
 import { Tracking } from './Tracking';
 import { Text } from './Text';
 import { Loading } from './Loading';
+import { useCursorRecorder } from './useCursorRecorder';
 
-export function SessionFlow({ recorder, onFinish }: { recorder: Recorder; onFinish: (session: Session) => void }) {
+export function SessionFlow({ recorder: baseRecorder, onFinish }: { recorder: Recorder; onFinish: (session: Session) => void }) {
+  const recorder = useCursorRecorder(baseRecorder);
   const [meta] = useState(() => recorder.snapshot('running'));
   const [trial, setTrial] = useState<TrialId>('tree1');
   const [surface, setSurface] = useState<Surface | null>(null);

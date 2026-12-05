@@ -8,7 +8,7 @@ export type EventKind =
   | 'trialStart' | 'trialEnd'
   | 'pointerDown' | 'pointerMove' | 'pointerUp' | 'pointerCancel'
   | 'targetSample' | 'targetJump' | 'textEdit' | 'submit'
-  | 'loadingClose' | 'loadingTimeout' | 'visibility' | 'resize' | 'gazeSample';
+  | 'loadingClose' | 'loadingTimeout' | 'visibility' | 'resize' | 'gazeSample' | 'cursorSample';
 export type Scalar = number | string | boolean | null;
 export type TrialEvent = {
   trialId: TrialId;
@@ -69,6 +69,43 @@ export type AnalysisResult = {
   message: string;
 };
 export type HealthResponse = { status: 'ok' };
+
+/** Descriptive drawing metrics. Not calibrated FeatureId entries. */
+export type DrawingMetricId =
+  | 'strokeCount' | 'taskDurationMs' | 'initialDelayMs' | 'contactDurationMs'
+  | 'betweenStrokePauseMs' | 'medianPauseMs' | 'pauseIqrMs' | 'pathLength'
+  | 'medianStrokeDurationMs' | 'strokeDurationIqrMs' | 'medianStrokeLength'
+  | 'strokeLengthIqr' | 'medianStraightness' | 'bboxWidth' | 'bboxHeight'
+  | 'speedMean' | 'speedMedian' | 'speedVariance' | 'speedStdDev' | 'speedCV'
+  | 'speedMAD' | 'speedIQR' | 'medianTurnAngleRad' | 'turnAngleIqrRad' | 'directionEntropy';
+export type DrawingComparisonId =
+  | 'startPointDistance' | 'endPointDistance' | 'strokeCountDifference'
+  | 'pathLengthRelativeChange' | 'contactTimeRelativeChange' | 'pauseMedianDifferenceMs'
+  | 'shapeDistance' | 'orderedPathDistance';
+export type DrawingMeasure = FeatureValue & { sampleCount: number };
+export type DrawingPoint = { x: number; y: number };
+export type StrokeSummary = {
+  strokeId: number; startMs: number; endMs: number | null; durationMs: number | null;
+  startPoint: DrawingPoint; endPoint: DrawingPoint; pointCount: number;
+  observedLength: number; gapCount: number;
+  endedBy: 'pointerUp' | 'pointerCancel' | 'unfinished';
+};
+export type DrawingTreeReport = {
+  trialId: 'tree1' | 'tree2'; attempt: number | null; available: boolean; reason: string | null;
+  surface: Surface | null; startPoint: DrawingPoint | null; endPoint: DrawingPoint | null;
+  metrics: Record<DrawingMetricId, DrawingMeasure>; strokes: StrokeSummary[];
+  quality: {
+    pointCount: number; duplicateTimestamps: number; gapCount: number; gapDurationMs: number;
+    cancelledStrokes: number; unclosedStrokes: number; speedSamples: number; directionSamples: number;
+  };
+  warnings: string[];
+};
+export type DrawingAnalysis = {
+  analysisVersion: 'drawing-details-v1'; descriptiveOnly: true;
+  sessionId: string; protocolId: ProtocolId; sessionStatus: SessionStatus;
+  trees: Record<'tree1' | 'tree2', DrawingTreeReport>;
+  comparison: Record<DrawingComparisonId, DrawingMeasure>;
+};
 export type SaveResponse = { id: string; saved: true };
 
 export type DatasetLabel = 'human' | 'agentNormal' | 'agentInformed';

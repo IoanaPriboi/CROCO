@@ -128,7 +128,8 @@
             "loadingTimeout",
             "visibility",
             "resize",
-            "gazeSample"
+            "gazeSample",
+            "cursorSample"
           ]
         },
         "tMs": {
@@ -760,24 +761,197 @@
         {
           "if": {
             "properties": {
-              "trialId": { "const": "loading" },
-              "kind": { "enum": ["pointerDown", "pointerMove", "pointerUp", "pointerCancel"] }
+              "trialId": {
+                "const": "loading"
+              },
+              "kind": {
+                "enum": [
+                  "pointerDown",
+                  "pointerMove",
+                  "pointerUp",
+                  "pointerCancel"
+                ]
+              }
             }
           },
           "then": {
-            "required": ["data"],
+            "required": [
+              "data"
+            ],
             "properties": {
               "data": {
                 "type": "object",
-                "required": ["coordinateSpace", "viewportWidth", "viewportHeight", "region"],
+                "required": [
+                  "coordinateSpace",
+                  "viewportWidth",
+                  "viewportHeight",
+                  "region"
+                ],
                 "properties": {
-                  "coordinateSpace": { "const": "viewport" },
-                  "viewportWidth": { "type": "number", "exclusiveMinimum": 0 },
-                  "viewportHeight": { "type": "number", "exclusiveMinimum": 0 },
-                  "region": { "enum": ["panel", "page", "close", "stop"] }
+                  "coordinateSpace": {
+                    "const": "viewport"
+                  },
+                  "viewportWidth": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "viewportHeight": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "region": {
+                    "enum": [
+                      "panel",
+                      "page",
+                      "close",
+                      "stop"
+                    ]
+                  }
                 }
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "cursorSample"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "data"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "strokeId"
+                  ]
+                },
+                {
+                  "required": [
+                    "pointerType"
+                  ]
+                }
+              ]
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "x",
+                  "y"
+                ],
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "coordinateSpace": {
+                        "const": "viewport"
+                      },
+                      "viewportWidth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "viewportHeight": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "known": {
+                        "const": true
+                      },
+                      "source": {
+                        "enum": [
+                          "observed",
+                          "held"
+                        ]
+                      },
+                      "observedAtMs": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "buttons": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "pointerType": {
+                        "enum": [
+                          "mouse",
+                          "touch",
+                          "pen"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "coordinateSpace",
+                      "viewportWidth",
+                      "viewportHeight",
+                      "known",
+                      "source",
+                      "observedAtMs",
+                      "buttons",
+                      "pointerType"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "x"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "y"
+                      ]
+                    }
+                  ]
+                },
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "coordinateSpace": {
+                        "const": "viewport"
+                      },
+                      "viewportWidth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "viewportHeight": {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      "known": {
+                        "const": false
+                      },
+                      "source": {
+                        "const": "unknown"
+                      },
+                      "reason": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "coordinateSpace",
+                      "viewportWidth",
+                      "viewportHeight",
+                      "known",
+                      "source",
+                      "reason"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            ]
           }
         }
       ]

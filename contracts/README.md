@@ -9,6 +9,10 @@ Read in order: this document -> `types.ts` -> `features.md` for C -> `examples/R
 - `types.ts`: Session, events, component props, analysis and lab API types.
 - `session-v1.schema.json`: JSON Schema 2020-12 for Session (including event shapes).
 - `analysis-v1.schema.json`: JSON Schema 2020-12 for AnalysisResult.
+- `drawing-analysis-v1.schema.json` and `drawing-analysis.md`: descriptive drawing report and exact mathematical definitions, separate from calibrated features.
+- `cursor-capture.md`: viewport sampling, held/unknown positions, timestamps and compatibility rules.
+- `text-display.md`: text presentation versions and raw display observations, without inferred human/AI labels.
+- `data-inventory.md`: why each field is collected, intentional overlap, correlated summaries and collection limits.
 - `examples/`: synthetic development inputs and expected outputs, never experimental evidence.
 - `check_contracts.py`: fixture/schema consistency checks. Setup/run instructions in the examples README.
 
@@ -62,7 +66,7 @@ Pre-release layout revision requested and approved by Ioana: A1 increases the or
 
 Drawing uses Pointer Events and pointer capture; only one active pointer. Each stroke has a new strokeId within its attempt. pointercancel ends that stroke without joining the next one. Done requires at least one nonzero-length segment. No Clear/Undo in v1. Resize or hidden tab while drawing/tracking ends the attempt invalidly; A shows Retry, never auto-advances. Tracking pointerleave clears the last pointer until another pointer event inside the surface. Touch/pen contributes only while in contact.
 
-Text/loading log visibility/resize for context without inferring impatience. Text is six static characters `CROCO8`, font 32px, fixed character transforms and two crossing curves, no flicker; Submit accepts any nonempty trimmed attempt. Ioana requested stronger distortion after A4 review. New text starts carry `data.presentation='static-distorted-v2'`; older recordings have no presentation marker and must not be pooled as the same text stimulus when comparing reactions. Loading has a circle, immediately visible X, and one finish guard shared by click/timeout. Timeout is 12000ms wall time, not paused on hidden tabs; on resume, close if elapsed >=12000. Browser throttling can delay rendering while hidden, so record actual elapsed time honestly. Reduced-motion disables decorative spinner rotation.
+Text/loading log visibility/resize for context without inferring impatience. Text is six static characters `CROCO8`, font 20px, fixed character transforms and two crossing curves, no flicker; Submit accepts any nonempty trimmed attempt. Text starts now carry `data.presentation='static-distorted-v3-20px'`. The previous `static-distorted-v2` used 32px; older recordings have no presentation marker. Do not pool these as the same text stimulus when comparing reactions. This text-only version does not change the three scored geometric probes. Text viewport observations are documented in [text-display.md](text-display.md). Loading has a circle, immediately visible X, and one finish guard shared by click/timeout. Timeout is 12000ms wall time, not paused on hidden tabs; on resume, close if elapsed >=12000. Browser throttling can delay rendering while hidden, so record actual elapsed time honestly. Reduced-motion disables decorative spinner rotation.
 
 Loading pointer extension requested by Ioana: capture pointerDown, pointerUp and pointerCancel throughout the app document while loading is active; sample pointerMove at most once every 34ms. The browser chrome, other tabs and other applications are outside the capture area. No pointer capture or preventDefault: touch scrolling remains native and may emit pointerCancel. Keyboard activation of X produces loadingClose without inventing a pointer press. A pointerDown is a press, not proof that a click action completed.
 
@@ -95,6 +99,7 @@ Frontend uses relative `/api` URLs. A configures Vite dev proxy `/api` -> `http:
 |---|---|---|
 | GET /api/health | none | HealthResponse |
 | POST /api/analyze | Session | AnalysisResult, no persistence |
+| POST /api/drawing-analysis | Session | DrawingAnalysis (`drawing-details-v1`), descriptive only, no persistence |
 | PUT /api/sessions/{id} | Session, URL id must equal body id | SaveResponse; 409 for same id with different content; 422 for id mismatch |
 | GET /api/lab/sessions | operator header | `{items: LabSession[]}` including metadata=null for unlabeled uploads |
 | PATCH /api/lab/sessions/{id} | LabMetadata | LabSession |

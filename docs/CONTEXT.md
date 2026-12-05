@@ -14,7 +14,7 @@ Observăm cum este realizată o probă, nu doar răspunsul final. Comparăm sesi
 2. Copac 1 - desen liber; pointer și timpi.
 3. Urmărirea punctului - 20 secunde, schimbări de poziție la 7 și 14 secunde. În MVP urmărim pointerul; privirea poate fi adăugată ulterior.
 4. Copac 2 - aceeași cerință, fără primul desen afișat.
-5. Text static ușor distorsionat, mare și contrastant; acceptăm orice încercare nevidă.
+5. Text static distorsionat, 20 CSS px în revizia static-distorted-v3-20px; acceptăm orice încercare nevidă. Observăm schimbările de afișare fără a deduce umanitatea din zoom.
 6. Loading cu cerc, X vizibil imediat, închidere automată în maximum 12 secunde. Nu blocăm utilizatorul ca să obținem frustrare.
 7. Rezultate - copaci suprapuși, redare/timeline, import și comparație cu agentul.
 

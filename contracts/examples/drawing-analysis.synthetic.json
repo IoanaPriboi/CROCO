@@ -1,0 +1,403 @@
+{
+  "analysisVersion": "drawing-details-v1",
+  "descriptiveOnly": true,
+  "sessionId": "synthetic-mvp-complete",
+  "protocolId": "mvp-v1",
+  "sessionStatus": "complete",
+  "trees": {
+    "tree1": {
+      "trialId": "tree1",
+      "attempt": 1,
+      "available": true,
+      "reason": null,
+      "surface": {
+        "width": 600.0,
+        "height": 360.0
+      },
+      "startPoint": {
+        "x": 0.1,
+        "y": 0.2
+      },
+      "endPoint": {
+        "x": 0.2,
+        "y": 0.2
+      },
+      "metrics": {
+        "strokeCount": {
+          "value": 1.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "taskDurationMs": {
+          "value": 650.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "initialDelayMs": {
+          "value": 50.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "contactDurationMs": {
+          "value": 550.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "betweenStrokePauseMs": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 0
+        },
+        "medianPauseMs": {
+          "value": null,
+          "reason": "no-between-stroke-pauses",
+          "sampleCount": 0
+        },
+        "pauseIqrMs": {
+          "value": null,
+          "reason": "insufficient-pauses",
+          "sampleCount": 0
+        },
+        "pathLength": {
+          "value": 0.08574929257125441,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "medianStrokeDurationMs": {
+          "value": 550.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "strokeDurationIqrMs": {
+          "value": null,
+          "reason": "insufficient-values",
+          "sampleCount": 1
+        },
+        "medianStrokeLength": {
+          "value": 0.08574929257125441,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "strokeLengthIqr": {
+          "value": null,
+          "reason": "insufficient-values",
+          "sampleCount": 1
+        },
+        "medianStraightness": {
+          "value": 1.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "bboxWidth": {
+          "value": 0.1,
+          "reason": null,
+          "sampleCount": 12
+        },
+        "bboxHeight": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 12
+        },
+        "speedMean": {
+          "value": 0.155907804675008,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedMedian": {
+          "value": 0.15590780467656698,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedVariance": {
+          "value": 2.4307906751353744e-23,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedStdDev": {
+          "value": 4.930304934925805e-12,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedCV": {
+          "value": 3.162320799271784e-11,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedMAD": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedIQR": {
+          "value": 2.498001805406602e-16,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "medianTurnAngleRad": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 16
+        },
+        "turnAngleIqrRad": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 16
+        },
+        "directionEntropy": {
+          "value": -0.0,
+          "reason": null,
+          "sampleCount": 17
+        }
+      },
+      "strokes": [
+        {
+          "strokeId": 1,
+          "startMs": 50.0,
+          "endMs": 600.0,
+          "durationMs": 550.0,
+          "startPoint": {
+            "x": 0.1,
+            "y": 0.2
+          },
+          "endPoint": {
+            "x": 0.2,
+            "y": 0.2
+          },
+          "pointCount": 12,
+          "observedLength": 0.08574929257125441,
+          "gapCount": 0,
+          "endedBy": "pointerUp"
+        }
+      ],
+      "quality": {
+        "pointCount": 12,
+        "duplicateTimestamps": 0,
+        "gapCount": 0,
+        "gapDurationMs": 0,
+        "cancelledStrokes": 0,
+        "unclosedStrokes": 0,
+        "speedSamples": 11,
+        "directionSamples": 17
+      },
+      "warnings": []
+    },
+    "tree2": {
+      "trialId": "tree2",
+      "attempt": 1,
+      "available": true,
+      "reason": null,
+      "surface": {
+        "width": 600.0,
+        "height": 360.0
+      },
+      "startPoint": {
+        "x": 0.1,
+        "y": 0.2
+      },
+      "endPoint": {
+        "x": 0.3,
+        "y": 0.2
+      },
+      "metrics": {
+        "strokeCount": {
+          "value": 1.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "taskDurationMs": {
+          "value": 650.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "initialDelayMs": {
+          "value": 50.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "contactDurationMs": {
+          "value": 550.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "betweenStrokePauseMs": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 0
+        },
+        "medianPauseMs": {
+          "value": null,
+          "reason": "no-between-stroke-pauses",
+          "sampleCount": 0
+        },
+        "pauseIqrMs": {
+          "value": null,
+          "reason": "insufficient-pauses",
+          "sampleCount": 0
+        },
+        "pathLength": {
+          "value": 0.17149858514250882,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "medianStrokeDurationMs": {
+          "value": 550.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "strokeDurationIqrMs": {
+          "value": null,
+          "reason": "insufficient-values",
+          "sampleCount": 1
+        },
+        "medianStrokeLength": {
+          "value": 0.17149858514250882,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "strokeLengthIqr": {
+          "value": null,
+          "reason": "insufficient-values",
+          "sampleCount": 1
+        },
+        "medianStraightness": {
+          "value": 1.0,
+          "reason": null,
+          "sampleCount": 1
+        },
+        "bboxWidth": {
+          "value": 0.19999999999999998,
+          "reason": null,
+          "sampleCount": 12
+        },
+        "bboxHeight": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 12
+        },
+        "speedMean": {
+          "value": 0.311815609350016,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedMedian": {
+          "value": 0.31181560935313396,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedVariance": {
+          "value": 4.3753464233022853e-23,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedStdDev": {
+          "value": 6.614640143879549e-12,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedCV": {
+          "value": 2.121330666437084e-11,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedMAD": {
+          "value": 2.220446049250313e-16,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "speedIQR": {
+          "value": 3.885780586188048e-16,
+          "reason": null,
+          "sampleCount": 11
+        },
+        "medianTurnAngleRad": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 33
+        },
+        "turnAngleIqrRad": {
+          "value": 0.0,
+          "reason": null,
+          "sampleCount": 33
+        },
+        "directionEntropy": {
+          "value": -0.0,
+          "reason": null,
+          "sampleCount": 34
+        }
+      },
+      "strokes": [
+        {
+          "strokeId": 1,
+          "startMs": 50.0,
+          "endMs": 600.0,
+          "durationMs": 550.0,
+          "startPoint": {
+            "x": 0.1,
+            "y": 0.2
+          },
+          "endPoint": {
+            "x": 0.3,
+            "y": 0.2
+          },
+          "pointCount": 12,
+          "observedLength": 0.17149858514250882,
+          "gapCount": 0,
+          "endedBy": "pointerUp"
+        }
+      ],
+      "quality": {
+        "pointCount": 12,
+        "duplicateTimestamps": 0,
+        "gapCount": 0,
+        "gapDurationMs": 0,
+        "cancelledStrokes": 0,
+        "unclosedStrokes": 0,
+        "speedSamples": 11,
+        "directionSamples": 34
+      },
+      "warnings": []
+    }
+  },
+  "comparison": {
+    "startPointDistance": {
+      "value": 0.0,
+      "reason": null,
+      "sampleCount": 2
+    },
+    "endPointDistance": {
+      "value": 0.08574929257125441,
+      "reason": null,
+      "sampleCount": 2
+    },
+    "strokeCountDifference": {
+      "value": 0.0,
+      "reason": null,
+      "sampleCount": 2
+    },
+    "pathLengthRelativeChange": {
+      "value": 0.6666666666666666,
+      "reason": null,
+      "sampleCount": 2
+    },
+    "contactTimeRelativeChange": {
+      "value": 0.0,
+      "reason": null,
+      "sampleCount": 2
+    },
+    "pauseMedianDifferenceMs": {
+      "value": null,
+      "reason": "missing-pause-summary",
+      "sampleCount": 0
+    },
+    "shapeDistance": {
+      "value": 3.678155870157074e-17,
+      "reason": null,
+      "sampleCount": 128
+    },
+    "orderedPathDistance": {
+      "value": 3.678155870157074e-17,
+      "reason": null,
+      "sampleCount": 128
+    }
+  }
+}

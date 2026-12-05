@@ -3,7 +3,7 @@ import type { AnalysisResult, FeatureId, Session } from '../contracts';
 import { analyzeSession, saveSession } from '../api/client';
 
 const labels: Record<FeatureId, string> = {
-  drawSpeedCV: 'Drawing speed variation', treeSpeedChange: 'Change between drawings', trackingError: 'Pointer-to-target distance',
+  drawSpeedCV: 'Drawing speed variation', treeSpeedChange: 'Change in median drawing speed', trackingError: 'Pointer-to-target distance',
 };
 function reasonLabel(reason: string) { const text = reason.replace(/-/g, ' '); return text[0].toUpperCase() + text.slice(1); }
 export function AnalysisPanel({ session, refreshKey = 0 }: { session: Session; refreshKey?: number }) {

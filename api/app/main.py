@@ -10,6 +10,8 @@ from fastapi.responses import JSONResponse
 from . import lab_routes, session_routes
 from .calibration import assess, cohort_of
 from .features import extract_features
+from .drawing_analysis import describe_drawing
+from .drawing_models import DrawingAnalysis
 from .http_utils import ApiException, read_session
 from .models import AnalysisResult, Features, Flags, HealthResponse, Session, WeightConfig
 from .storage import get_storage
@@ -87,6 +89,12 @@ async def analyze_route(request: Request) -> AnalysisResult:
         result = analyze(session)
         return result.model_copy(update={'message': 'Calibration storage is unavailable. Features are shown without an index.'})
     return analyze(session, config)
+
+
+@app.post('/api/drawing-analysis', response_model=DrawingAnalysis)
+async def drawing_analysis_route(request: Request) -> DrawingAnalysis:
+    """Read-only descriptive measures. No configuration or persistence side effects."""
+    return describe_drawing(await read_session(request))
 
 
 app.include_router(session_routes.router)

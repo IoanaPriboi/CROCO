@@ -66,6 +66,9 @@ export function checkLifecycle(session: Session): void {
     const at = `events[${i}]`;
     if (event.tMs < lastTime) fail(`${at} has a timestamp earlier than the previous event.`);
     lastTime = event.tMs;
+    if (event.kind === 'cursorSample' && event.data?.known === true && Number(event.data.observedAtMs) > event.tMs) {
+      fail(`${at} samples a cursor observation from the future.`);
+    }
     const index = required.indexOf(event.trialId);
     if (index < 0) fail(`${at} uses trial "${event.trialId}", which is not part of ${session.protocolId}.`);
 

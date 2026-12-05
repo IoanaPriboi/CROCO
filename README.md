@@ -8,7 +8,7 @@
 
 Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oameni și ale unui agent care vede doar ecranul; explorăm cum se schimbă utilitatea probelor când agentul învață strategia.
 
-**Versiune comună A3/A4, cu revizia text/loading din `6b9190e`, autorizată de Ioana pentru publicare după verificarea finală.** A3 (`d51e336`) adaugă text/loading și analiza/salvarea în backend. A4 adaugă laboratorul operator pentru etichetare, configurații baseline/adapted și evaluare separată. Corecția Anei pentru tracking și protocolul agentului sunt integrate din `44584bf`, prin `b6ce4ff`. Rezultatele păstrează suprapunerea, replay-ul și comparația importată. Datele rămân în memorie până la export sau salvare explicită; analiza singură nu le salvează. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. **Ana și Gabi: începeți cu [preluarea versiunii comune](docs/echipa/PRELUARE-A3-A4.md).** [Predarea A4](docs/echipa/LIVRARE-A4.md), [predarea A3](docs/echipa/LIVRARE-A3.md), [versiunea A2](docs/echipa/LIVRARE-A2.md).
+**Versiune comună A3/A4 cu analiza descriptivă a desenului, captura cursorului pe toate probele și observarea afișării textului.** Extensia este autorizată de Ioana pentru publicare după auditul datelor. Corecția Anei pentru tracking și protocolul agentului sunt integrate din `44584bf`; backendul Gabrielei rămâne baza analizei și a laboratorului. Rezultatele păstrează suprapunerea, replay-ul și comparația importată. Datele rămân în memorie până la export sau salvare explicită; analiza singură nu le salvează. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. **Ana și Gabi: începeți cu [predarea curentă și pașii de colectare](docs/echipa/LIVRARE-ANALIZA-DESEN-CURSOR.md).** [Predarea A4](docs/echipa/LIVRARE-A4.md), [predarea A3](docs/echipa/LIVRARE-A3.md), [versiunea A2](docs/echipa/LIVRARE-A2.md).
 
 ## Începe aici
 
@@ -31,6 +31,7 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 - [Planul comun pe 15 ore și ordinea integrării](docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md)
 - [Contracte: tipuri, evenimente, componente și API](contracts/README.md)
 - [Formulele exacte pentru C](contracts/features.md)
+- [Analiza descriptivă a desenului](contracts/drawing-analysis.md) și [inventarul datelor și redundanța](contracts/data-inventory.md)
 - [Exemple sintetice și verificarea contractelor](contracts/examples/README.md)
 - [Prompturi de continuare și template de predare](docs/echipa/HANDOFF.md)
 - [Taskboard pentru primul demo](docs/DEMO-18.md)
@@ -83,7 +84,7 @@ La rezultate, analiza pornește automat. `Save to server` salvează explicit în
 
 Butonul `Lab` apare pe început și rezultate, niciodată în timpul unei probe. La revenire, sesiunea și comparația importată sunt păstrate, iar analiza este actualizată.
 
-Revizia locală cerută după testarea A4 înregistrează și apăsările/mișcările pointerului în pagina aplicației pe durata loading-ului. În rezultate, deschideți `Session details and events`, apoi `Show events for: Loading`. Exportul include toate evenimentele, coordonate viewport și zona interacțiunii. Textul are o distorsiune statică mai pronunțată, marcată `static-distorted-v2`. Sesiunile vechi rămân valide; absența datelor de loading în ele înseamnă că nu erau măsurate. [Predarea reviziei text/loading](docs/echipa/LIVRARE-loading-text.md).
+Revizia curentă păstrează apăsările/mișcările pointerului și zona interacțiunii din loading și adaugă `cursorSample` la interval nominal de 50 ms pe fiecare probă activă, inclusiv între trasări. În rezultate, `Session details and events` filtrează proba și canalul. Textul static distorsionat are 20 CSS px, marker `static-distorted-v3-20px`, cu observarea schimbărilor de afișare. Zoomul nu este dovadă de umanitate; verificarea manuală a zoomului desktop a fost omisă la cererea Ioanei. `Analyze drawing process` oferă măsurători descriptive Python, fără ponderi noi. Sesiunile vechi rămân valide; lipsa unui canal înseamnă nemăsurat, nu lipsa reacției. [Predarea curentă](docs/echipa/LIVRARE-ANALIZA-DESEN-CURSOR.md).
 
 Laboratorul cere un token operator configurat în procesul backendului. Un server pornit fără `CROCO_OPERATOR_TOKEN` răspunde cu 503; acesta este comportamentul intenționat. Configurați tokenul înainte de pornire, conform [runbook-ului backend](docs/backend-runbook.md). Nu trimiteți tokenul în chat sau în Git. Pentru introducere fără afișarea valorii în terminal, din `api/`, după oprirea backendului anterior:
 
@@ -105,7 +106,7 @@ try {
 
 Lista configurațiilor din UI conține numai ce a fost creat în vizita curentă; endpointul propus pentru listarea configurațiilor salvate nu există încă. Counts/F/D din tabel sunt datele de ponderare, nu o validare independentă. Evaluarea afișează rezultatele individuale returnate de Python. Nu există mod pilot cu aceleași persoane în mai multe seturi: contractul actual cere cel puțin șase persoane distincte în total și rulările de agent specificate în runbook. Cu date insuficiente, nu inventăm ponderi.
 
-**Pentru Ana și Gabi:** vedeți [livrarea A0](docs/echipa/LIVRARE-A0.md). Salvați lucrul propriu, preluați main și continuați taskurile din propriul START. `web/src/contracts.ts` reexportă tipurile existente; nu creați alte declarații Session sau alt proiect frontend.
+**Pentru Ana și Gabi:** urmați [predarea curentă](docs/echipa/LIVRARE-ANALIZA-DESEN-CURSOR.md). Salvați lucrul propriu, preluați main și reporniți UI și backendul din aceeași versiune. Colectarea umană poate începe înainte de agent; calibrarea și evaluarea necesită ulterior rulări valide și date suficiente. `web/src/contracts.ts` reexportă tipurile existente; nu creați alte declarații Session sau alt proiect frontend.
 
 ## Verificarea contractelor
 

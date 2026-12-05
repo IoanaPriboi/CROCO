@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import type { TrialProps, TrialEvent, EventKind, Scalar } from '../contracts';
+import { textDisplayState } from './textDisplay';
 
 /** Text/loading observe visibility and size without invalidating the attempt. */
 export function usePanelTrial(props: TrialProps & { nowMs: () => number }, timeoutMs?: number, startData: Record<string, Scalar> = {}) {
@@ -29,9 +30,11 @@ export function usePanelTrial(props: TrialProps & { nowMs: () => number }, timeo
     mounted.current = true;
     const element = panel.current!;
     let size = element.getBoundingClientRect();
+    const trackDisplay = props.trialId === 'text';
+    let display = trackDisplay ? textDisplayState(element) : {};
     if (started.current === null) {
       started.current = latest.current.nowMs();
-      record('trialStart', { ...startData, width: size.width, height: size.height,
+      record('trialStart', { ...startData, ...display, width: size.width, height: size.height,
         ...(props.trialId === 'loading' ? { pointerCapture: 'viewport-v1', moveSampleMinMs: 34 } : {}),
       });
     }
@@ -46,12 +49,33 @@ export function usePanelTrial(props: TrialProps & { nowMs: () => number }, timeo
       record('visibility', { hidden: document.visibilityState === 'hidden' });
       checkDeadline();
     }
-    function resize() {
+    function resize(trigger = 'panel-resize') {
+      if (!mounted.current || ended.current) return;
       const next = element.getBoundingClientRect();
-      if (next.width !== size.width || next.height !== size.height) {
-        size = next; record('resize', { width: next.width, height: next.height });
+      if (!(next.width > 0 && next.height > 0)) return;
+      const nextDisplay = trackDisplay ? textDisplayState(element) : {};
+      if (next.width !== size.width || next.height !== size.height || Object.keys(nextDisplay).some(key => nextDisplay[key] !== display[key])) {
+        size = next; display = nextDisplay;
+        record('resize', { width: next.width, height: next.height, ...display, ...(trackDisplay ? { displayTrigger: trigger } : {}) });
       }
     }
+    const windowResize = () => resize('window-resize');
+    const visualResize = () => resize('visual-resize');
+    const visualScroll = () => resize('visual-scroll');
+    const visual = trackDisplay ? window.visualViewport : null;
+    let resolution: MediaQueryList | null = null;
+    function resolutionChanged() { resize('resolution-change'); watchResolution(); }
+    function watchResolution() {
+      resolution?.removeEventListener('change', resolutionChanged);
+      resolution = null;
+      if (trackDisplay && typeof window.matchMedia === 'function' && window.devicePixelRatio > 0) {
+        resolution = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+        resolution.addEventListener('change', resolutionChanged);
+      }
+    }
+    watchResolution();
+    visual?.addEventListener('resize', visualResize);
+    visual?.addEventListener('scroll', visualScroll);
     let lastMoveMs = -Infinity;
     const pointerKinds = { pointerdown: 'pointerDown', pointermove: 'pointerMove', pointerup: 'pointerUp', pointercancel: 'pointerCancel' } as const;
     function pointer(event: PointerEvent) {
@@ -76,11 +100,11 @@ export function usePanelTrial(props: TrialProps & { nowMs: () => number }, timeo
     // Capture before the close/stop click handler; never suppress scrolling or native input.
     const capturePointer = props.trialId === 'loading';
     if (capturePointer) for (const kind of Object.keys(pointerKinds)) document.addEventListener(kind, pointer as EventListener, { capture: true, passive: true });
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(resize);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => resize());
     observer?.observe(element);
     document.addEventListener('visibilitychange', visibility);
     window.addEventListener('pageshow', checkDeadline);
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', windowResize);
     checkDeadline();
     return () => {
       mounted.current = false;
@@ -88,7 +112,10 @@ export function usePanelTrial(props: TrialProps & { nowMs: () => number }, timeo
       observer?.disconnect();
       document.removeEventListener('visibilitychange', visibility);
       window.removeEventListener('pageshow', checkDeadline);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', windowResize);
+      visual?.removeEventListener('resize', visualResize);
+      visual?.removeEventListener('scroll', visualScroll);
+      resolution?.removeEventListener('change', resolutionChanged);
       if (capturePointer) for (const kind of Object.keys(pointerKinds)) document.removeEventListener(kind, pointer as EventListener, true);
     };
     // The parent keys the component by trial and attempt. Callback refs stay current.

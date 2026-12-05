@@ -1,7 +1,7 @@
 import type { WeightConfig, FeatureId } from '../contracts';
 
 export const featureLabels: Record<FeatureId, string> = {
-  drawSpeedCV: 'Drawing speed variation', treeSpeedChange: 'Change between drawings', trackingError: 'Pointer-to-target distance',
+  drawSpeedCV: 'Drawing speed variation', treeSpeedChange: 'Change in median drawing speed', trackingError: 'Pointer-to-target distance',
 };
 export const displayNumber = (value: number | null) => value === null ? 'Unavailable' : Number(value.toPrecision(4)).toString();
 export function WeightsTable({ config }: { config: WeightConfig }) {

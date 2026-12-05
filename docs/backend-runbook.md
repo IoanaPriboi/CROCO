@@ -72,6 +72,7 @@ Bodies over 5 MiB or with more than 100000 events are rejected with 413. Other i
 |---|---|---|
 | `GET /api/health` | none | `{"status": "ok"}` |
 | `POST /api/analyze` | Session JSON | AnalysisResult. Nothing is stored. |
+| `POST /api/drawing-analysis` | Session JSON | DrawingAnalysis, descriptive only. Nothing is stored; no token needed. See `contracts/drawing-analysis.md`. |
 
 Until calibration exists (C3), `configVersion`, `index` and every flag are `null`. Features that cannot be calculated have `value: null` and a `reason` such as `missing-tree2`, `insufficient-tree1-samples`, `zero-median-speed`, `surface-mismatch`, `not-in-protocol`, `short-tracking-trial` or `insufficient-tracking-coverage`.
 

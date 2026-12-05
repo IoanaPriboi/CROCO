@@ -1,0 +1,623 @@
+{
+  "$defs": {
+    "DrawingMeasure": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "sampleCount": {
+          "minimum": 0,
+          "title": "Samplecount",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "value",
+        "reason",
+        "sampleCount"
+      ],
+      "title": "DrawingMeasure",
+      "type": "object",
+      "oneOf": [
+        {
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "reason": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "type": "null"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "DrawingPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "ge": 0,
+          "le": 1,
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "ge": 0,
+          "le": 1,
+          "title": "Y"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "DrawingPoint",
+      "type": "object"
+    },
+    "DrawingQuality": {
+      "additionalProperties": false,
+      "properties": {
+        "pointCount": {
+          "minimum": 0,
+          "title": "Pointcount",
+          "type": "integer"
+        },
+        "duplicateTimestamps": {
+          "minimum": 0,
+          "title": "Duplicatetimestamps",
+          "type": "integer"
+        },
+        "gapCount": {
+          "minimum": 0,
+          "title": "Gapcount",
+          "type": "integer"
+        },
+        "gapDurationMs": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "ge": 0,
+          "title": "Gapdurationms"
+        },
+        "cancelledStrokes": {
+          "minimum": 0,
+          "title": "Cancelledstrokes",
+          "type": "integer"
+        },
+        "unclosedStrokes": {
+          "minimum": 0,
+          "title": "Unclosedstrokes",
+          "type": "integer"
+        },
+        "speedSamples": {
+          "minimum": 0,
+          "title": "Speedsamples",
+          "type": "integer"
+        },
+        "directionSamples": {
+          "minimum": 0,
+          "title": "Directionsamples",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "pointCount",
+        "duplicateTimestamps",
+        "gapCount",
+        "gapDurationMs",
+        "cancelledStrokes",
+        "unclosedStrokes",
+        "speedSamples",
+        "directionSamples"
+      ],
+      "title": "DrawingQuality",
+      "type": "object"
+    },
+    "DrawingTreeReport": {
+      "additionalProperties": false,
+      "properties": {
+        "trialId": {
+          "enum": [
+            "tree1",
+            "tree2"
+          ],
+          "title": "Trialid",
+          "type": "string"
+        },
+        "attempt": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Attempt"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "surface": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Surface"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startPoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DrawingPoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endPoint": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DrawingPoint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strokeCount",
+            "taskDurationMs",
+            "initialDelayMs",
+            "contactDurationMs",
+            "betweenStrokePauseMs",
+            "medianPauseMs",
+            "pauseIqrMs",
+            "pathLength",
+            "medianStrokeDurationMs",
+            "strokeDurationIqrMs",
+            "medianStrokeLength",
+            "strokeLengthIqr",
+            "medianStraightness",
+            "bboxWidth",
+            "bboxHeight",
+            "speedMean",
+            "speedMedian",
+            "speedVariance",
+            "speedStdDev",
+            "speedCV",
+            "speedMAD",
+            "speedIQR",
+            "medianTurnAngleRad",
+            "turnAngleIqrRad",
+            "directionEntropy"
+          ],
+          "properties": {
+            "strokeCount": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "taskDurationMs": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "initialDelayMs": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "contactDurationMs": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "betweenStrokePauseMs": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "medianPauseMs": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "pauseIqrMs": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "pathLength": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "medianStrokeDurationMs": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "strokeDurationIqrMs": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "medianStrokeLength": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "strokeLengthIqr": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "medianStraightness": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "bboxWidth": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "bboxHeight": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "speedMean": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "speedMedian": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "speedVariance": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "speedStdDev": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "speedCV": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "speedMAD": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "speedIQR": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "medianTurnAngleRad": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "turnAngleIqrRad": {
+              "$ref": "#/$defs/DrawingMeasure"
+            },
+            "directionEntropy": {
+              "$ref": "#/$defs/DrawingMeasure"
+            }
+          }
+        },
+        "strokes": {
+          "items": {
+            "$ref": "#/$defs/StrokeSummary"
+          },
+          "title": "Strokes",
+          "type": "array"
+        },
+        "quality": {
+          "$ref": "#/$defs/DrawingQuality"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "trialId",
+        "attempt",
+        "available",
+        "reason",
+        "surface",
+        "startPoint",
+        "endPoint",
+        "metrics",
+        "strokes",
+        "quality",
+        "warnings"
+      ],
+      "title": "DrawingTreeReport",
+      "type": "object"
+    },
+    "StrokeSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "strokeId": {
+          "minimum": 1,
+          "title": "Strokeid",
+          "type": "integer"
+        },
+        "startMs": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "ge": 0,
+          "title": "Startms"
+        },
+        "endMs": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Endms"
+        },
+        "durationMs": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Durationms"
+        },
+        "startPoint": {
+          "$ref": "#/$defs/DrawingPoint"
+        },
+        "endPoint": {
+          "$ref": "#/$defs/DrawingPoint"
+        },
+        "pointCount": {
+          "minimum": 1,
+          "title": "Pointcount",
+          "type": "integer"
+        },
+        "observedLength": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "ge": 0,
+          "title": "Observedlength"
+        },
+        "gapCount": {
+          "minimum": 0,
+          "title": "Gapcount",
+          "type": "integer"
+        },
+        "endedBy": {
+          "enum": [
+            "pointerUp",
+            "pointerCancel",
+            "unfinished"
+          ],
+          "title": "Endedby",
+          "type": "string"
+        }
+      },
+      "required": [
+        "strokeId",
+        "startMs",
+        "endMs",
+        "durationMs",
+        "startPoint",
+        "endPoint",
+        "pointCount",
+        "observedLength",
+        "gapCount",
+        "endedBy"
+      ],
+      "title": "StrokeSummary",
+      "type": "object"
+    },
+    "Surface": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "gt": 0,
+          "title": "Height"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "Surface",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysisVersion": {
+      "const": "drawing-details-v1",
+      "default": "drawing-details-v1",
+      "title": "Analysisversion",
+      "type": "string"
+    },
+    "descriptiveOnly": {
+      "const": true,
+      "default": true,
+      "title": "Descriptiveonly",
+      "type": "boolean"
+    },
+    "sessionId": {
+      "title": "Sessionid",
+      "type": "string"
+    },
+    "protocolId": {
+      "enum": [
+        "draw-v1",
+        "mvp-v1",
+        "full-v1",
+        "full-gaze-v1"
+      ],
+      "title": "Protocolid",
+      "type": "string"
+    },
+    "sessionStatus": {
+      "enum": [
+        "running",
+        "complete",
+        "incomplete"
+      ],
+      "title": "Sessionstatus",
+      "type": "string"
+    },
+    "trees": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tree1",
+        "tree2"
+      ],
+      "properties": {
+        "tree1": {
+          "$ref": "#/$defs/DrawingTreeReport"
+        },
+        "tree2": {
+          "$ref": "#/$defs/DrawingTreeReport"
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startPointDistance",
+        "endPointDistance",
+        "strokeCountDifference",
+        "pathLengthRelativeChange",
+        "contactTimeRelativeChange",
+        "pauseMedianDifferenceMs",
+        "shapeDistance",
+        "orderedPathDistance"
+      ],
+      "properties": {
+        "startPointDistance": {
+          "$ref": "#/$defs/DrawingMeasure"
+        },
+        "endPointDistance": {
+          "$ref": "#/$defs/DrawingMeasure"
+        },
+        "strokeCountDifference": {
+          "$ref": "#/$defs/DrawingMeasure"
+        },
+        "pathLengthRelativeChange": {
+          "$ref": "#/$defs/DrawingMeasure"
+        },
+        "contactTimeRelativeChange": {
+          "$ref": "#/$defs/DrawingMeasure"
+        },
+        "pauseMedianDifferenceMs": {
+          "$ref": "#/$defs/DrawingMeasure"
+        },
+        "shapeDistance": {
+          "$ref": "#/$defs/DrawingMeasure"
+        },
+        "orderedPathDistance": {
+          "$ref": "#/$defs/DrawingMeasure"
+        }
+      }
+    }
+  },
+  "required": [
+    "analysisVersion",
+    "descriptiveOnly",
+    "sessionId",
+    "protocolId",
+    "sessionStatus",
+    "trees",
+    "comparison"
+  ],
+  "title": "DrawingAnalysis",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://croco.local/contracts/drawing-analysis-v1.schema.json"
+}

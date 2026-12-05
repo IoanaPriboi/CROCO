@@ -49,6 +49,8 @@ def check_lifecycle(session):
         if event['tMs'] < last_time:
             raise ValueError('Non-monotonic timestamps')
         last_time = event['tMs']
+        if kind == 'cursorSample' and event['data']['known'] and event['data']['observedAtMs'] > event['tMs']:
+            raise ValueError('Cursor observation from the future')
         if trial not in required:
             raise ValueError('Trial outside protocol')
         key = (trial, attempt)
@@ -78,10 +80,12 @@ def check_lifecycle(session):
 def main():
     session_schema = load(ROOT / 'session-v1.schema.json')
     analysis_schema = load(ROOT / 'analysis-v1.schema.json')
-    for schema in [session_schema, analysis_schema]:
+    drawing_schema = load(ROOT / 'drawing-analysis-v1.schema.json')
+    for schema in [session_schema, analysis_schema, drawing_schema]:
         Draft202012Validator.check_schema(schema)
     session_validator = Draft202012Validator(session_schema, format_checker=FormatChecker())
     analysis_validator = Draft202012Validator(analysis_schema)
+    drawing_validator = Draft202012Validator(drawing_schema)
     declarations = (ROOT / 'types.ts').read_text(encoding='utf-8')
     event_props = session_schema['$defs']['TrialEvent']['properties']
     enum_pairs = {
@@ -92,6 +96,8 @@ def main():
         'GazeStatus': session_schema['properties']['gazeStatus']['enum'],
         'SessionStatus': session_schema['properties']['status']['enum'],
         'FeatureId': list(analysis_schema['properties']['features']['properties']),
+        'DrawingMetricId': drawing_schema['$defs']['DrawingTreeReport']['properties']['metrics']['required'],
+        'DrawingComparisonId': drawing_schema['properties']['comparison']['required'],
     }
     for type_name, expected in enum_pairs.items():
         match = re.search(r'export type ' + type_name + r'\s*=([^;]+);', declarations)
@@ -115,6 +121,9 @@ def main():
         if 'schemaVersion' in payload:
             session_validator.validate(payload)
             check_lifecycle(payload)
+        elif 'analysisVersion' in payload:
+            drawing_validator.validate(payload)
+            assert payload['descriptiveOnly'] is True
         else:
             analysis_validator.validate(payload)
             assert payload['configVersion'] is None and payload['index'] is None
@@ -134,7 +143,7 @@ def main():
                 pass
             else:
                 raise AssertionError(f"Expected lifecycle rejection: {case['file']}")
-    print(f'PASS: 2 schemas, {len(enum_pairs)} shared enums, {len(shapes)} field maps, {valid_count} valid fixtures, {len(cases)} rejected fixtures.')
+    print(f'PASS: 3 schemas, {len(enum_pairs)} shared enums, {len(shapes)} field maps, {valid_count} valid fixtures, {len(cases)} rejected fixtures.')
 
 
 if __name__ == '__main__':

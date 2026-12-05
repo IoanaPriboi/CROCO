@@ -95,6 +95,8 @@ def _check_lifecycle(session: Session) -> None:
         if event.tMs < last_time:
             fail('non-monotonic-time', 'Event timestamps go backwards', position)
         last_time = event.tMs
+        if event.kind == 'cursorSample' and event.data.get('known') is True and event.data['observedAtMs'] > event.tMs:
+            fail('future-cursor-observation', 'Cursor observation is later than its sample', position)
         trial = event.trialId
         if trial not in required:
             fail('trial-outside-protocol', f'Trial {trial} is not part of protocol {session.protocolId}', position)
