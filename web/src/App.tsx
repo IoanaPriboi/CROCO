@@ -1,54 +1,35 @@
+import { useEffect, useRef, useState } from 'react';
 import wordmark from './assets/croco-wordmark-v1.png';
-import mascot from './assets/croco-mascot-v1.png';
+import type { Recorder, Session } from './contracts';
+import { Start } from './screens/Start';
+import { Tree } from './screens/Tree';
+import { Results } from './results/Results';
+import { createLiveRecorder } from './screens/session';
+
+type View = { kind: 'start' } | { kind: 'tree'; recorder: Recorder } |
+  { kind: 'results'; session: Session; imported: boolean; version: number };
 
 export default function App() {
-  return (
-    <div className="app-shell">
-      <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header">
-        <img className="wordmark" src={wordmark} width={2172} height={724} alt="CROCO" />
-        <span className="preview-label">Preview</span>
-      </header>
-
-      <main id="main" tabIndex={-1} className="start-screen">
-        <section className="start-content" aria-labelledby="page-title">
-          <img
-            className="mascot"
-            src={mascot}
-            width={1312}
-            height={1199}
-            alt="Croco, a green crocodile with one robotic eye"
-          />
-          <h1 id="page-title">Human or AI?</h1>
-          <p className="intro-copy">A few challenges. Your own way of doing them.</p>
-
-          <div className="start-area">
-            <button type="button" disabled aria-describedby="start-note">Start session</button>
-            <p id="start-note" role="status">Challenges are not available in this preview yet.</p>
-          </div>
-
-          <details className="about-prototype">
-            <summary>About this prototype</summary>
-            <p>
-              Draw a tree, follow a moving point, then draw again.
-              Compare the drawings and replay your interactions.
-              These activities are being built.
-            </p>
-            <p>
-              CROCO is an experiment in behavioral verification. It does not
-              provide a validated human or AI verdict. This preview does not
-              request camera access or collect interaction data.
-            </p>
-            <p className="brand-definition">
-              Challenge-Response Observation for Classifying Operators
-            </p>
-          </details>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <p>AI evolves. Verification adapts.</p>
-      </footer>
-    </div>
-  );
+  const [view, setView] = useState<View>({ kind: 'start' });
+  const main = useRef<HTMLElement>(null);
+  const version = useRef(0);
+  useEffect(() => { if (view.kind !== 'start') main.current?.focus(); }, [view]);
+  function start() { setView({ kind: 'tree', recorder: createLiveRecorder() }); }
+  function results(session: Session, imported: boolean) {
+    setView({ kind: 'results', session, imported, version: ++version.current });
+  }
+  return <div className="app-shell">
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="site-header">
+      <img className="wordmark" src={wordmark} width={2172} height={724} alt="CROCO" />
+      <span className="preview-label">{view.kind === 'start' ? 'Prototype' : view.kind === 'tree' ? 'Drawing' : 'Results'}</span>
+    </header>
+    <main id="main" ref={main} tabIndex={-1} className={view.kind === 'start' ? 'start-screen' : 'activity-screen'}>
+      {view.kind === 'start' && <Start onStart={start} onImport={session => results(session, true)} />}
+      {view.kind === 'tree' && <Tree recorder={view.recorder} onFinish={session => results(session, false)} />}
+      {view.kind === 'results' && <Results key={view.version} session={view.session} imported={view.imported}
+        onNew={start} onImport={session => results(session, true)} />}
+    </main>
+    <footer className="site-footer"><p>AI evolves. Verification adapts.</p></footer>
+  </div>;
 }

@@ -46,4 +46,4 @@ Definite de A în `web/src/styles/app.css`, disponibile pentru B fără schimbar
 
 ## Stare actuală
 
-Aplicat pe ecranul A0: logo corect în antet, mascotă centrală, titlu, text scurt și buton Start. Disponibilitatea este explicată printr-o singură notă sub buton; detaliile sunt în About this prototype. Start rămâne dezactivat până la integrarea B1. Utilizarea mascotei în tranziții/rezultate se aplică atunci când acele ecrane sunt implementate; nu este un modul de joc deja livrat.
+Aplicat în A1: logo corect în antet, mascota cu scrisul simplu pe intro, titlu, text scurt și Start funcțional. Nota sub buton explică înregistrarea locală. Proba afișează cerința, suprafața Anei și controalele; rezultatele afișează desenul și replay-ul. Fără mascota decorativă în zona măsurată. Varianta generată care combină crocodilul cu scrisul cu ochi nu a fost selectată și nu este folosită.

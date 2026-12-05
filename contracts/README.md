@@ -37,7 +37,9 @@ A creates `web/src/contracts.ts` with **only** `export type * from '../../contra
 
 ## Geometry, input and events
 
-The probe surface has a 600×360 CSS-pixel desktop size and a 5:3 aspect ratio. It may shrink to fit the screen. Record the actual bounding-box dimensions at trialStart; do not use canvas backing-store dimensions. DPR only affects rendering. Both trees and tracking use the same surface dimensions within a session. A controls the surrounding layout; B controls the actual probe surface.
+The probe surface has a maximum 840×504 CSS-pixel desktop frame and a 5:3 aspect ratio. It shrinks to fit the screen; the desktop layout may also reduce it to keep controls visible on shorter screens. Record the actual drawable bounding-box dimensions at trialStart (excluding the frame border); do not use canvas backing-store dimensions. DPR only affects rendering. Both trees and tracking use the same surface dimensions within a session. A controls the surrounding layout; B controls the actual probe surface.
+
+Pre-release layout revision requested and approved by Ioana: A1 increases the original 600×360 frame to the maximum above. Automated runs made in this checkout are private engineering QA, not participant study data. Existing 600×360 synthetic fixtures remain valid development inputs; they do not establish the live surface size. Compare only sessions with matching actual dimensions, as specified in features.md; do not pool earlier exports with the resized surface. A2 must apply the approved maximum consistently to both trees and tracking before collecting comparable sessions.
 
 `x/y` are finite numbers in [0,1] relative to the probe bounding box; viewport-normalized gaze is the exception. No raw clientX/clientY in exports. Pointer positions outside a captured drawing are clamped at the edge. For comparison/calibration, match protocol, inputMode and actual surface dimensions; mixed input is not eligible for a full index. InputMode is derived from actual pointer events; switch to mixed if more than one pointer type occurs. No pointer data -> keyboard. UI selection is not ground truth.
 

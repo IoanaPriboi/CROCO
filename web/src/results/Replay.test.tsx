@@ -1,0 +1,34 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
+import type { Session } from '../contracts';
+import fixture from '../../../contracts/examples/session-draw.synthetic.json';
+import { Replay } from './Replay';
+
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+it('replays by event time, pauses, seeks and restarts without joining strokes', () => {
+  vi.useFakeTimers();
+  vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => setTimeout(() => cb(performance.now()), 16));
+  vi.stubGlobal('cancelAnimationFrame', (id: number) => clearTimeout(id));
+  const { unmount } = render(<Replay session={fixture as Session} />);
+  const timeline = screen.getByRole('slider', { name: 'Replay position' });
+  const full = Number(timeline.getAttribute('max'));
+  expect(Number((timeline as HTMLInputElement).value)).toBe(full);
+  fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+  expect(document.querySelectorAll('svg polyline')).toHaveLength(0);
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => vi.advanceTimersByTime(160));
+  expect(Number((timeline as HTMLInputElement).value)).toBe(160);
+  expect(document.querySelectorAll('svg polyline')).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
+  act(() => vi.advanceTimersByTime(1000));
+  expect(Number((timeline as HTMLInputElement).value)).toBe(160);
+  fireEvent.change(timeline, { target: { value: full } });
+  expect(Number((timeline as HTMLInputElement).value)).toBe(full);
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  act(() => vi.advanceTimersByTime(full + 32));
+  expect(screen.getByRole('button', { name: 'Play' })).toBeVisible();
+  expect(Number((timeline as HTMLInputElement).value)).toBe(full);
+  fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+  unmount();
+  expect(vi.getTimerCount()).toBe(0);
+});

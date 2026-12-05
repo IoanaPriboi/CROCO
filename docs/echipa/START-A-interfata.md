@@ -48,16 +48,18 @@ Deții configurația frontend (package.json, lockfile, index.html, Vite/TS/Vites
 
 ## A1 - primul copac și rezultat local
 
+**Livrat și verificat:** vezi [LIVRARE-A1](LIVRARE-A1.md) pentru integrarea B0/B1, cele 80 de teste și traseul verificat în browser.
+
 **Depinde de:** B0 (recorder/I/O), B1 (DrawingCanvas). Până sosesc, construiește doar helperii vizuali pe fixture sintetic etichetat.
 
 **Fișiere:** App, `screens/Start.tsx`, `screens/Tree.tsx`, `results/Results.tsx`, `results/Replay.tsx`, `results/TreeOverlay.tsx`, `results/drawing.ts`, `results/drawing.test.ts`, styles.
 
-- [ ] Start creează id/seed/recorder noi, protocol draw-v1, gazeStatus disabled. Tree afișează exact `Draw a tree.` și montează DrawingCanvas cu trialId=tree1, attempt=1 și callbackurile contractului.
-- [ ] Nu dubla trialStart/trialEnd emise de B. La invalid arată Retry; incrementează attempt la click. Stop închide tentativa deschisă conform contractului și produce snapshot incomplete; unmount nu dublează finalizarea.
-- [ ] Exportă helperul vizual `drawingStrokes(session: Session, trialId: 'tree1' | 'tree2'): TrialEvent[][]` din drawing.ts. Selectează ultima tentativă eligibilă conform contractului, separă strokeId/cancel. Teste: două linii rămân separate; ultima tentativă invalidă nu reutilizează una veche. Nu calcula viteze/scoruri.
-- [ ] Results redă desenul și cronologia din evenimente. Export apelează B.exportSession; importul trece prin B.parseSession. Eroarea nu șterge sesiunea curentă. Fără server arată `Numerical analysis unavailable`.
-- [ ] Fixtureurile apar numai într-un preview de dezvoltare, cu `Synthetic development fixture`, niciodată ca sesiune live implicită.
-- [ ] Rulează test/typecheck/build. Manual: două linii -> Done -> export -> import -> replay; liniile nu se unesc. Predă commitul.
+- [x] Start creează id/seed/recorder noi, protocol draw-v1, gazeStatus disabled. Tree afișează exact `Draw a tree.` și montează DrawingCanvas cu trialId=tree1, attempt=1 și callbackurile contractului.
+- [x] Nu dubla trialStart/trialEnd emise de B. La invalid arată Retry; incrementează attempt la click. Stop închide tentativa deschisă conform contractului și produce snapshot incomplete; unmount nu dublează finalizarea.
+- [x] Exportă helperul vizual `drawingStrokes(session: Session, trialId: 'tree1' | 'tree2'): TrialEvent[][]` din drawing.ts. Selectează ultima tentativă eligibilă conform contractului, separă strokeId/cancel. Teste: două linii rămân separate; ultima tentativă invalidă nu reutilizează una veche. Nu calcula viteze/scoruri.
+- [x] Results redă desenul și cronologia din evenimente. Export apelează B.exportSession; importul trece prin B.parseSession. Eroarea nu șterge sesiunea curentă. Fără server arată `Numerical analysis unavailable`.
+- [x] Fixtureurile apar numai într-un preview de dezvoltare, cu `Synthetic development fixture`, niciodată ca sesiune live implicită. În A1 pot fi previzualizate prin import explicit, etichetat; nu sunt încărcate automat.
+- [x] Rulează test/typecheck/build. Traseul două linii -> Done -> export -> import -> replay a fost verificat prin automatizare în browser, cu fișier descărcat și reimportat; liniile nu se unesc. Predă commitul.
 
 **Gata când:** avem demo-ul minim fără backend.
 
