@@ -1,5 +1,7 @@
 # B - probe, capturare și agent: pași și prompturi
 
+**Responsabilă: Ana.**
+
 **Rolul tău este dezvoltare, nu doar testare.** AI-ul scrie canvasul, înregistrarea automată și proba punctului. Tu verifici și operezi ulterior rulările agentului. Datele „human” provin din folosirea aplicației de către oameni, nu din generarea lor de AI.
 
 **Branch:** `codex/capture`. **Ordine:** B0 -> B1 -> B2; B3 începe imediat ce A integrează B1; B4 este ultimul bonus. Prima livrare integrabilă: B0+B1.

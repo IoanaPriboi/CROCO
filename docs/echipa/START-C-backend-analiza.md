@@ -1,5 +1,7 @@
 # C - backend și analiză: pași și prompturi
 
+**Responsabilă: Gabi.**
+
 **Rol:** AI-ul tău construiește serverul, calculele și ponderile. Nu depinzi de ecranele A sau de date reale ca să începi: contractele și fixtureurile sunt deja în repo. Date reale sunt necesare ulterior pentru demonstrația experimentală.
 
 **Branch:** `codex/backend`. **Ordine:** C0 -> C1 -> C2 -> C3 -> C4. Prima livrare: health + analyze pe exemple, fără scor inventat.

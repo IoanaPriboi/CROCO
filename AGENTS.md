@@ -4,7 +4,7 @@
 
 Read `README.md`, `docs/CONTEXT.md`, `docs/DEMO-18.md`, then the START file for your assigned role in `docs/echipa/`. Read `contracts/README.md` and `contracts/types.ts` before coding; C also reads `contracts/features.md`. The global plan at `docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md` is an index and schedule; the START files contain the executable steps and copy-ready prompts. The mentor milestone overrides timing, not data contracts. Do not invent missing conversation history.
 
-The team has three people, each with an AI assistant. Do not automatically spawn agents or build another person's module. If no role is assigned, ask which role you own before editing implementation files. Documentation setup alone does not assign a role.
+The team has three people, each with an AI assistant: Ioana owns A (frontend/integration), Ana owns B (capture/probes/agent), Gabi owns C (backend/analysis). Do not automatically spawn agents or build another person's module. If the current assistant's role is not specified, ask before editing implementation files.
 
 ## Judging and writing requirements
 

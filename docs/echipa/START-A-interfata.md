@@ -1,5 +1,7 @@
 # A - interfață și integrare: pași și prompturi
 
+**Responsabilă: Ioana.**
+
 **Rol:** AI-ul tău construiește ecranele și conectează modulele B/C. Tu coordonezi și verifici în browser. **Branch:** `codex/ui`. **Ordine:** A0 -> A1 -> A2 -> A3 -> A4 -> A5. Prima prioritate este baza comună, nu finisajele.
 
 **Obligatoriu pentru fiecare task:** citește [criteriile de jurizare](../CRITERII-DE-JURIZARE.md) și [regulile de stil](../STIL.md). Acest START este lista ta de lucru; documentele comune stabilesc condițiile de livrare.
@@ -31,13 +33,13 @@ Deții configurația frontend (package.json, lockfile, index.html, Vite/TS/Vites
 
 **Depinde de:** nimic. **Fișiere:** configurațiile de mai sus, main/App/contracts, `screens/flow.ts`, `screens/flow.test.ts`, `styles/app.css`.
 
-- [ ] Verifică `git status`, `node --version`, `npm --version`. Raportează orice runtime lipsă concret.
-- [ ] Creează o singură aplicație React + TypeScript + Vite în `web/`. Dacă există fișiere B, nu accepta overwrite/delete; generează scaffold temporar și preia numai fișierele tale.
-- [ ] Adaugă Ajv + ajv-formats pentru B; Vitest + jsdom + Testing Library React/user-event pentru teste. Configurează scripturile `dev`, `build`, `typecheck`, `test`; build include typecheck. Activează JSON imports și accesul la contractele din rădăcină.
-- [ ] `web/src/contracts.ts` conține numai `export type * from '../../contracts/types';`. Vite: port 5173, strictPort=true, proxy `/api` -> `http://127.0.0.1:8000`.
-- [ ] În flow.ts exportă `trialsForProtocol(protocolId: ProtocolId): TrialId[]` și `nextTrial(protocolId: ProtocolId, current: TrialId, outcome: TrialOutcome): TrialId | 'results'`. Invalid întoarce current; valid -> următoarea probă/results; trial incompatibil cu protocol -> eroare. Testează draw/mvp/full și invalid->aceeași probă.
-- [ ] Afișează CROCO și `Drawing module pending integration` până vine B1. Nu construi canvas concurent. Rulează din web `npm run test -- --run`, `npm run typecheck`, `npm run build`, apoi `npm run dev` și verifică ecranul în browser.
-- [ ] Publică commitul/PR A0, integrează baza verificată pe main și trimite B/C commitul: `Scaffold ready; sync main`. Adaugă în README comenzile care funcționează efectiv.
+- [x] Verifică `git status`, `node --version`, `npm --version`. Raportează orice runtime lipsă concret.
+- [x] Creează o singură aplicație React + TypeScript + Vite în `web/`. Dacă există fișiere B, nu accepta overwrite/delete; generează scaffold temporar și preia numai fișierele tale.
+- [x] Adaugă Ajv + ajv-formats pentru B; Vitest + jsdom + Testing Library React/user-event pentru teste. Configurează scripturile `dev`, `build`, `typecheck`, `test`; build include typecheck. Activează JSON imports și accesul la contractele din rădăcină.
+- [x] `web/src/contracts.ts` conține numai `export type * from '../../contracts/types';`. Vite: port 5173, strictPort=true, proxy `/api` -> `http://127.0.0.1:8000`.
+- [x] În flow.ts exportă `trialsForProtocol(protocolId: ProtocolId): TrialId[]` și `nextTrial(protocolId: ProtocolId, current: TrialId, outcome: TrialOutcome): TrialId | 'results'`. Invalid întoarce current; valid -> următoarea probă/results; trial incompatibil cu protocol -> eroare. Testează draw/mvp/full și invalid->aceeași probă.
+- [x] Afișează CROCO și `Drawing module pending integration` până vine B1. Nu construi canvas concurent. Rulează din web `npm run test -- --run`, `npm run typecheck`, `npm run build`, apoi `npm run dev` și verifică ecranul în browser.
+- [x] Publică commitul/PR A0, integrează baza verificată pe main și trimite B/C commitul: `Scaffold ready; sync main`. Adaugă în README comenzile care funcționează efectiv.
 
 **Gata când:** aplicația pornește și B poate folosi test runnerul fără să modifice configurația. B/C nu trebuie să aștepte designul final.
 
