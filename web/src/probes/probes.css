@@ -25,6 +25,12 @@
   -webkit-user-select: none;
 }
 
+.croco-probe__area {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
 .croco-probe__interactive {
   touch-action: none;
   user-select: none;

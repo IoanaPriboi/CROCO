@@ -4,6 +4,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import type { Session } from '../contracts';
 import { createRecorder } from '../capture/recorder';
 import { validateSession } from '../capture/validation';
+import { DrawingCanvas } from './DrawingCanvas';
 import { TrackingTrial } from './TrackingTrial';
 
 beforeAll(() => {
@@ -118,6 +119,23 @@ describe('TrackingTrial', () => {
     expect(dot.hidden).toBe(true);
     const session = recorder.snapshot('running');
     expect(() => validateSession(session)).not.toThrow();
+  });
+
+  it('measures the same borderless area as DrawingCanvas', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    const recorder = createRecorder(meta);
+    render(<DrawingCanvas trialId="tree1" attempt={1} challengeSeed={8} record={recorder.record} onComplete={() => {}} />);
+    const { tracking } = setup();
+    const canvas = screen.getByTestId('drawing-surface');
+    const area = screen.getByTestId('tracking-surface');
+    // Both measured elements sit directly inside the bordered frame.
+    expect(canvas.parentElement?.className).toBe('croco-probe__surface');
+    expect(area.parentElement?.className).toBe('croco-probe__surface');
+    const measured = vi.mocked(HTMLElement.prototype.getBoundingClientRect);
+    measured.mockClear();
+    start();
+    expect(measured.mock.contexts[0]).toBe(area);
+    expect(tracking()[0].data).toEqual({ width: 600, height: 360 });
   });
 
   it('a frame stall ends the attempt invalidly', () => {

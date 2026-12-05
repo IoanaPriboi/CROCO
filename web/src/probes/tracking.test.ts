@@ -22,6 +22,21 @@ function runFrames(c: ReturnType<typeof setup>['c'], start: number, step: number
 }
 
 describe('tracking controller', () => {
+  it('reads the start time after trialStart is recorded', () => {
+    const order: string[] = [];
+    const c = createTrackingController({
+      attempt: 1,
+      challengeSeed: 1,
+      record: (e) => order.push(e.kind),
+      onComplete: () => {},
+    });
+    c.start({ width: 600, height: 360 }, () => {
+      order.push('clock');
+      return 5;
+    });
+    expect(order).toEqual(['trialStart', 'clock']);
+  });
+
   it('records nothing until Start', () => {
     const { c, events } = setup();
     expect(c.frame(16)).toBeNull();
@@ -31,7 +46,7 @@ describe('tracking controller', () => {
 
   it('logs one sample per rendered frame, two jumps and a valid end at 20000 ms', () => {
     const { c, events, onComplete } = setup(3);
-    c.start({ width: 600, height: 360 }, 1000);
+    c.start({ width: 600, height: 360 }, () => 1000);
     runFrames(c, 1000, 100);
     const samples = events.filter((e) => e.kind === 'targetSample');
     expect(samples).toHaveLength(200);
@@ -50,7 +65,7 @@ describe('tracking controller', () => {
 
   it('marks the first rendered frame after a jump even when frames skip the boundary', () => {
     const { c, events } = setup();
-    c.start({ width: 600, height: 360 }, 0);
+    c.start({ width: 600, height: 360 }, () => 0);
     for (let t = 200; t <= 6800; t += 200) c.frame(t);
     c.frame(7030);
     const jump = events.find((e) => e.kind === 'targetJump');
@@ -59,7 +74,7 @@ describe('tracking controller', () => {
 
   it('ends invalidly on a frame gap above 250 ms and logs no invented samples', () => {
     const { c, events, onComplete } = setup();
-    c.start({ width: 600, height: 360 }, 0);
+    c.start({ width: 600, height: 360 }, () => 0);
     c.frame(16);
     expect(c.frame(16 + 251)).toBeNull();
     expect(events.filter((e) => e.kind === 'targetSample')).toHaveLength(1);
@@ -68,7 +83,7 @@ describe('tracking controller', () => {
 
   it('tracks mouse hover without clicks and clears it on leave', () => {
     const { c, events } = setup();
-    c.start({ width: 600, height: 360 }, 0);
+    c.start({ width: 600, height: 360 }, () => 0);
     c.pointerMove(mouse(0.5, 0.25), rect);
     c.pointerGone({ pointerId: 1, pointerType: 'mouse' }, 'pointer-left');
     c.pointerGone({ pointerId: 1, pointerType: 'mouse' }, 'pointer-left');
@@ -83,7 +98,7 @@ describe('tracking controller', () => {
 
   it('records touch only while in contact', () => {
     const { c, kinds } = setup();
-    c.start({ width: 600, height: 360 }, 0);
+    c.start({ width: 600, height: 360 }, () => 0);
     c.pointerMove(touch(0.1, 0.1), rect);
     c.pointerDown(touch(0.2, 0.2), rect);
     c.pointerMove(touch(0.3, 0.2), rect);
@@ -97,7 +112,7 @@ describe('tracking controller', () => {
 
   it('hidden tab and resize end the attempt invalidly once', () => {
     const a = setup();
-    a.c.start({ width: 600, height: 360 }, 0);
+    a.c.start({ width: 600, height: 360 }, () => 0);
     a.c.frame(16);
     a.c.hidden();
     a.c.resized({ width: 1, height: 1 });
@@ -105,7 +120,7 @@ describe('tracking controller', () => {
     expect(a.onComplete).toHaveBeenCalledExactlyOnceWith({ valid: false, reason: 'tab-hidden' });
 
     const b = setup();
-    b.c.start({ width: 600, height: 360 }, 0);
+    b.c.start({ width: 600, height: 360 }, () => 0);
     b.c.resized({ width: 500, height: 300 });
     expect(b.kinds()).toEqual(['trialStart', 'resize', 'trialEnd']);
     expect(b.onComplete).toHaveBeenCalledExactlyOnceWith({ valid: false, reason: 'surface-resized' });
@@ -113,7 +128,7 @@ describe('tracking controller', () => {
 
   it('dispose is silent', () => {
     const { c, kinds, onComplete } = setup();
-    c.start({ width: 600, height: 360 }, 0);
+    c.start({ width: 600, height: 360 }, () => 0);
     c.dispose();
     c.frame(16);
     c.pointerMove(mouse(0.5, 0.5), rect);
