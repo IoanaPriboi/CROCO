@@ -36,6 +36,7 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 - [Taskboard pentru primul demo](docs/DEMO-18.md)
 - [Cele cinci criterii de jurizare și dovezile necesare](docs/CRITERII-DE-JURIZARE.md)
 - [Regulile comune de stil pentru texte](docs/STIL.md)
+- [Identitatea vizuală: logo, mascotă și utilizarea lor](docs/IDENTITATE-VIZUALA.md)
 
 Traseul complet urmărit: camera opțională -> copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Prima versiune se construiește fără cameră și fără scor. A0 pregătește baza pentru aceste integrări; nu implementează modulele B/C.
 

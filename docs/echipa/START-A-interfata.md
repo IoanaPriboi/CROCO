@@ -2,6 +2,8 @@
 
 **Responsabilă: Ioana.**
 
+**Direcția vizuală aprobată:** aplică [IDENTITATE-VIZUALA](../IDENTITATE-VIZUALA.md) în A1-A5. Logo cu ochi în antet, crocodilul hibrid pe intro/tranziții/rezultate; asseturile și tokenurile sunt deja integrate în A0. Nu adăuga animații decorative în probele măsurate.
+
 **Rol:** AI-ul tău construiește ecranele și conectează modulele B/C. Tu coordonezi și verifici în browser. **Branch:** `codex/ui`. **Ordine:** A0 -> A1 -> A2 -> A3 -> A4 -> A5. Prima prioritate este baza comună, nu finisajele.
 
 **Obligatoriu pentru fiecare task:** citește [criteriile de jurizare](../CRITERII-DE-JURIZARE.md) și [regulile de stil](../STIL.md). Acest START este lista ta de lucru; documentele comune stabilesc condițiile de livrare.
@@ -13,7 +15,8 @@ You implement role A (frontend/integration) in CROCO. Read AGENTS.md, README.md,
 contracts/README.md, contracts/types.ts, docs/DEMO-18.md and
 docs/echipa/START-A-interfata.md. Check git status and preserve existing changes.
 Also read docs/CRITERII-DE-JURIZARE.md and docs/STIL.md. Apply all five judging
-criteria and the plain-copy rules: no emoji, long dashes or decorative symbols.
+criteria and the approved branding in docs/IDENTITATE-VIZUALA.md. Keep measurement screens quiet.
+Follow the plain-copy rules: no emoji, long dashes or decorative symbols.
 Use branch codex/ui and this repository, not a separate project. Implement A0
 now, then continue with the next unblocked task. Write code and run checks
 yourself; English UI only. Do not implement B's recorder/canvas/tracking or C's

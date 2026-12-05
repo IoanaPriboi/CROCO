@@ -18,6 +18,12 @@
 - Browser Chrome: desktop 1365px, mobil 390px/320px, fără overflow orizontal; deschiderea/închiderea explicației din tastatură, Start dezactivat, fără erori JavaScript sau cereri externe.
 - Stil: fără emoji, liniuțe lungi sau simboluri decorative în texte; contrast/focus vizibil și layout responsive.
 
+## Completare: identitatea vizuală aprobată
+
+Cele două imagini selectate de Ioana sunt în `web/src/assets/`: logo-ul cu ochi pentru antet și crocodilul hibrid pentru intro. Paleta, formele, proprietatea fișierelor și utilizarea lor în ecranele viitoare sunt documentate în [IDENTITATE-VIZUALA](../IDENTITATE-VIZUALA.md). Contractele și comportamentul A0 rămân aceleași; nu este necesară nicio dependență nouă.
+
+După aplicarea identității: 18 teste, typecheck și build trecute; Chrome verificat la 1365px, 760px, 390px și 320px, cu imagini încărcate în proporțiile originale, fără overflow, erori JavaScript sau cereri externe. Navigarea la explicații din tastatură funcționează. Criterii susținute: UX, originalitate vizuală și prezentare, cu layout funcțional pe desktop și mobil.
+
 ## Ana: cum continui
 
 În clone-ul propriu, pe codex/capture, salvează întâi orice schimbări printr-un commit. Apoi:

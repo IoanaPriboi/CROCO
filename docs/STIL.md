@@ -2,6 +2,8 @@
 
 Regula echipei pentru texte: fără emoji, liniuțe lungi sau simboluri decorative folosite în locul unor cuvinte clare. Folosim formulări simple și concrete. AI poate scrie codul; regula privește rezultatul livrat, nu instrumentul de dezvoltare.
 
+Grafica proprie aprobată (logo-ul cu ochi și mascota crocodil) este parte din [identitatea vizuală](IDENTITATE-VIZUALA.md), nu emoji sau text decorativ. Folosim aceeași paletă și aceleași reguli în toată aplicația.
+
 ## Unde se aplică
 
 - Interfața aplicației, inclusiv instrucțiuni, butoane, rezultate, erori și stări goale.

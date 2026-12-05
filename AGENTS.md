@@ -8,13 +8,13 @@ The team has three people, each with an AI assistant: Ioana owns A (frontend/int
 
 ## Judging and writing requirements
 
-Read `docs/CRITERII-DE-JURIZARE.md` and `docs/STIL.md` before implementing any role. Track all five poster criteria: prototype quality, theme relevance and UX, originality, impact, and final presentation. Each is scored 1-5; no extra weights or guaranteed maximum score are specified. The criteria document maps them to existing tasks and observable evidence. Use it as a completion checklist, not a reason to expand scope beyond the time budget. Include the supported criterion and evidence in each handoff.
+Read `docs/CRITERII-DE-JURIZARE.md`, `docs/STIL.md` and `docs/IDENTITATE-VIZUALA.md` before implementing any role. Use the approved eye wordmark in the header and the hybrid crocodile mascot on intro/transition/results screens. Keep measurement screens quiet; do not alter trial geometry, instructions or numerical analysis for visual styling. Track all five poster criteria: prototype quality, theme relevance and UX, originality, impact, and final presentation. Each is scored 1-5; no extra weights or guaranteed maximum score are specified. The criteria document maps them to existing tasks and observable evidence. Use it as a completion checklist, not a reason to expand scope beyond the time budget. Include the supported criterion and evidence in each handoff.
 
 Use plain, specific copy. No emoji, em/en dashes, Unicode arrows or decorative symbols in UI text. Use ordinary punctuation and meaningful functional icons with accessible names when needed. Avoid generic AI-sounding promotional copy and unverified claims. Apply the same rules to backend messages, import errors, docs and presentation copy. Preserve Romanian diacritics and necessary code/math notation. English UI only. Using AI to generate implementation code remains allowed.
 
 ## File ownership
 
-- A: frontend scaffold/configuration/dependencies, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/contracts.ts`, `web/src/screens/`, `web/src/results/`, `web/src/api/`, `web/src/styles/`, `contracts/`, general project documentation and integration.
+- A: frontend scaffold/configuration/dependencies, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/contracts.ts`, `web/src/screens/`, `web/src/results/`, `web/src/api/`, `web/src/styles/`, `web/src/assets/`, `contracts/`, general project documentation and integration.
 - B: `web/src/capture/`, `web/src/probes/`, `web/src/gaze/`, `docs/agent-protocol.md`, `demo/agent/`.
 - C: `api/`, `demo/datasets/`, `docs/backend-runbook.md`.
 
