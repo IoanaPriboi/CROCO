@@ -1,9 +1,10 @@
 # Predare: punct randomizat, full-v3
 
-Stare: implementat și verificat pe codex/ui. Ioana a autorizat push-ul și
-actualizarea Netlify pe 6 decembrie 2026. Modul collection pregătit anterior
-este inclus în această livrare. Publicarea Git și deploy-ul Netlify sunt pași
-separați; confirmați versiunea publică printr-un export full-v3.
+Stare: publicat pe main și codex/ui în commitul e560e2c, cu autorizarea Ioanei
+din 6 decembrie 2026. Modul collection pregătit anterior este inclus în livrare.
+Site public: https://croco-aingels.netlify.app/.
+Deploy Netlify verificat: 6b1498b329272bfae1fe67d1, construit din e560e2c.
+Publicarea Git și deploy-ul Netlify rămân pași separați la actualizările viitoare.
 Micșorarea ulterioară a textului este în grija Gabrielei și nu face parte din
 această livrare. Textul păstrează markerul static-distorted-v3-20px.
 
@@ -60,6 +61,9 @@ un protocol vechi. Ghidul desenului este obligatoriu în full-v2 și full-v3.
   fără coordonate viitoare, invalidare la blocarea randării; testele legacy trec.
 - Chrome pe build collection static: toate cele cinci probe, export full-v3,
   reimport identic, zero cereri API și zero erori JavaScript. Captură vizuală verificată.
+- Aceleași verificări au trecut pe domeniul public Netlify, într-un browser fără
+  autentificare. Salturile în exportul QA au momentele planificate 6829 și 13006 ms;
+  momentele efectiv afișate sunt aproximativ 6840,3 și 13007,3 ms.
 - Exportul QA full-v3 a fost analizat prin backendul local repornit; toate cele
   trei valori sunt disponibile. Exportul QA full-v2 este încă acceptat.
 - Niciun export QA nu a fost salvat în baza participanților. Fișierele QA sunt
@@ -78,6 +82,10 @@ un protocol vechi. Ghidul desenului este obligatoriu în full-v2 și full-v3.
    npm run build:collection. Nu încărcați .work/, baza de date sau exporturi personale.
 4. Verificați linkul public fără autentificare, apoi o sesiune completă cu export.
    Codul local și push-ul GitHub nu actualizează automat deploy-ul manual Netlify.
+
+Ana și Gabi: salvați propriile modificări prin commit, apoi rulați git fetch origin
+și git merge origin/main pe branchul propriu. Reporniți backendul înainte să
+importați full-v3 în Lab. Nu este necesară o bază nouă de date.
 
 Limită de colectare rămasă: calibrarea cere dimensiuni efective identice ale
 suprafețelor. Calculatoare diferite pot produce cohorte diferite. Această schimbare

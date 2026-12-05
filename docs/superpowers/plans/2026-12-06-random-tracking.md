@@ -55,3 +55,9 @@ Ioana requested pushing the reviewed changes and updating the existing Netlify
 site. Publish the collection build only. Text remains unchanged in this delivery;
 Gabi owns the separately requested font-size change. Verify the remote Git refs
 and the public site's full-v3 export before reporting either publication complete.
+
+- [x] Recheck frontend (189 tests), backend (196 tests), contracts and both builds.
+- [x] Publish e560e2c to main and codex/ui; verify both remote refs.
+- [x] Deploy the collection build to the existing croco-aingels Netlify site.
+- [x] Verify the public five-trial flow, full-v3 export, identical import/export,
+  zero API requests and zero JavaScript errors. QA files remain private in .work/.

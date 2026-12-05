@@ -1,5 +1,10 @@
 # Publicarea interfeței pentru colectare prin fișiere
 
+Site public: https://croco-aingels.netlify.app/.
+Pe 6 decembrie 2026 a fost publicat și verificat buildul full-v3 din commitul
+e560e2c: traseu complet, export/reimport identic, zero cereri API și zero erori
+JavaScript într-un browser fără autentificare. Verificarea este QA, nu date de participant.
+
 Modul collection păstrează full-v3, probele, timpii, suprafețele, capturarea,
 exportul/importul și replay-ul. Schimbă numai informarea despre stocare și
 ascunde Lab, analiza Python și Save to server. Nu trimite sesiuni la API.
@@ -62,8 +67,8 @@ accesibilitate universală. Codul pentru probe, contractele și backendul sunt n
 - Rularea este QA cu acces DOM, nu o sesiune validă de agent. Exporturile QA
   sunt numai în .work/ și nu au fost salvate în baza participanților.
 - Folderul publicabil conține numai index.html și patru asseturi CSS/JS/PNG.
-- Publicarea și verificarea linkului extern rămân de făcut în contul de găzduire.
+- La prima versiune, publicarea și verificarea linkului extern rămâneau de făcut.
 
 Pentru revizia full-v3, folosiți verificările și pașii din
-[LIVRARE-PUNCT-RANDOM](LIVRARE-PUNCT-RANDOM.md). Linkul public redenumit nu a fost
-încă verificat de asistent; verificați accesul într-un browser fără cont Netlify.
+[LIVRARE-PUNCT-RANDOM](LIVRARE-PUNCT-RANDOM.md). Linkul public redenumit a fost
+verificat fără cont Netlify după publicarea full-v3.
