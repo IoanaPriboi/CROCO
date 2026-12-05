@@ -89,7 +89,7 @@ retry/stop/import and run the build; do not modify B's probes.
 
 ## A3 - text, loading și API
 
-**Implementat local:** vezi [LIVRARE-A3](LIVRARE-A3.md). Integrarea backendului este locală; publicarea urmează după validarea Ioanei.
+**Implementat și verificat:** vezi [LIVRARE-A3](LIVRARE-A3.md). Ioana a autorizat publicarea versiunii comune după verificarea finală. Pașii de preluare sunt în [PRELUARE-A3-A4](PRELUARE-A3-A4.md).
 
 **Depinde de:** A2; C1/C2 pentru server. Text/loading pot fi construite independent.
 
@@ -102,7 +102,7 @@ retry/stop/import and run the build; do not modify B's probes.
 - [x] client.ts exportă `analyzeSession(session: Session): Promise<AnalysisResult>` și `saveSession(session: Session): Promise<SaveResponse>`. Folosește endpointurile relative din contract, fără token operator pentru upload normal.
 - [x] Afișează valori reale sau motivul null, fără procent de umanitate. La eroare păstrează Session și arată Retry/Export. Un răspuns întârziat al unei sesiuni vechi nu înlocuiește rezultatul sesiunii noi.
 - [x] Teste client pentru 200/409/422 și server indisponibil. Verifică full-v1 cu server oprit/pornit. Rulează test/build. Verificările tehnice sunt încheiate; vezi LIVRARE-A3.
-- [ ] Ioana validează A3 în aplicație înainte de publicare. Predă schimbările A separat de commitul C și publică numai versiunea validată.
+- [x] Ioana a autorizat publicarea A3 după verificarea finală. Schimbările A și commiturile integrate B/C rămân distincte în istoricul Git.
 
 ```text
 Implement A3 from my role file. Use the fixed text/loading event contract and
@@ -112,7 +112,7 @@ offline export. Do not write backend code or numerical classifiers.
 
 ## A4 - laboratorul, după traseul stabil
 
-**Implementat și verificat local:** vezi [LIVRARE-A4](LIVRARE-A4.md). Folosește contractul existent; cele trei propuneri suplimentare de la Gabi rămân neimplementate. Validarea Ioanei și publicarea sunt separate.
+**Implementat și verificat:** vezi [LIVRARE-A4](LIVRARE-A4.md). Ioana a autorizat publicarea după verificarea finală. Cele trei propuneri suplimentare de la Gabi rămân neimplementate; extensia pointer pentru loading este documentată separat în [PRELUARE-A3-A4](PRELUARE-A3-A4.md).
 
 **Depinde de:** A3+C3. **Fișiere:** `screens/Lab.tsx`, `results/WeightsTable.tsx`, client.ts/tests.
 
@@ -121,7 +121,8 @@ offline export. Do not write backend code or numerical classifiers.
 - [x] Lista permite PATCH metadate. Afișează erorile C pentru date insuficiente/split/audit; nu „repara” automat cohortele în browser.
 - [x] Afișează counts, ponderi, versiune și sursele configului. Compară baseline/adapted numai cu aceleași reference/evaluation și cohorta comună human/normal. D/F pot fi calculate din counts pentru afișare; ponderile/indicele nu se recalculează în TypeScript.
 - [x] Testează 401/503, lipsă cohortă și index=null. C3 este integrat. Testele, buildul și verificarea în Chrome cu API real au trecut; datele sintetice de QA rămân separate de experimente.
-- [ ] Ioana validează laboratorul înainte de publicare. Datele reale suficiente și rulările auditate ale agentului rămân condiții pentru demonstrarea experimentală a ponderilor.
+- [x] Ioana a testat accesul în laborator și a autorizat publicarea după verificarea finală.
+- [ ] Datele reale suficiente și rulările auditate ale agentului rămân condiții pentru demonstrarea experimentală a ponderilor.
 
 ```text
 Implement A4 using C3's real lab endpoints. Keep the token only in memory.
