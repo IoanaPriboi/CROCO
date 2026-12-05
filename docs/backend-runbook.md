@@ -104,3 +104,79 @@ Body over 5 MiB, HTTP 413:
 ```json
 {"detail":{"code":"payload-too-large","message":"The session is larger than 5 MiB."}}
 ```
+
+## Saving and laboratory metadata (C2)
+
+### Configuration
+
+The server reads two environment variables from its own process. It does not load `.env` files; `api/.env.example` only lists the names.
+
+| Variable | Meaning | Default |
+|---|---|---|
+| `CROCO_DB_PATH` | SQLite file. Relative paths start from `api/`. | `api/data/croco.sqlite3` (ignored by Git) |
+| `CROCO_OPERATOR_TOKEN` | Operator token for `/api/lab/*`. Empty or unset disables lab endpoints (503). | unset |
+
+Set them before starting the server.
+
+PowerShell:
+
+```powershell
+$env:CROCO_OPERATOR_TOKEN = "choose-a-long-random-value"
+.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Git Bash:
+
+```bash
+export CROCO_OPERATOR_TOKEN="choose-a-long-random-value"
+.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Never commit a real token. Share it with the operator in person, not in Git or chat history that is kept.
+
+### Endpoints
+
+| Method and path | Auth | Body | Response |
+|---|---|---|---|
+| `PUT /api/sessions/{id}` | none | Session | `{"id": "...", "saved": true}` |
+| `GET /api/lab/sessions` | Bearer token | none | `{"items": [{"session": ..., "metadata": null or LabMetadata}]}` |
+| `PATCH /api/lab/sessions/{id}` | Bearer token | LabMetadata, all four fields | `{"session": ..., "metadata": ...}` |
+
+Upload rules:
+
+- The same content uploaded again returns 200 and stores nothing new. Key order and formatting do not matter.
+- The same id with different content returns 409 `id-conflict`. Saved data is never overwritten.
+- A URL id that differs from the body id returns 422 `id-mismatch`.
+- Participants cannot send `label`, `split` or any other extra field: the session is rejected with 422. New uploads always have `metadata: null`.
+
+Metadata rules (PATCH):
+
+- `human` needs `auditedVisualOnly: null`. `agentNormal` and `agentInformed` need `auditedVisualOnly: true`, set only after the visual-only audit. Otherwise 422 `invalid-metadata`.
+- Agent sessions cannot be in `reference` (422).
+- One `participantGroupId` cannot mix labels (409 `group-label-conflict`).
+- One human `participantGroupId` stays in one split (409 `split-conflict`). An agent group identifies a run batch and may span splits.
+- Metadata can be corrected until a saved configuration uses the session. After that it is locked (409 `metadata-locked`). Configurations arrive in C3.
+- Unknown session id returns 404 `not-found`.
+
+Authorization:
+
+- Token not configured on the server: 503 `lab-disabled`.
+- Missing or wrong `Authorization: Bearer <token>`: 401 `unauthorized`. The check runs before the body is read.
+
+### Manual check
+
+With `CROCO_OPERATOR_TOKEN` set and the server running, from the repository root:
+
+```bash
+curl -X PUT http://127.0.0.1:8000/api/sessions/synthetic-mvp-complete \
+  -H "Content-Type: application/json" \
+  --data-binary @contracts/examples/session-complete.synthetic.json
+# restart the server, then:
+curl http://127.0.0.1:8000/api/lab/sessions -H "Authorization: Bearer $CROCO_OPERATOR_TOKEN"
+```
+
+Verified on 2026-12-05 with a temporary database: first upload 200, repeat 200, changed content 409, id mismatch 422, after restart the session was still listed with all 431 events, lab without token 401, PATCH 200, server started without a token gives 503.
+
+### Backup
+
+Stop the server and copy the SQLite file. Keep copies outside the repository; they contain participant recordings.
