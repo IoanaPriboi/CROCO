@@ -71,15 +71,19 @@ export function createTrackingController(options: TrackingControllerOptions) {
       return target;
     },
 
-    /** Called from the Start tracking click with the surface box and performance.now(). */
-    start(size: { width: number; height: number }, nowMs: number): boolean {
+    /**
+     * Called from the Start tracking click with the surface box and the clock
+     * (performance.now, the recorder's clock). The start time is read after
+     * trialStart is recorded, so recorded tMs never shows less than 20000 ms.
+     */
+    start(size: { width: number; height: number }, clock: () => number): boolean {
       if (state !== 'idle' || !(size.width > 0) || !(size.height > 0)) return false;
       state = 'active';
       surface = { width: size.width, height: size.height };
-      startedAt = nowMs;
-      lastFrameAt = nowMs;
       lastPhase = 0;
       options.record({ trialId, attempt, kind: 'trialStart', data: { width: size.width, height: size.height } });
+      startedAt = clock();
+      lastFrameAt = startedAt;
       changed();
       return true;
     },
