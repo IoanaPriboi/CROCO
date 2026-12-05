@@ -71,6 +71,9 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .screen-heading h1 { margin: 0; font-size: clamp(28px, 4vw, 36px); letter-spacing: -1px; line-height: 1.15; }
 .screen-caption { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
 .trial-screen .croco-probe { max-width: 840px; margin: 0 auto; }
+.run-frame { width: 100%; margin: 0 auto; }
+.run-frame .croco-probe__surface { border: 0; outline: 1px solid #8a8f98; }
+.run-frame .croco-probe__dot { visibility: hidden; }
 .trial-screen .croco-probe__controls { justify-content: space-between; }
 .retry-notice { margin-top: 24px; padding: 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--peach); }
 .retry-notice p { margin: 0 0 12px; }
@@ -94,6 +97,22 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .session-details dd { margin: 0; overflow-wrap: anywhere; }
 .event-log { max-height: 220px; overflow: auto; padding-left: 26px; line-height: 1.8; }
 .event-log time { font-variant-numeric: tabular-nums; }
+.drawing-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.drawing-tabs [aria-pressed="true"] { background: var(--leaf); border-color: var(--ink); }
+.overlay-legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 16px; font-size: 13px; }
+.overlay-legend span { display: flex; align-items: center; gap: 8px; }
+.overlay-legend i { width: 26px; border-top: 3px solid #24613c; }
+.overlay-legend .tree-two-key { border-color: #2152bb; border-top-style: dashed; }
+.session-report { min-width: 0; }
+.comparison-import { margin-top: 28px; padding-top: 22px; border-top: 1px solid #b7c8a9; }
+.comparison-panel { border-top: 2px solid #b7c8a9; margin-top: 32px; padding-top: 24px; }
+.comparison-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.comparison-heading h2 { font-size: 20px; margin: 0; }
+@media (min-width: 1000px) {
+  .activity-screen:has(.comparison-panel) { max-width: 1160px; }
+  .session-reports:has(.comparison-panel) { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .comparison-panel { border-top: 0; border-left: 1px solid #b7c8a9; margin-top: 0; padding: 0 0 0 28px; }
+}
 .site-footer { color: var(--muted); font-size: 12px; text-align: center; padding: 16px 0 24px; }
 .site-footer p { margin: 0; }
 .skip-link { position: absolute; top: -100px; left: 20px; padding: 12px; background: var(--paper); color: var(--ink); z-index: 1; }

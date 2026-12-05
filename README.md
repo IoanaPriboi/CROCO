@@ -8,7 +8,7 @@
 
 Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oameni și ale unui agent care vede doar ecranul; explorăm cum se schimbă utilitatea probelor când agentul învață strategia.
 
-**Stare actuală: A1 implementat, cu B0/B1 integrate de la Ana.** Poți porni o sesiune, desena un copac, vedea rezultatul, reda interacțiunile și exporta/reimporta JSON. Stop păstrează o sesiune incompletă, iar o probă invalidată oferă Retry. Datele rămân în memoria browserului; exportă înainte de închiderea paginii. Analiza numerică și celelalte probe nu sunt încă integrate. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. [Predarea A1 și verificările](docs/echipa/LIVRARE-A1.md).
+**Stare actuală: A2 verificat și validat de Ioana pentru publicare.** A2 integrează B2 de la Ana: copac 1, punct timp de 20 de secunde, copac 2, rezultate cu suprapunere și replay separat. Poți exporta sesiunea și importa o comparație fără să pierzi originalul. Stop păstrează o sesiune incompletă, iar o probă invalidată oferă Retry. Datele rămân în memoria browserului; exportă înainte de închiderea paginii. Analiza numerică și celelalte probe nu sunt încă integrate. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. [Predarea A2 și verificările](docs/echipa/LIVRARE-A2.md), [versiunea A1](docs/echipa/LIVRARE-A1.md).
 
 ## Începe aici
 
@@ -38,7 +38,7 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 - [Regulile comune de stil pentru texte](docs/STIL.md)
 - [Identitatea vizuală: logo, mascotă și utilizarea lor](docs/IDENTITATE-VIZUALA.md)
 
-Traseul complet urmărit: camera opțională -> copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Versiunea A1 disponibilă acum folosește `draw-v1`: un copac și rezultat local, fără cameră sau scor. A2 va integra punctul și al doilea copac.
+Traseul complet urmărit: camera opțională -> copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. A2 folosește `mvp-v1`: copac 1 -> punct -> copac 2 -> rezultate locale. A1 publicat folosește `draw-v1`, cu un singur copac. Ambele funcționează fără cameră sau scor.
 
 Rezultatele sunt experimentale: răbdarea, desenul sau privirea nu dovedesc singure că participantul este om. Nu prezentăm un scor drept probabilitate validată și nu pretindem accesibilitate universală.
 
@@ -52,7 +52,7 @@ npm ci
 npm run dev
 ```
 
-Deschide http://127.0.0.1:5173. Portul este fix: dacă este ocupat, Vite raportează eroare în loc să aleagă altul. Oprește serverul propriu cu Ctrl+C. Nu sunt necesare chei, cameră, backend sau fișiere .env pentru A1.
+Deschide http://127.0.0.1:5173. Portul este fix: dacă este ocupat, Vite raportează eroare în loc să aleagă altul. Oprește serverul propriu cu Ctrl+C. Nu sunt necesare chei, cameră, backend sau fișiere .env pentru A1/A2.
 
 Comenzi de verificare, din `web/`:
 
@@ -62,7 +62,7 @@ npm run typecheck
 npm run build
 ```
 
-`npm run test` pornește modul watch. Build include typecheck și produce `web/dist/`; `npm run preview` servește buildul pe portul 4173. Proxy-ul `/api` către `http://127.0.0.1:8000` este configurat pentru **serverul de dezvoltare**. Backendul se pornește separat conform runbook-ului C la integrarea A3; A1 funcționează fără el.
+`npm run test` pornește modul watch. Build include typecheck și produce `web/dist/`; `npm run preview` servește buildul pe portul 4173. Proxy-ul `/api` către `http://127.0.0.1:8000` este configurat pentru **serverul de dezvoltare**. Backendul se pornește separat conform runbook-ului C la integrarea A3; A1/A2 funcționează fără el.
 
 **Pentru Ana și Gabi:** vedeți [livrarea A0](docs/echipa/LIVRARE-A0.md). Salvați lucrul propriu, preluați main și continuați taskurile din propriul START. `web/src/contracts.ts` reexportă tipurile existente; nu creați alte declarații Session sau alt proiect frontend.
 

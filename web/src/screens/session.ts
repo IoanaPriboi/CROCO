@@ -1,12 +1,12 @@
 import type { Recorder, Session, TrialEvent } from '../contracts';
 import { createRecorder } from '../capture/recorder';
 
-export function createLiveRecorder(): Recorder {
+export function createLiveRecorder(protocolId: 'draw-v1' | 'mvp-v1' = 'draw-v1'): Recorder {
   return createRecorder({
     schemaVersion: 1,
     id: crypto.randomUUID(),
     createdAt: new Date().toISOString(),
-    protocolId: 'draw-v1',
+    protocolId,
     challengeSeed: crypto.getRandomValues(new Uint32Array(1))[0] & 0x7fffffff,
     inputMode: 'keyboard',
     viewport: { width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio || 1 },

@@ -14,7 +14,7 @@ vi.mock('../capture/io', async importOriginal => ({
 beforeEach(() => {
   vi.clearAllMocks();
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
-  vi.spyOn(HTMLCanvasElement.prototype, 'getBoundingClientRect').mockReturnValue({
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
     x: 0, y: 0, left: 0, top: 0, width: 600, height: 360, right: 600, bottom: 360, toJSON() {},
   });
   class PointerShim extends MouseEvent {
@@ -43,7 +43,7 @@ function file(text: string) {
 }
 
 it('records two separate strokes, finishes once under StrictMode, and exports valid real session data', async () => {
-  render(<StrictMode><App /></StrictMode>);
+  render(<StrictMode><App protocol="draw-v1" /></StrictMode>);
   await userEvent.click(screen.getByRole('button', { name: 'Start session' }));
   expect(screen.getByRole('heading', { name: 'Draw a tree.' })).toBeVisible();
   expect(screen.getByRole('button', { name: 'Done' })).toBeDisabled();
@@ -70,7 +70,7 @@ it('records two separate strokes, finishes once under StrictMode, and exports va
 });
 
 it('invalid import preserves the current result; a valid import retains data and declares provenance', async () => {
-  render(<App />);
+  render(<App protocol="draw-v1" />);
   await userEvent.upload(screen.getByLabelText('Import session file'), file(JSON.stringify(fixture)));
   expect(await screen.findByText('Imported session: provenance not verified.')).toBeVisible();
   expect(screen.getByText('Synthetic development fixture')).toBeVisible();
@@ -82,7 +82,7 @@ it('invalid import preserves the current result; a valid import retains data and
 });
 
 it('tab hidden leads to Retry; retry increments attempt and Stop produces one incomplete ending', async () => {
-  render(<App />);
+  render(<App protocol="draw-v1" />);
   await userEvent.click(screen.getByRole('button', { name: 'Start session' }));
   await userEvent.click(screen.getByRole('button', { name: 'Start drawing' }));
   draw(50);
@@ -102,7 +102,7 @@ it('tab hidden leads to Retry; retry increments attempt and Stop produces one in
 });
 
 it('ignores a file read that finishes after a new session starts', async () => {
-  render(<App />);
+  render(<App protocol="draw-v1" />);
   let resolve!: (value: string) => void;
   const delayed = new File(['pending'], 'session.json', { type: 'application/json' });
   Object.defineProperty(delayed, 'text', { value: () => new Promise<string>(r => { resolve = r; }) });
@@ -113,7 +113,7 @@ it('ignores a file read that finishes after a new session starts', async () => {
 });
 
 it('Stop while a pointer is held exports an incomplete attempt without late events from unmount', async () => {
-  render(<StrictMode><App /></StrictMode>);
+  render(<StrictMode><App protocol="draw-v1" /></StrictMode>);
   await userEvent.click(screen.getByRole('button', { name: 'Start session' }));
   await userEvent.click(screen.getByRole('button', { name: 'Start drawing' }));
   const canvas = screen.getByRole('img', { name: 'Drawing area' });

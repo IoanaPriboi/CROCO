@@ -71,13 +71,15 @@ helpers with labeled fixtures. Do not fabricate runtime data. Test and build.
 
 ## A2 - copac / punct / copac și comparație
 
+**Implementat, verificat și validat de Ioana pentru publicare:** vezi [LIVRARE-A2](LIVRARE-A2.md).
+
 **Depinde de:** A1+B2. **Fișiere:** App, `screens/Tracking.tsx`, flow/tests, results/tests/styles.
 
-- [ ] Integrează mvp-v1: tree1 -> tracking -> tree2 -> results. Nu monta probe viitoare în fundal. Tree2 are aceeași cerință, fără primul desen afișat.
-- [ ] Păstrează suprafețe identice pentru probe. Resize/hidden invalid de la B -> Retry; vechea tentativă rămâne în log. Stop este disponibil în fiecare probă.
-- [ ] TreeOverlay suprapune desenele în două culori cu legendă. Replay are Play/Pause/Restart, respectă timpii și separarea liniilor.
-- [ ] A doua sesiune importată rămâne separată, cu ID/protocol/inputMode și `Imported session: provenance not verified`. Numele fișierului nu demonstrează că este agent; metadatele operatorului auditat susțin eticheta.
-- [ ] Testează flow complet, invalid->retry, import invalid. Manual verifică overlay/replay/Stop. Rulează test/build și livrează.
+- [x] Integrează mvp-v1: tree1 -> tracking -> tree2 -> results. Nu monta probe viitoare în fundal. Tree2 are aceeași cerință, fără primul desen afișat.
+- [x] Păstrează suprafețe identice pentru probe. Resize/hidden invalid de la B -> Retry; vechea tentativă rămâne în log. Stop este disponibil în fiecare probă.
+- [x] TreeOverlay suprapune desenele în două culori cu legendă. Replay are Play/Pause/Restart, respectă timpii și separarea liniilor.
+- [x] A doua sesiune importată rămâne separată, cu ID/protocol/inputMode și `Imported session: provenance not verified`. Numele fișierului nu demonstrează că este agent; metadatele operatorului auditat susțin eticheta.
+- [x] Testează flow complet, invalid->retry, import invalid. Manual verifică overlay/replay/Stop. Rulează test/build și livrează. Verificarea automată, inspecția capturilor și validarea Ioanei sunt încheiate.
 
 ```text
 Implement A2 after A1/B2. Integrate the mvp-v1 flow, two-tree overlay and separate

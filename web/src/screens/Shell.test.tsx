@@ -6,7 +6,7 @@ import App from '../App';
 it('explains local recording before starting and offers expandable prototype details', async () => {
   render(<App />);
   expect(screen.getByRole('heading', { name: 'Human or AI?' })).toBeVisible();
-  expect(screen.getByText('Drawing movements and timing are recorded locally.')).toBeVisible();
+  expect(screen.getByText('Pointer movements and timing are recorded locally.')).toBeVisible();
   expect(screen.getByRole('button', { name: 'Start session' })).toBeEnabled();
   expect(document.querySelector('canvas, video')).toBeNull();
 
