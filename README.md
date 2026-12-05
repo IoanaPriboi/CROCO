@@ -8,7 +8,7 @@
 
 Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oameni și ale unui agent care vede doar ecranul; explorăm cum se schimbă utilitatea probelor când agentul învață strategia.
 
-**Stare actuală: taskuri explicite, prompturi și contracte comune cu fixtureuri verificabile. Aplicația nu este încă implementată.** Interfața produsului va fi integral în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză.
+**Stare actuală: A0 implementat.** Baza React/TypeScript pornește, comenzile comune de test/build funcționează, iar logica traseului este testată. Ecranul afișează explicit că desenul așteaptă integrarea B1; încă nu pornește sau înregistrează sesiuni. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză.
 
 ## Începe aici
 
@@ -21,9 +21,9 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 
 | Rol | Responsabilitate | Instrucțiuni | Branch |
 |---|---|---|---|
-| A - de atribuit | Interfață, rezultate vizuale, integrare | [START A](docs/echipa/START-A-interfata.md) | `codex/ui` |
-| B - de atribuit | Canvas, evenimente, punct, agent | [START B](docs/echipa/START-B-capturare-agent.md) | `codex/capture` |
-| C - de atribuit | Backend, indicatori, date, ponderi | [START C](docs/echipa/START-C-backend-analiza.md) | `codex/backend` |
+| A - Ioana | Interfață, rezultate vizuale, integrare | [START A](docs/echipa/START-A-interfata.md) | `codex/ui` |
+| B - Ana | Canvas, evenimente, punct, agent | [START B](docs/echipa/START-B-capturare-agent.md) | `codex/capture` |
+| C - Gabi | Backend, indicatori, date, ponderi | [START C](docs/echipa/START-C-backend-analiza.md) | `codex/backend` |
 
 ## Documentele de referință
 
@@ -36,12 +36,37 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 - [Taskboard pentru primul demo](docs/DEMO-18.md)
 - [Cele cinci criterii de jurizare și dovezile necesare](docs/CRITERII-DE-JURIZARE.md)
 - [Regulile comune de stil pentru texte](docs/STIL.md)
+- [Identitatea vizuală: logo, mascotă și utilizarea lor](docs/IDENTITATE-VIZUALA.md)
 
-Traseul complet urmărit: camera opțională -> copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Prima versiune se construiește fără cameră și fără scor. Comenzile de instalare/pornire vor fi adăugate de A și C odată cu codul executabil.
+Traseul complet urmărit: camera opțională -> copac 1 -> punct -> copac 2 -> text static distorsionat -> loading cu cerc și X -> rezultate. Prima versiune se construiește fără cameră și fără scor. A0 pregătește baza pentru aceste integrări; nu implementează modulele B/C.
 
 Rezultatele sunt experimentale: răbdarea, desenul sau privirea nu dovedesc singure că participantul este om. Nu prezentăm un scor drept probabilitate validată și nu pretindem accesibilitate universală.
 
-## Prima verificare disponibilă acum
+## Pornirea frontendului
+
+Necesită Node compatibil cu dependențele: 22.22.2+ din seria 22, 24.15.0+ din seria 24 sau 26+. Verificat pe Node 24.22.1 și npm 11.19.1. Din rădăcina repository-ului:
+
+```bash
+cd web
+npm ci
+npm run dev
+```
+
+Deschide http://127.0.0.1:5173. Portul este fix: dacă este ocupat, Vite raportează eroare în loc să aleagă altul. Oprește serverul propriu cu Ctrl+C. Nu sunt necesare chei, cameră sau fișiere .env pentru A0.
+
+Comenzi de verificare, din `web/`:
+
+```bash
+npm run test -- --run
+npm run typecheck
+npm run build
+```
+
+`npm run test` pornește modul watch. Build include typecheck și produce `web/dist/`; `npm run preview` servește buildul pe portul 4173. Proxy-ul `/api` către `http://127.0.0.1:8000` este configurat pentru **serverul de dezvoltare**. Backendul se pornește separat conform runbook-ului C când este implementat; A0 funcționează fără el.
+
+**Pentru Ana și Gabi:** vedeți [livrarea A0](docs/echipa/LIVRARE-A0.md). Salvați lucrul propriu, preluați main și continuați taskurile din propriul START. `web/src/contracts.ts` reexportă tipurile existente; nu creați alte declarații Session sau alt proiect frontend.
+
+## Verificarea contractelor
 
 Din rădăcina repository-ului, într-un mediu Python:
 
@@ -50,4 +75,4 @@ python -m pip install -r contracts/requirements-dev.txt
 python contracts/check_contracts.py
 ```
 
-Verifică schemele și exemplele publicate; nu reprezintă un test al aplicației încă neimplementate. Instrucțiunile START precizează comenzile pe care fiecare rol trebuie să le adauge și să le ruleze odată cu implementarea.
+Verifică schemele și exemplele publicate; testele frontend rulează separat prin npm. B și C verifică ulterior aceleași fixtureuri cu implementările proprii.

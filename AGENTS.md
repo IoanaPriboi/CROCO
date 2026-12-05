@@ -4,17 +4,17 @@
 
 Read `README.md`, `docs/CONTEXT.md`, `docs/DEMO-18.md`, then the START file for your assigned role in `docs/echipa/`. Read `contracts/README.md` and `contracts/types.ts` before coding; C also reads `contracts/features.md`. The global plan at `docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md` is an index and schedule; the START files contain the executable steps and copy-ready prompts. The mentor milestone overrides timing, not data contracts. Do not invent missing conversation history.
 
-The team has three people, each with an AI assistant. Do not automatically spawn agents or build another person's module. If no role is assigned, ask which role you own before editing implementation files. Documentation setup alone does not assign a role.
+The team has three people, each with an AI assistant: Ioana owns A (frontend/integration), Ana owns B (capture/probes/agent), Gabi owns C (backend/analysis). Do not automatically spawn agents or build another person's module. If the current assistant's role is not specified, ask before editing implementation files.
 
 ## Judging and writing requirements
 
-Read `docs/CRITERII-DE-JURIZARE.md` and `docs/STIL.md` before implementing any role. Track all five poster criteria: prototype quality, theme relevance and UX, originality, impact, and final presentation. Each is scored 1-5; no extra weights or guaranteed maximum score are specified. The criteria document maps them to existing tasks and observable evidence. Use it as a completion checklist, not a reason to expand scope beyond the time budget. Include the supported criterion and evidence in each handoff.
+Read `docs/CRITERII-DE-JURIZARE.md`, `docs/STIL.md` and `docs/IDENTITATE-VIZUALA.md` before implementing any role. Use the approved eye wordmark in the header and the hybrid crocodile mascot on intro/transition/results screens. Keep measurement screens quiet; do not alter trial geometry, instructions or numerical analysis for visual styling. Track all five poster criteria: prototype quality, theme relevance and UX, originality, impact, and final presentation. Each is scored 1-5; no extra weights or guaranteed maximum score are specified. The criteria document maps them to existing tasks and observable evidence. Use it as a completion checklist, not a reason to expand scope beyond the time budget. Include the supported criterion and evidence in each handoff.
 
 Use plain, specific copy. No emoji, em/en dashes, Unicode arrows or decorative symbols in UI text. Use ordinary punctuation and meaningful functional icons with accessible names when needed. Avoid generic AI-sounding promotional copy and unverified claims. Apply the same rules to backend messages, import errors, docs and presentation copy. Preserve Romanian diacritics and necessary code/math notation. English UI only. Using AI to generate implementation code remains allowed.
 
 ## File ownership
 
-- A: frontend scaffold/configuration/dependencies, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/contracts.ts`, `web/src/screens/`, `web/src/results/`, `web/src/api/`, `web/src/styles/`, `contracts/`, general project documentation and integration.
+- A: frontend scaffold/configuration/dependencies, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/contracts.ts`, `web/src/screens/`, `web/src/results/`, `web/src/api/`, `web/src/styles/`, `web/src/assets/`, `contracts/`, general project documentation and integration.
 - B: `web/src/capture/`, `web/src/probes/`, `web/src/gaze/`, `docs/agent-protocol.md`, `demo/agent/`.
 - C: `api/`, `demo/datasets/`, `docs/backend-runbook.md`.
 
