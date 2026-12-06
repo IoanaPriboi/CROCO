@@ -27,6 +27,19 @@ Use **Export session** before closing or refreshing to keep a JSON recording.
 Use **Import session file** on the start screen to reopen it. The hosted app
 processes sessions in memory and does not save them. Imported provenance is not verified.
 
+## Try the separate Reflex prototype
+
+Open **[CROCO Reflex](https://croco-aingels.netlify.app/reflex/)**. Choose a signal
+and a response, then press **Start**. After 10 signals, inspect the reaction times
+and use **Export results** to keep a JSON copy. **Escape** stops a session early;
+its export remains incomplete. Voice and vibration support depend on the browser
+and device. Microphone permission is needed for voice responses.
+
+Reflex runs without the Python backend. Its exports are separate from the main
+CROCO session format and must not be imported into the main Lab or calibration.
+It is an experimental prototype, not a validated accessible alternative or bot
+detector. See [local setup](../demo/agent/reflex/README.md).
+
 ## What the result means
 
 The Python backend computes behavioral indicators with a frozen v3 configuration.

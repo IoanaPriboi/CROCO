@@ -4,6 +4,28 @@ Publicat pe 6 decembrie 2026. Interfață: https://croco-aingels.netlify.app/.
 Backend: https://croco-6vo2.onrender.com. Health: /api/health.
 Pagina / a backendului răspunde intenționat 404; nu găzduiește interfața.
 Netlify folosește acum build:public, nu build:collection.
+
+## Livrare Reflex, 6 decembrie 2026
+
+PR #1 a integrat prototipul separat al Anei, commit `a0cded5`, pe main prin
+`a44ade1`. Fișierele lui sunt în `demo/agent/reflex/`. Integrarea A adaugă
+scriptul `build:reflex`, îl include în `build:public` și documentează linkul
+https://croco-aingels.netlify.app/reflex/ pentru demo și jurați.
+
+Verificări înainte de publicare: TypeScript, buildul comun și 212 teste frontend
+trecute. Preview Netlify `6b152796ae6e6b0af9f268b1`: pagina principală funcțională;
+10 semnale vizuale, răspunsuri de la tastatură, export complet; Escape și export
+incomplet; fără erori JavaScript. Asseturile preview coincid cu buildul prin
+SHA256, iar cele ale aplicației principale sunt identice cu producția anterioară.
+Aceste sesiuni automate sunt QA, excluse din datele experimentului.
+
+Vocea, sunetul și vibrația nu au fost validate pe dispozitive reale în această
+verificare. Reflex rămâne separat de protocolul, API-ul și scorul v3.
+Criterii susținute: calitatea prototipului și prezentarea finală, printr-un demo
+accesibil online, cu export verificat și instrucțiuni reproductibile.
+
+## Istoricul scorului public
+
 Deploy inițial Netlify: 6b14ff0f4bc8c04da54154a3, cod sursă fde1c1a.
 
 Actualizarea rezultatului folosește un [prag demonstrativ exploratoriu](PRAG-DEMO.md)
@@ -46,6 +68,11 @@ npm run build:public
 
 Publică numai web/dist-public/ în proiectul croco-aingels, apoi verifică scorul și
 exportul în browser. Nu folosi build:collection dacă dorești scor online.
+`build:public` include acum și prototipul separat CROCO Reflex la `/reflex/`.
+Buildul principal rulează primul, apoi `build:reflex` generează numai subfolderul
+`web/dist-public/reflex/`, cu asseturi prefixate `/reflex/`. Publică întregul
+`dist-public/`, nu doar subfolderul Reflex, pentru a păstra ambele aplicații.
+Reflex nu folosește Render și nu schimbă scorul/configurația CROCO.
 Render Free poate avea o pornire de aproximativ un minut după inactivitate;
 clientul permite până la 120 secunde și oferă Retry score la eroare.
 Pentru demo, deschide /api/health înainte de prezentare.

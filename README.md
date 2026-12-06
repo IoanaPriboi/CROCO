@@ -29,6 +29,11 @@ includes copy-ready Windows and macOS/Linux commands. The frozen scoring
 configuration is included in this repository; private participant files are
 not needed. The team development notes below are optional for trying the demo.
 
+**[Open CROCO Reflex](https://croco-aingels.netlify.app/reflex/)** to try the
+separate experimental reaction-time prototype. It runs in the browser, exports
+its own JSON format and does not contribute to the main CROCO score.
+[Local Reflex setup](demo/agent/reflex/README.md).
+
 ## Context și documentația echipei
 
 Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oameni și ale unui agent care vede doar ecranul; explorăm cum se schimbă utilitatea probelor când agentul învață strategia.
