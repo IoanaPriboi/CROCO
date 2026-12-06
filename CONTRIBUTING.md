@@ -7,10 +7,10 @@ Fiecare lucrează pe laptopul propriu, într-un singur clone. Pentru un clone no
 ```bash
 git clone https://github.com/IoanaPriboi/CROCO.git
 cd CROCO
-git switch -c codex/ui
+git switch -c frontend
 ```
 
-Înlocuiește `codex/ui` cu `codex/capture` pentru B sau `codex/backend` pentru C. Dacă branchul există deja pe server, folosește `git switch --track origin/codex/capture` (cu numele rolului tău), nu crea un branch duplicat.
+`frontend` este ramura rolului A. Pentru B și C folosește ramura de lucru convenită cu responsabila rolului. Dacă ramura există deja pe server, folosește `git switch --track origin/NUMELE_BRANCHULUI`, nu crea un branch duplicat.
 
 ## Ordinea de start
 
@@ -29,7 +29,7 @@ git fetch origin
 git merge origin/main
 ```
 
-Nu rulați trei roluri în același folder Git. Fiecare asistent primește promptul START al rolului și un clone separat. La predare folosiți [HANDOFF](docs/echipa/HANDOFF.md); un task „scris” fără verificarea cerută nu este „gata”.
+Nu rulați trei roluri în același folder Git. Fiecare responsabilă urmează START-ul rolului și lucrează într-un clone separat. La predare folosiți [HANDOFF](docs/echipa/HANDOFF.md); un task „scris” fără verificarea cerută nu este „gata”.
 
 ## Ce nu punem în Git
 

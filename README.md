@@ -55,17 +55,17 @@ mișcare. [Contractul](contracts/random-tracking.md) și
 Sesiunile `full-v2` rămân importabile, dar nu se amestecă la calibrare cu `full-v3`.
 
 1. Citește [contextul și deciziile](docs/CONTEXT.md) și [obiectivul pentru ora 18:00](docs/DEMO-18.md).
-2. Alegeți o singură persoană pentru fiecare rol. Fiecare deschide propriul clone în asistent și copiază **Promptul de pornire** din START-ul său. AI-ul scrie codul; voi verificați livrările.
-3. Citiți [regulile pentru AI](AGENTS.md) și [modul de lucru Git](CONTRIBUTING.md).
+2. Alegeți o singură persoană pentru fiecare rol. Fiecare lucrează într-un clone separat și urmează pașii din START-ul său.
+3. Citiți [regulile proiectului](AGENTS.md) și [modul de lucru Git](CONTRIBUTING.md).
 4. [Contractul comun](contracts/README.md) există deja. A începe A0 (baza frontend); B începe B0 (recorder/validare), C începe C0/C1 (modele/analiză). B așteaptă A0 numai pentru rularea testelor frontend. Nu creați trei aplicații.
 
 **Ce urmăriți:** fiecare lucrează din propriul START, în ordinea taskurilor și cu checkboxurile de acolo. Înainte de primul task citește și AGENTS.md, [criteriile de jurizare](docs/CRITERII-DE-JURIZARE.md), [regulile de stil](docs/STIL.md) și contractul comun. Planul lung este pentru ordinea integrării, nu un al doilea set de taskuri de executat separat.
 
-| Rol | Responsabilitate | Instrucțiuni | Branch |
-|---|---|---|---|
-| A - Ioana | Interfață, rezultate vizuale, integrare | [START A](docs/echipa/START-A-interfata.md) | `codex/ui` |
-| B - Ana | Canvas, evenimente, punct, agent | [START B](docs/echipa/START-B-capturare-agent.md) | `codex/capture` |
-| C - Gabi | Backend, indicatori, date, ponderi | [START C](docs/echipa/START-C-backend-analiza.md) | `codex/backend` |
+| Rol | Responsabilitate | Instrucțiuni |
+|---|---|---|
+| A - Ioana | Interfață, rezultate vizuale, integrare | [START A](docs/echipa/START-A-interfata.md) |
+| B - Ana | Canvas, evenimente, punct, agent | [START B](docs/echipa/START-B-capturare-agent.md) |
+| C - Gabi | Backend, indicatori, date, ponderi | [START C](docs/echipa/START-C-backend-analiza.md) |
 
 ## Documentele de referință
 
