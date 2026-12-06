@@ -8,6 +8,9 @@ Deploy inițial Netlify: 6b14ff0f4bc8c04da54154a3, cod sursă fde1c1a.
 
 Actualizarea rezultatului folosește un [prag demonstrativ exploratoriu](PRAG-DEMO.md)
 în loc de regula roșu pentru orice scor pozitiv. Formula și contractul API rămân.
+Publicat: deploy 6b150302ce77b58f201ad54f, cod 95a1f3f. Verificat în Chrome
+pe Netlify cu răspuns real Render: fixture artificial 0.5181818181818182,
+export identic, fără erori JS, mobil fără overflow și asseturi identice cu buildul.
 
 Verificări locale: 256 teste backend și 206 teste frontend trecute, TypeScript,
 buildurile local/collection/public. În Chrome, buildul public a afișat răspunsul
