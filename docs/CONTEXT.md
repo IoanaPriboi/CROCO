@@ -1,8 +1,8 @@
 # CROCO - context și decizii curente
 
-Tema: în anul 2080, CAPTCHA tradițional nu mai separă oamenii de AI. Construim o aplicație care explorează această graniță. Avem trei persoane, 15 ore de dezvoltare, experiență limitată și putem utiliza AI. Mentorii trebuie să vadă un prim prototip la **18:00, 5 decembrie 2026, ora României**.
+Tema: în anul 2080, CAPTCHA tradițional nu mai separă oamenii de AI. Construim o aplicație care explorează această graniță. Avem trei persoane, 15 ore de dezvoltare. Mentorii trebuie să vadă un prim prototip la **18:00, 5 decembrie 2026, ora României**.
 
-Fiecare rol urmărește propriul START. Implementarea respectă [cele cinci criterii de jurizare](CRITERII-DE-JURIZARE.md) și [regulile de stil](STIL.md): texte simple, fără emoji, liniuțe lungi sau simboluri decorative. Folosirea AI pentru dezvoltare rămâne permisă.
+Fiecare rol urmărește propriul START. Implementarea respectă [cele cinci criterii de jurizare](CRITERII-DE-JURIZARE.md) și [regulile de stil](STIL.md): texte simple, fără emoji, liniuțe lungi sau simboluri decorative.
 
 ## Ideea
 

@@ -1,14 +1,14 @@
-# C - backend și analiză: pași și prompturi
+# C - backend și analiză: pași de implementare
 
 **Responsabilă: Gabi.**
 
-**Rol:** AI-ul tău construiește serverul, calculele și ponderile. Nu depinzi de ecranele A sau de date reale ca să începi: contractele și fixtureurile sunt deja în repo. Date reale sunt necesare ulterior pentru demonstrația experimentală.
+**Rol:** Construiește serverul, calculele și ponderile. Nu depinzi de ecranele A sau de date reale ca să începi: contractele și fixtureurile sunt deja în repo. Date reale sunt necesare ulterior pentru demonstrația experimentală.
 
-**Branch:** `codex/backend`. **Ordine:** C0 -> C1 -> C2 -> C3 -> C4. Prima livrare: health + analyze pe exemple, fără scor inventat.
+**Branch:** `backend`. **Ordine:** C0 -> C1 -> C2 -> C3 -> C4. Prima livrare: health + analyze pe exemple, fără scor inventat.
 
 **Obligatoriu pentru fiecare task:** citește [criteriile de jurizare](../CRITERII-DE-JURIZARE.md) și [regulile de stil](../STIL.md). Acest START este lista ta de lucru; documentele comune stabilesc condițiile de livrare.
 
-## Prompt de pornire - copiază în asistent
+## Instrucțiuni de pornire
 
 ```text
 You implement role C (backend/analysis) in CROCO. Read AGENTS.md,
@@ -16,7 +16,7 @@ contracts/README.md, contracts/types.ts, contracts/features.md,
 contracts/examples/README.md and docs/echipa/START-C-backend-analiza.md.
 Also read docs/CRITERII-DE-JURIZARE.md and docs/STIL.md. Apply all five judging
 criteria. Keep API messages plain: no emoji, long dashes or decorative symbols.
-Check git status, preserve existing work, use codex/backend. Implement C0 then
+Check git status, preserve existing work, use backend. Implement C0 then
 C1 immediately using the shared fixtures; do not wait for the UI or create one.
 Write and verify code yourself. Modify only api/, demo/datasets/ and
 docs/backend-runbook.md. Do not edit frontend files or the shared contract.

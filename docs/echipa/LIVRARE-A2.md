@@ -1,8 +1,8 @@
 # Livrare A2: copac, punct, copac și comparație
 
-Rol A, Ioana. Branch `codex/ui`. A1 a fost publicat pe `main` și `codex/ui` la `a9e33ca`; copia Desktop este sincronizată cu A1. B2 a fost integrat local până la `d12d2f6`, prin merge `17039cc`, fără modificarea fișierelor Anei.
+Rol A, Ioana. Branch `frontend`. A1 a fost publicat pe `main` și `frontend` la `a9e33ca`; copia Desktop este sincronizată cu A1. B2 a fost integrat local până la `d12d2f6`, prin merge `17039cc`, fără modificarea fișierelor Anei.
 
-**Stare:** A2 este implementat, verificat și validat de Ioana pentru publicare pe `main` și `codex/ui`. Ana și Gabi continuă pe ramurile lor și preiau noul `main` după push.
+**Stare:** A2 este implementat, verificat și validat de Ioana pentru publicare pe `main` și `frontend`. Ana și Gabi continuă pe ramurile lor și preiau noul `main` după push.
 
 ## Funcționalitate
 
@@ -42,7 +42,7 @@ Rol A, Ioana. Branch `codex/ui`. A1 a fost publicat pe `main` și `codex/ui` la 
 4. Arată Overlay, apoi Tree 1 și Tree 2 cu Play/Pause/Restart.
 5. Export session salvează JSON. Import comparison îl deschide separat; exportarea unei comparații nu înlocuiește originalul.
 
-Serverul de lucru pornește din checkout-ul Documents/ChatGPT/hackITall. Copia Desktop se sincronizează cu A2 publicat și rămâne fallback cât timp se implementează A3.
+Serverul de lucru pornește din checkout-ul directorul local al proiectului. Copia Desktop se sincronizează cu A2 publicat și rămâne fallback cât timp se implementează A3.
 
 ## Limite și pasul următor
 

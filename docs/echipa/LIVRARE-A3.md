@@ -1,8 +1,8 @@
 # Livrare A3: text, loading și backend
 
-Rol A, Ioana, branch `codex/ui`. A2 a fost validat și publicat pe `main` și `codex/ui` la `80bca3f`; copia Desktop este sincronizată cu acesta. Backendul Gabrielei a fost integrat local din `3facffa`, prin merge `e5d16ab`, fără modificarea fișierelor C.
+Rol A, Ioana, branch `frontend`. A2 a fost validat și publicat pe `main` și `frontend` la `80bca3f`; copia Desktop este sincronizată cu acesta. Backendul Gabrielei a fost integrat local din `3facffa`, prin merge `e5d16ab`, fără modificarea fișierelor C.
 
-**Stare:** A3 este local, în așteptarea validării Ioanei înainte de push. Serverul de lucru folosește checkout-ul Documents/ChatGPT/hackITall; Desktop rămâne fallback A2.
+**Stare:** A3 este local, în așteptarea validării Ioanei înainte de push. Serverul de lucru folosește checkout-ul directorul local al proiectului; Desktop rămâne fallback A2.
 
 ## Ce funcționează
 
@@ -38,7 +38,7 @@ Rol A, Ioana, branch `codex/ui`. A2 a fost validat și publicat pe `main` și `c
 
 ## Reverificarea integrării cu Gabi, 5 decembrie 2026
 
-- `git fetch origin` confirmă că `origin/codex/backend` este încă la `3facffa`, deja inclus în merge-ul local `e5d16ab`. Fișierele din `api/` sunt identice cu branch-ul Gabrielei. Contractele comune nu au fost modificate.
+- `git fetch origin` confirmă că `origin/backend` este încă la `3facffa`, deja inclus în merge-ul local `e5d16ab`. Fișierele din `api/` sunt identice cu branch-ul Gabrielei. Contractele comune nu au fost modificate.
 - Testele au fost rulate din nou: 121 frontend, 159 backend, typecheck/build și verificarea schemelor/fixtureurilor trec. Backendul păstrează un avertisment de depreciere din dependențele Starlette/httpx.
 - Serverul local răspunde cu `status: ok` atât direct pe portul 8000, cât și prin proxy-ul interfeței pe portul 5173.
 - Reverificarea Chrome a trecut pe două sesiuni complete: export fără server, Retry după pornirea API-ului, trei indicatori numerici, salvare explicită, repetare 200, conflict 409 și payload nevalid 422. X și timeoutul produc câte o singură finalizare; timeoutul observat în această rulare a fost aproximativ 12006ms. Capturile text/rezultate au fost inspectate. Datele de QA rămân separate de participanți; nu a fost necesară o corecție de cod.

@@ -1,16 +1,16 @@
-# CROCO - instructions for coding assistants
+# CROCO - development rules
 
 ## Read first
 
-Read `README.md`, `docs/CONTEXT.md`, `docs/DEMO-18.md`, then the START file for your assigned role in `docs/echipa/`. Read `contracts/README.md` and `contracts/types.ts` before coding; C also reads `contracts/features.md`. The global plan at `docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md` is an index and schedule; the START files contain the executable steps and copy-ready prompts. The mentor milestone overrides timing, not data contracts. Do not invent missing conversation history.
+Read `README.md`, `docs/CONTEXT.md`, `docs/DEMO-18.md`, then the START file for your assigned role in `docs/echipa/`. Read `contracts/README.md` and `contracts/types.ts` before coding; C also reads `contracts/features.md`. The global plan at `docs/planning/plans/2026-12-05-hackathon-mvp-paralel.md` is an index and schedule; the START files contain the executable steps and delivery requirements. The mentor milestone overrides timing, not data contracts. Do not invent missing conversation history.
 
-The team has three people, each with an AI assistant: Ioana owns A (frontend/integration), Ana owns B (capture/probes/agent), Gabi owns C (backend/analysis). Do not automatically spawn agents or build another person's module. If the current assistant's role is not specified, ask before editing implementation files.
+The team has three people: Ioana owns A (frontend/integration), Ana owns B (capture/probes/agent), Gabi owns C (backend/analysis). Do not automatically spawn agents or build another person's module. If the current development role is not specified, ask before editing implementation files.
 
 ## Judging and writing requirements
 
 Read `docs/CRITERII-DE-JURIZARE.md`, `docs/STIL.md` and `docs/IDENTITATE-VIZUALA.md` before implementing any role. Use the approved eye wordmark in the header and the hybrid crocodile mascot on intro/transition/results screens. Keep measurement screens quiet; do not alter trial geometry, instructions or numerical analysis for visual styling. Track all five poster criteria: prototype quality, theme relevance and UX, originality, impact, and final presentation. Each is scored 1-5; no extra weights or guaranteed maximum score are specified. The criteria document maps them to existing tasks and observable evidence. Use it as a completion checklist, not a reason to expand scope beyond the time budget. Include the supported criterion and evidence in each handoff.
 
-Use plain, specific copy. No emoji, em/en dashes, Unicode arrows or decorative symbols in UI text. Use ordinary punctuation and meaningful functional icons with accessible names when needed. Avoid generic AI-sounding promotional copy and unverified claims. Apply the same rules to backend messages, import errors, docs and presentation copy. Preserve Romanian diacritics and necessary code/math notation. English UI only. Using AI to generate implementation code remains allowed.
+Use plain, specific copy. No emoji, em/en dashes, Unicode arrows or decorative symbols in UI text. Use ordinary punctuation and meaningful functional icons with accessible names when needed. Avoid generic promotional copy and unverified claims. Apply the same rules to backend messages, import errors, docs and presentation copy. Preserve Romanian diacritics and necessary code/math notation. English UI only.
 
 ## File ownership
 
@@ -25,7 +25,7 @@ Each role may update its own START file checkboxes. Do not edit outside your own
 - A0: scaffold, shared test/build commands, type reexport and basic flow; publish this before visual polish.
 - B0/B1: recorder, validated JSON import/export and reusable DrawingCanvas. B can write pure logic before A0; run frontend checks once the scaffold is merged.
 - C0/C1: strict Python models, numerical features and health/analyze on the published fixtures. No dependency on A0/B1.
-- No optional gaze or lab UI before the core flow. Do not claim a blocked check passed. Use `docs/echipa/HANDOFF.md` for each delivery and a fresh assistant handover.
+- No optional gaze or lab UI before the core flow. Do not claim a blocked check passed. Use `docs/echipa/HANDOFF.md` for each delivery and an up-to-date handover.
 
 ## Delivery order
 
@@ -45,4 +45,4 @@ The frontend must preserve local results/export when the API is unavailable. Num
 
 ## Git and handoff
 
-Role A uses `frontend`. Roles B and C keep their assigned branches until a rename is coordinated with their owners. Use neutral task or module names for new branches; do not add tool names, generated-by notices or promotional signatures to project deliverables. Preserve the provenance of the agents tested in the experiment. Each person uses a separate clone; never switch branches for another role in the same working folder. A integrates reviewed changes onto `main`; no force pushes. Commit small working increments. Do not overwrite another person's uncommitted changes. Before handing off, report changed files, exported interfaces, actual checks run and remaining blockers. Run relevant build/tests when executable code exists; never claim checks passed without running them. Update your own task checkboxes only after checks pass; do not generate fake participant sessions to complete a task.
+Roles A, B and C use `frontend`, `capture` and `backend`, respectively. Use neutral task or module names for new branches; do not add tool names, generated-by notices or promotional signatures to project deliverables. Preserve the provenance of the agents tested in the experiment. Each person uses a separate clone; never switch branches for another role in the same working folder. A integrates reviewed changes onto `main`; no force pushes. Commit small working increments. Do not overwrite another person's uncommitted changes. Before handing off, report changed files, exported interfaces, actual checks run and remaining blockers. Run relevant build/tests when executable code exists; never claim checks passed without running them. Update your own task checkboxes only after checks pass; do not generate fake participant sessions to complete a task.

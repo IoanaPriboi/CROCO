@@ -1,6 +1,6 @@
 # Livrare A0 pentru Ioana, Ana și Gabi
 
-**Rol:** A, Ioana. **Branch:** codex/ui; baza se integrează pe main. **Stare:** scaffold comun verificat, pregătit pentru B0/B1 și C0/C1. Identificatorul commitului se obține cu `git log -1 --oneline` după sincronizare.
+**Rol:** A, Ioana. **Branch:** frontend; baza se integrează pe main. **Stare:** scaffold comun verificat, pregătit pentru B0/B1 și C0/C1. Identificatorul commitului se obține cu `git log -1 --oneline` după sincronizare.
 
 ## Ce există
 
@@ -28,7 +28,7 @@ După aplicarea identității: 18 teste, typecheck și build trecute; Chrome ver
 
 ## Ana: cum continui
 
-În clone-ul propriu, pe codex/capture, salvează întâi orice schimbări printr-un commit. Apoi:
+În clone-ul propriu, pe capture, salvează întâi orice schimbări printr-un commit. Apoi:
 
 ```bash
 git fetch origin
@@ -42,7 +42,7 @@ Continuă B0/B1. Creează fișierele tale în src/capture și src/probes; nu tre
 
 ## Gabi: cum continui
 
-În clone-ul propriu, pe codex/backend, salvează lucrul și preia main cu aceleași comenzi Git. Continuă C0/C1 din START-C; instalarea frontendului nu este obligatorie pentru backend. Session, AnalysisResult și fixtureurile din contracts nu au fost schimbate de A0. API-ul țintă pentru integrare rămâne 127.0.0.1:8000, rutele încep cu /api.
+În clone-ul propriu, pe backend, salvează lucrul și preia main cu aceleași comenzi Git. Continuă C0/C1 din START-C; instalarea frontendului nu este obligatorie pentru backend. Session, AnalysisResult și fixtureurile din contracts nu au fost schimbate de A0. API-ul țintă pentru integrare rămâne 127.0.0.1:8000, rutele încep cu /api.
 
 ## Limite și următoarea integrare
 

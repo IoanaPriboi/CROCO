@@ -1,6 +1,6 @@
 # Analiza desenului și capturarea cursorului
 
-Status: livrare peste 779c0c0 pe codex/ui, destinată integrării pe main. Ioana a autorizat modificările Python, captura cursorului, textul mai mic și publicarea după auditul datelor. A renunțat explicit la verificarea manuală a zoomului; aceasta nu este raportată ca trecută. Pașii actuali de preluare și colectare sunt mai jos.
+Status: livrare peste 779c0c0 pe frontend, destinată integrării pe main. Ioana a autorizat modificările Python, captura cursorului, textul mai mic și publicarea după auditul datelor. A renunțat explicit la verificarea manuală a zoomului; aceasta nu este raportată ca trecută. Pașii actuali de preluare și colectare sunt mai jos.
 
 ## Ce poate verifica Ioana
 
@@ -59,7 +59,7 @@ Trasările, eșantioanele viewport și evenimentele de loading se păstrează pe
 
 ## Preluare pentru Ana și Gabi
 
-Salvați mai întâi lucrul local prin commit. Pe branchul propriu, codex/capture sau codex/backend:
+Salvați mai întâi lucrul local prin commit. Pe branchul propriu, capture sau backend:
 
 ```bash
 git status

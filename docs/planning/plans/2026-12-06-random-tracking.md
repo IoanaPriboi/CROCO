@@ -1,7 +1,7 @@
 # Randomized tracking implementation plan
 
-> Execute inline using superpowers:executing-plans and test-driven-development.
-> Keep the current codex/ui clone and existing uncommitted collection-mode work.
+> Implement sequentially and verify each change with relevant tests.
+> Keep the current frontend clone and existing uncommitted collection-mode work.
 
 **Goal:** Deliver the requested variable target path as full-v3, with working export/import and Python analysis.
 **Architecture:** Seeded per-attempt waypoint generator; optional tracking mode; versioned session schema and unchanged numerical formulas.
@@ -57,7 +57,7 @@ Gabi owns the separately requested font-size change. Verify the remote Git refs
 and the public site's full-v3 export before reporting either publication complete.
 
 - [x] Recheck frontend (189 tests), backend (196 tests), contracts and both builds.
-- [x] Publish e560e2c to main and codex/ui; verify both remote refs.
+- [x] Publish e560e2c to main and frontend; verify both remote refs.
 - [x] Deploy the collection build to the existing croco-aingels Netlify site.
 - [x] Verify the public five-trial flow, full-v3 export, identical import/export,
   zero API requests and zero JavaScript errors. QA files remain private in .work/.

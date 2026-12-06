@@ -33,7 +33,7 @@ not needed. The team development notes below are optional for trying the demo.
 
 Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oameni și ale unui agent care vede doar ecranul; explorăm cum se schimbă utilitatea probelor când agentul învață strategia.
 
-**Versiune comună A3/A4 cu analiza descriptivă a desenului, captura cursorului pe toate probele și observarea afișării textului.** Extensia este autorizată de Ioana pentru publicare după auditul datelor. Corecția Anei pentru tracking și protocolul agentului sunt integrate din `44584bf`; backendul Gabrielei rămâne baza analizei și a laboratorului. Rezultatele păstrează suprapunerea, replay-ul și comparația importată. Datele rămân în memorie până la export sau salvare explicită; analiza singură nu le salvează. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. **Ana și Gabi: începeți cu [predarea curentă și pașii de colectare](docs/echipa/LIVRARE-ANALIZA-DESEN-CURSOR.md).** [Predarea A4](docs/echipa/LIVRARE-A4.md), [predarea A3](docs/echipa/LIVRARE-A3.md), [versiunea A2](docs/echipa/LIVRARE-A2.md).
+**Versiune comună A3/A4 cu analiza descriptivă a desenului, captura cursorului pe toate probele și observarea afișării textului.** Extensia este autorizată de Ioana pentru publicare după auditul datelor. Corecția Anei pentru tracking și protocolul agentului sunt integrate din `44584bf`; backendul Gabrielei rămâne baza analizei și a laboratorului. Rezultatele păstrează suprapunerea, replay-ul și comparația importată. Datele rămân în memorie până la export sau salvare explicită; analiza singură nu le salvează. Interfața este în engleză; ghidurile echipei sunt în română, instrucțiunile tehnice și contractele în engleză. **Ana și Gabi: începeți cu [predarea curentă și pașii de colectare](docs/echipa/LIVRARE-ANALIZA-DESEN-CURSOR.md).** [Predarea A4](docs/echipa/LIVRARE-A4.md), [predarea A3](docs/echipa/LIVRARE-A3.md), [versiunea A2](docs/echipa/LIVRARE-A2.md).
 
 ## Începe aici
 
@@ -69,13 +69,13 @@ Sesiunile `full-v2` rămân importabile, dar nu se amestecă la calibrare cu `fu
 
 ## Documentele de referință
 
-- [Specificația curentă](docs/superpowers/specs/2026-12-05-hackathon-mvp-paralel-design.md)
-- [Planul comun pe 15 ore și ordinea integrării](docs/superpowers/plans/2026-12-05-hackathon-mvp-paralel.md)
+- [Specificația curentă](docs/planning/specs/2026-12-05-hackathon-mvp-paralel-design.md)
+- [Planul comun pe 15 ore și ordinea integrării](docs/planning/plans/2026-12-05-hackathon-mvp-paralel.md)
 - [Contracte: tipuri, evenimente, componente și API](contracts/README.md)
 - [Formulele exacte pentru C](contracts/features.md)
 - [Analiza descriptivă a desenului](contracts/drawing-analysis.md) și [inventarul datelor și redundanța](contracts/data-inventory.md)
 - [Exemple sintetice și verificarea contractelor](contracts/examples/README.md)
-- [Prompturi de continuare și template de predare](docs/echipa/HANDOFF.md)
+- [Pași de continuare și template de predare](docs/echipa/HANDOFF.md)
 - [Taskboard pentru primul demo](docs/DEMO-18.md)
 - [Cele cinci criterii de jurizare și dovezile necesare](docs/CRITERII-DE-JURIZARE.md)
 - [Regulile comune de stil pentru texte](docs/STIL.md)

@@ -1,6 +1,6 @@
 # Drawing time guide implementation plan
 
-> Execute inline with superpowers:executing-plans. User already authorized the selected design, implementation and push; no further approval gate is needed.
+> Implementation note: User already authorized the selected design, implementation and push; no further approval gate is needed.
 
 **Goal:** Add a nonblocking 30-second guide to both trees and preserve comparable recordings.
 **Architecture:** A-owned GuidedDrawing wraps DrawingCanvas. The session clock drives a quiet countdown, with one recorded reminder. full-v2 isolates new instructions in calibration.
@@ -29,6 +29,6 @@ Files: contracts/types.ts, session-v1.schema.json, drawing-analysis-v1.schema.js
 - [x] Run isolated browser QA across the threshold, continue drawing, export/import and inspect desktop/mobile geometry. No participant writes. Reminder at 30004 ms, geometry stable, actual API/save on isolated database passed.
 - [x] Update contracts, README, START-A and the current collection handoff; old recordings remain in their original protocol.
 - [x] Verify and restart only the known local backend with a database backup, preserving operator access. Five saved sessions unchanged; the fresh operator token is only in process memory and clipboard.
-- [x] Review the diff and verify local services. Publication to codex/ui and main is authorized; the resulting commit and remote refs are recorded in Git after the verification gate.
+- [x] Review the diff and verify local services. Publication to frontend and main is authorized; the resulting commit and remote refs are recorded in Git after the verification gate.
 
-Ruling: implement in the existing codex/ui workspace used by Ioana; no parallel agent or alternate clone. The user explicitly requested the complete cross-contract change and publication here.
+Ruling: implement in the existing frontend workspace used by Ioana; no parallel agent or alternate clone. The user explicitly requested the complete cross-contract change and publication here.

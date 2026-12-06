@@ -1,7 +1,7 @@
 # Predare: index comportamental v2
 
 Rol: A, integrare și extindere Python autorizată explicit de Ioana.
-Branch de lucru: `codex/ui`. Versiune: `behavioral-index-v2`.
+Branch de lucru: `frontend`. Versiune: `behavioral-index-v2`.
 
 ## Ce s-a schimbat
 

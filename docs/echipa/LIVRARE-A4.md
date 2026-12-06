@@ -1,6 +1,6 @@
 # Livrare A4: laboratorul operator
 
-Rol A, Ioana, branch `codex/ui`. A3 este salvat local în `d51e336`; livrarea Anei `44584bf` este integrată prin `b6ce4ff`. Backendul rămâne versiunea Gabi `3facffa`. A4 este local pentru validare; nu s-a făcut push.
+Rol A, Ioana, branch `frontend`. A3 este salvat local în `d51e336`; livrarea Anei `44584bf` este integrată prin `b6ce4ff`. Backendul rămâne versiunea Gabi `3facffa`. A4 este local pentru validare; nu s-a făcut push.
 
 ## Funcționalitate
 

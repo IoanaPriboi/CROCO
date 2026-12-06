@@ -2,7 +2,7 @@
 
 Document istoric pentru livrarea A3/A4. Pentru versiunea curentă, modificările Python, captura cursorului/textului și pașii de colectare urmați [LIVRARE-ANALIZA-DESEN-CURSOR](LIVRARE-ANALIZA-DESEN-CURSOR.md). Ioana a permis ulterior colectarea umană înainte de agent; condiția de la finalul acestui document este înlocuită de noua predare.
 
-Ioana a autorizat verificarea finală și publicarea pe main și codex/ui pe 5 decembrie 2026. Codul verificat include revizia `6b9190e`, laboratorul `630680f`, integrarea Anei `44584bf` și backendul Gabrielei `3facffa`. Nu se rescrie istoricul ramurilor colegelor.
+Ioana a autorizat verificarea finală și publicarea pe main și frontend pe 5 decembrie 2026. Codul verificat include revizia `6b9190e`, laboratorul `630680f`, integrarea Anei `44584bf` și backendul Gabrielei `3facffa`. Nu se rescrie istoricul ramurilor colegelor.
 
 ## Pentru Ana și Gabi
 
@@ -14,7 +14,7 @@ git fetch origin
 git merge origin/main
 ```
 
-Păstrați branchul rolului vostru: codex/capture sau codex/backend. Nu faceți reset/force push și nu înlocuiți modificări locale necomise. Dacă apare un conflict de contract, comparați schimbările cu documentul comun înainte de rezolvare.
+Păstrați branchul rolului vostru: capture sau backend. Nu faceți reset/force push și nu înlocuiți modificări locale necomise. Dacă apare un conflict de contract, comparați schimbările cu documentul comun înainte de rezolvare.
 
 - Ana: preia noua schemă împreună cu UI-ul. Pointer events sunt acum permise și în loading; au coordonate viewport și metadate obligatorii. Datele desenului și punctului păstrează geometria existentă. Continuarea este B3: o rulare pilot a agentului într-un context nou, apoi auditul instrumentelor.
 - Gabi: repornește backendul după preluare. Validatorul citește schema comună și o memorează în proces; serverul vechi poate respinge noile exporturi. Codul Python nu a fost modificat de A, iar noile fixtureuri au trecut testele C. Continuarea este C4: verificarea compatibilității și a provenienței datelor, înainte de calibrare.

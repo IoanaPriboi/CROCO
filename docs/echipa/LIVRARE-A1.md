@@ -1,6 +1,6 @@
 # Livrare A1: desen, rezultat local, replay și JSON
 
-Rol A, Ioana. Branch `codex/ui`, integrare pe `main`. Modulele Anei B0/B1 au fost preluate prin merge până la `031532e`, fără modificarea fișierelor ei. B2/B3 și backendul Gabrielei rămân pentru integrările următoare.
+Rol A, Ioana. Branch `frontend`, integrare pe `main`. Modulele Anei B0/B1 au fost preluate prin merge până la `031532e`, fără modificarea fișierelor ei. B2/B3 și backendul Gabrielei rămân pentru integrările următoare.
 
 **Stare de publicare:** Ioana a validat A1 și a autorizat publicarea. La cererea ei, zona de desen are maximum 840×504 px pe desktop, cu adaptare la lățime și la înălțimea ferestrei. Suprafața și evenimentele sunt gestionate în continuare de modulul Anei; override-ul de dimensiune este în stilurile A. Documentația contractului explică revizia de layout înainte de colectarea datelor experimentale.
 

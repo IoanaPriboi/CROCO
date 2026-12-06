@@ -1,6 +1,6 @@
 # CROCO - parallel MVP Implementation Plan
 
-> **For agentic workers:** Follow your assigned START file task-by-task. If available, use superpowers:executing-plans for inline implementation. There are three human owners with their own assistants; do not spawn additional agents or duplicate another owner's module. Checkboxes track verified completion.
+> Follow your assigned START file task-by-task. Three owners work on separate modules; do not duplicate another owner's work. Checkboxes track verified completion.
 
 **Goal:** Livrăm incremental un traseu om-agent în 15 ore, cu primul checkpoint pentru mentori la 18:00.
 
@@ -83,7 +83,7 @@ Checkpointul de la 18:00 este descris separat în DEMO-18. Nu confundați „ora
 
 ## Reguli de integrare și oprire
 
-- Fiecare are clone propriu și branch codex/ui, codex/capture sau codex/backend. Nu schimbați branchurile altui rol în același folder.
+- Fiecare are clone propriu și branch frontend, capture sau backend. Nu schimbați branchurile altui rol în același folder.
 - Commituri mici, numai fișiere proprii, handoff cu verificări. A integrează pe rând și rulează un traseu scurt; C confirmă pytest.
 - Blocaj >15 minute: spuneți intrarea exactă lipsă și continuați partea independentă. Nu dublați codul altui rol.
 - API instabil -> demo local JSON; agent necapabil -> limitare de instrument; date puține -> fără calibrare validată; cameră întârziată -> dezactivată.

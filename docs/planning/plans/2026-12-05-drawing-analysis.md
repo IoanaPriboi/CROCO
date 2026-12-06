@@ -1,6 +1,6 @@
 # Drawing analysis implementation plan
 
-> For agentic workers: use superpowers:executing-plans inline. Ioana explicitly authorized A to modify the C backend for this extension. No automatic delegation. Review before push remains in force.
+> Implementation note: Ioana explicitly authorized A to modify the C backend for this extension. No automatic delegation. Review before push remains in force.
 
 **Goal:** Describe how both trees were drawn with reproducible mathematical measures, explicit data quality and geometric comparison.
 

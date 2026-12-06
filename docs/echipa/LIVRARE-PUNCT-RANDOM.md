@@ -1,6 +1,6 @@
 # Predare: punct randomizat, full-v3
 
-Stare: publicat pe main și codex/ui în commitul e560e2c, cu autorizarea Ioanei
+Stare: publicat pe main și frontend în commitul e560e2c, cu autorizarea Ioanei
 din 6 decembrie 2026. Modul collection pregătit anterior este inclus în livrare.
 Site public: https://croco-aingels.netlify.app/.
 Deploy Netlify verificat: 6b1498b329272bfae1fe67d1, construit din e560e2c.

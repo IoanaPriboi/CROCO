@@ -1,14 +1,14 @@
-# B - probe, capturare și agent: pași și prompturi
+# B - probe, capturare și agent: pași de implementare
 
 **Responsabilă: Ana.**
 
-**Rolul tău este dezvoltare, nu doar testare.** AI-ul scrie canvasul, înregistrarea automată și proba punctului. Tu verifici și operezi ulterior rulările agentului. Datele „human” provin din folosirea aplicației de către oameni, nu din generarea lor de AI.
+**Rolul tău este dezvoltare, nu doar testare.** Implementează canvasul, înregistrarea automată și proba punctului. Verifică și operează ulterior rulările agentului. Datele „human” provin din folosirea aplicației de către oameni, nu din generarea lor de AI.
 
-**Branch:** `codex/capture`. **Ordine:** B0 -> B1 -> B2; B3 începe imediat ce A integrează B1; B4 este ultimul bonus. Prima livrare integrabilă: B0+B1.
+**Branch:** `capture`. **Ordine:** B0 -> B1 -> B2; B3 începe imediat ce A integrează B1; B4 este ultimul bonus. Prima livrare integrabilă: B0+B1.
 
 **Obligatoriu pentru fiecare task:** citește [criteriile de jurizare](../CRITERII-DE-JURIZARE.md) și [regulile de stil](../STIL.md). Acest START este lista ta de lucru; documentele comune stabilesc condițiile de livrare.
 
-## Prompt de pornire - copiază în asistent
+## Instrucțiuni de pornire
 
 ```text
 You are role B (behavioral probes/capture) in CROCO. Read AGENTS.md,
@@ -16,7 +16,7 @@ contracts/README.md, contracts/types.ts, contracts/examples/README.md,
 docs/DEMO-18.md and docs/echipa/START-B-capturare-agent.md. Check git status.
 and read docs/CRITERII-DE-JURIZARE.md and docs/STIL.md. Apply all five judging
 criteria and the plain-copy rules: no emoji, long dashes or decorative symbols.
-Preserve existing work, use codex/capture. Implement B0 and B1 first, only in
+Preserve existing work, use capture. Implement B0 and B1 first, only in
 owned folders. A owns App, contracts, frontend config/dependencies and results;
 C owns the backend. Use the exact shared signatures, event meanings and fixtures.
 Do not create a Vite app, change package.json or invent another Session format.

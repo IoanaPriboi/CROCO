@@ -4,7 +4,7 @@
 
 ## Decizia actuală
 
-Construim un MVP fără cameră, apoi adăugăm funcții numai peste o versiune funcțională. Trei persoane lucrează pe module distincte în 15 ore de ceas. Primul obiectiv este o comparație vizuală reală om-agent, nu un scor sau gaze tracking. Contractele implementabile sunt în `contracts/`, taskurile și prompturile în `docs/echipa/START-*.md`, calendarul comun în plan. Documentul Word anterior rămâne context, nu ordinea curentă de execuție.
+Construim un MVP fără cameră, apoi adăugăm funcții numai peste o versiune funcțională. Trei persoane lucrează pe module distincte în 15 ore de ceas. Primul obiectiv este o comparație vizuală reală om-agent, nu un scor sau gaze tracking. Contractele implementabile sunt în `contracts/`, taskurile și instrucțiunile în `docs/echipa/START-*.md`, calendarul comun în plan. Documentul Word anterior rămâne context, nu ordinea curentă de execuție.
 
 ## Versiunile produsului
 

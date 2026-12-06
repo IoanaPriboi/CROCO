@@ -1,6 +1,6 @@
-# Predare între roluri și prompturi de continuare
+# Predare între roluri și pași de continuare
 
-Fiecare persoană poate folosi un asistent AI diferit. Nu trebuie să scrie manual cod; trebuie să știe ce a livrat și ce a fost verificat. Un task se bifează numai după verificare, în fișierul START propriu.
+Fiecare persoană trebuie să știe ce a livrat și ce a fost verificat. Un task se bifează numai după verificare, în fișierul START propriu.
 
 ## Mesaj de predare - gata de copiat
 
@@ -19,7 +19,7 @@ Blocaje / limitări rămase:
 Următorul task:
 ```
 
-## Continuare în același asistent
+## Continuarea lucrului
 
 ```text
 Continue the next uncompleted, unblocked task in my role's START file. First
@@ -31,7 +31,7 @@ Implement, run the prescribed checks, then provide the handoff above. If blocked
 report the exact missing export/commit and continue independent work in my scope.
 ```
 
-## Reluare într-un asistent nou
+## Reluarea lucrului după predare
 
 ```text
 I am role [A/B/C] in CROCO. Read AGENTS.md, README.md, my START file in docs/echipa/
@@ -54,4 +54,4 @@ Affected B/C callers and fixture changes:
 Work I can continue independently:
 ```
 
-Trimiteți aceste mesaje între voi; asistenții nu trimit automat mesaje către colegi. A editează contractul numai după coordonare și publică o schimbare comună. Nu țineți contracte locale divergente.
+Trimiteți aceste mesaje între voi; nu trimiteți automat mesaje către colegi. A editează contractul numai după coordonare și publică o schimbare comună. Nu țineți contracte locale divergente.

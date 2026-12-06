@@ -10,7 +10,21 @@ cd CROCO
 git switch -c frontend
 ```
 
-`frontend` este ramura rolului A. Pentru B și C folosește ramura de lucru convenită cu responsabila rolului. Dacă ramura există deja pe server, folosește `git switch --track origin/NUMELE_BRANCHULUI`, nu crea un branch duplicat.
+Ramurile sunt `frontend` pentru A, `capture` pentru B și `backend` pentru C. Dacă ramura există deja pe server, folosește `git switch --track origin/NUMELE_BRANCHULUI`, nu crea un branch duplicat.
+
+## Actualizarea numelor ramurilor
+
+Ramurile au fost redenumite pe 6 decembrie 2026. Documentele de predare folosesc acum numele actuale; identificatorii commiturilor istorice rămân neschimbați.
+
+Ana și Gabi rulează comenzile de mai jos din clone-ul propriu, fiind deja pe ramura rolului lor. Pentru Gabi, înlocuiți `capture` cu `backend`. Dacă ramura locală are deja numele nou, omiteți `git branch -m`.
+
+```bash
+git fetch origin --prune
+git branch -m capture
+git branch --set-upstream-to=origin/capture capture
+```
+
+Aceste comenzi redenumesc ramura locală și actualizează legătura cu serverul; păstrează commiturile și modificările locale. Sincronizați ulterior cu `main` după salvarea lucrului, conform pașilor de mai jos.
 
 ## Ordinea de start
 

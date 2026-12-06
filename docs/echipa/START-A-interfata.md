@@ -1,4 +1,4 @@
-# A - interfață și integrare: pași și prompturi
+# A - interfață și integrare: pași de implementare
 
 **Responsabilă: Ioana.**
 
@@ -8,7 +8,7 @@
 
 **Obligatoriu pentru fiecare task:** citește [criteriile de jurizare](../CRITERII-DE-JURIZARE.md) și [regulile de stil](../STIL.md). Acest START este lista ta de lucru; documentele comune stabilesc condițiile de livrare.
 
-## Prompt de pornire - copiază în asistent
+## Instrucțiuni de pornire
 
 ```text
 You implement role A (frontend/integration) in CROCO. Read AGENTS.md, README.md,
