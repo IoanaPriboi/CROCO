@@ -7,6 +7,7 @@ import { TreeOverlay } from './TreeOverlay';
 import { AnalysisPanel } from './AnalysisPanel';
 import { EventLog } from './EventLog';
 import { DrawingDetails } from './DrawingDetails';
+import { FixedIndexPanel } from './FixedIndexPanel';
 
 export function SessionPanel({ session, imported, exportLabel = 'Export session', analysisRefresh = 0, collectionOnly = false }: {
   session: Session; imported: boolean; exportLabel?: string; analysisRefresh?: number; collectionOnly?: boolean;
@@ -30,6 +31,7 @@ export function SessionPanel({ session, imported, exportLabel = 'Export session'
   return <>
     {imported && <p className="provenance">Imported session: provenance not verified.</p>}
     {session.id.startsWith('synthetic-') && <p className="notice" role="status">Synthetic development fixture</p>}
+    {!collectionOnly && <FixedIndexPanel session={session} refreshKey={analysisRefresh} />}
     {hasSecondTrial && <div className="drawing-tabs" role="group" aria-label="Drawing view">
       <button className="button secondary" aria-pressed={view === 'overlay'} disabled={!overlayReady} onClick={() => setView('overlay')}>Overlay</button>
       <button className="button secondary" aria-pressed={view === 'tree1'} onClick={() => setView('tree1')}>Tree 1</button>

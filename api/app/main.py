@@ -12,6 +12,8 @@ from .calibration import assess, cohort_of
 from .features import extract_features
 from .drawing_analysis import describe_drawing
 from .drawing_models import DrawingAnalysis
+from .fixed_index import FixedIndexResult, analyze_fixed
+from starlette.concurrency import run_in_threadpool
 from .http_utils import ApiException, read_session
 from .models import AnalysisResult, Features, Flags, HealthResponse, Session, WeightConfig
 from .storage import get_storage
@@ -95,6 +97,11 @@ async def analyze_route(request: Request) -> AnalysisResult:
 async def drawing_analysis_route(request: Request) -> DrawingAnalysis:
     """Read-only descriptive measures. No configuration or persistence side effects."""
     return describe_drawing(await read_session(request))
+
+
+@app.post('/api/analyze-v3', response_model=FixedIndexResult)
+async def fixed_index_route(request: Request) -> FixedIndexResult:
+    return await run_in_threadpool(analyze_fixed, await read_session(request))
 
 
 app.include_router(session_routes.router)

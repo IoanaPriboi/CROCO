@@ -12,6 +12,8 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 
 ## Începe aici
 
+Demo local: [scorul v3 la finalul sesiunii, cu configurație fixă](docs/echipa/DEMO-SCOR-V3.md).
+
 Analiza curentă este v3, unificată cu cei 11 indicatori ai Gabrielei.
 [Pașii pentru Gabi și diferențele față de rapoartele vechi](docs/echipa/LIVRARE-INDEX-UNIFICAT.md).
 

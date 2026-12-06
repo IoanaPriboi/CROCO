@@ -107,6 +107,12 @@ export type BehavioralReport = {
   evaluation: { sessionId: string; results: Record<BehavioralPhase, BehavioralScore> }[];
 };
 
+/** Fixed adapted v3 configuration; no fitting or saving on this endpoint. */
+export type FixedIndexResult = {
+  analysisVersion: 'behavioral-index-v3'; sessionId: string; configVersion: string;
+  phase: 'adapted'; pooledSurfaces: boolean; maximumIndex: number; score: BehavioralScore;
+};
+
 /** Descriptive drawing metrics. Not calibrated FeatureId entries. */
 export type DrawingMetricId =
   | 'strokeCount' | 'taskDurationMs' | 'initialDelayMs' | 'contactDurationMs'

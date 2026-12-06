@@ -90,7 +90,8 @@ def main():
     analysis_schema = load(ROOT / 'analysis-v1.schema.json')
     drawing_schema = load(ROOT / 'drawing-analysis-v1.schema.json')
     behavioral_schema = load(ROOT / 'behavioral-index-v3.schema.json')
-    for schema in [session_schema, analysis_schema, drawing_schema, behavioral_schema]:
+    fixed_schema = load(ROOT / 'fixed-index-v3.schema.json')
+    for schema in [session_schema, analysis_schema, drawing_schema, behavioral_schema, fixed_schema]:
         Draft202012Validator.check_schema(schema)
     session_validator = Draft202012Validator(session_schema, format_checker=FormatChecker())
     analysis_validator = Draft202012Validator(analysis_schema)
@@ -161,7 +162,7 @@ def main():
                 pass
             else:
                 raise AssertionError(f"Expected lifecycle rejection: {case['file']}")
-    print(f'PASS: 5 schemas, {len(enum_pairs)} shared enums, {len(shapes)} field maps, {valid_count} valid fixtures, {len(cases)} rejected fixtures.')
+    print(f'PASS: 6 schemas, {len(enum_pairs)} shared enums, {len(shapes)} field maps, {valid_count} valid fixtures, {len(cases)} rejected fixtures.')
 
 
 if __name__ == '__main__':

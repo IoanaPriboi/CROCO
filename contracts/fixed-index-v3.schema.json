@@ -1,0 +1,347 @@
+{
+  "$defs": {
+    "BehavioralScore": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Index"
+        },
+        "lowerBound": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lowerbound"
+        },
+        "upperBound": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upperbound"
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coverage"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "flags": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxProperties": 11,
+          "minProperties": 11,
+          "propertyNames": {
+            "enum": [
+              "shapeDistance",
+              "medianPauseMs",
+              "medianTurnAngleRad",
+              "medianStraightness",
+              "directionEntropy",
+              "drawSpeedCV",
+              "treeSpeedChange",
+              "initialDelayMs",
+              "trackingError",
+              "jumpReacquireMs",
+              "textKeyIntervalMs"
+            ]
+          },
+          "title": "Flags",
+          "type": "object"
+        },
+        "contributions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FactorContribution"
+          },
+          "maxProperties": 11,
+          "minProperties": 11,
+          "propertyNames": {
+            "enum": [
+              "shapeDistance",
+              "medianPauseMs",
+              "medianTurnAngleRad",
+              "medianStraightness",
+              "directionEntropy",
+              "drawSpeedCV",
+              "treeSpeedChange",
+              "initialDelayMs",
+              "trackingError",
+              "jumpReacquireMs",
+              "textKeyIntervalMs"
+            ]
+          },
+          "title": "Contributions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "index",
+        "lowerBound",
+        "upperBound",
+        "coverage",
+        "message",
+        "flags",
+        "contributions"
+      ],
+      "title": "BehavioralScore",
+      "type": "object"
+    },
+    "FactorContribution": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weight"
+        },
+        "contribution": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contribution"
+        },
+        "lowerBound": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lowerbound"
+        },
+        "upperBound": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upperbound"
+        },
+        "missing": {
+          "items": {
+            "enum": [
+              "shapeDistance",
+              "medianPauseMs",
+              "medianTurnAngleRad",
+              "medianStraightness",
+              "directionEntropy",
+              "drawSpeedCV",
+              "treeSpeedChange",
+              "initialDelayMs",
+              "trackingError",
+              "jumpReacquireMs",
+              "textKeyIntervalMs"
+            ],
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        }
+      },
+      "required": [
+        "score",
+        "weight",
+        "contribution",
+        "lowerBound",
+        "upperBound",
+        "missing"
+      ],
+      "title": "FactorContribution",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysisVersion": {
+      "const": "behavioral-index-v3",
+      "default": "behavioral-index-v3",
+      "title": "Analysisversion",
+      "type": "string"
+    },
+    "sessionId": {
+      "title": "Sessionid",
+      "type": "string"
+    },
+    "configVersion": {
+      "title": "Configversion",
+      "type": "string"
+    },
+    "phase": {
+      "const": "adapted",
+      "default": "adapted",
+      "title": "Phase",
+      "type": "string"
+    },
+    "pooledSurfaces": {
+      "title": "Pooledsurfaces",
+      "type": "boolean"
+    },
+    "maximumIndex": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "ge": 0,
+      "le": 1,
+      "title": "Maximumindex"
+    },
+    "score": {
+      "$ref": "#/$defs/BehavioralScore"
+    }
+  },
+  "required": [
+    "sessionId",
+    "configVersion",
+    "pooledSurfaces",
+    "maximumIndex",
+    "score"
+  ],
+  "title": "FixedIndexResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -185,3 +185,11 @@ Revizia următoare, preluată de la Gabi: [text de 5px, cod pe sesiune și unelt
 - [ ] Gabi rulează pe baza privată și trimite raportul v3 și graficele actualizate.
 
 Vezi [predarea unificată](LIVRARE-INDEX-UNIFICAT.md).
+
+## Scor fix v3 pentru demo
+
+- [x] Scor numeric la final și la import, din faza adapted a raportului fix.
+- [x] Fără recalibrare/salvare automată; lipsurile și incompatibilitățile sunt explicite.
+- [x] Verificat în Chrome cu backend real și raportul Gabrielei.
+
+[Pornire pe laptopul demo](DEMO-SCOR-V3.md).

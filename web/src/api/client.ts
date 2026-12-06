@@ -2,6 +2,8 @@ import Ajv2020 from 'ajv/dist/2020';
 import schema from '../../../contracts/analysis-v1.schema.json';
 import drawingSchema from '../../../contracts/drawing-analysis-v1.schema.json';
 import behavioralSchema from '../../../contracts/behavioral-index-v3.schema.json';
+import fixedIndexSchema from '../../../contracts/fixed-index-v3.schema.json';
+import type { FixedIndexResult } from '../contracts';
 import type { BehavioralReport, BehavioralRequest } from '../contracts';
 import type { DrawingAnalysis } from '../contracts';
 import type { AnalysisResult, SaveResponse, Session, LabMetadata, LabSession, RecalibrateRequest, WeightConfig, EvaluateRequest, EvaluationResponse } from '../contracts';
@@ -11,6 +13,7 @@ import { validLabSession, validWeightConfig } from './labValidation';
 const validateAnalysis = new Ajv2020({ strict: false, strictNumbers: true }).compile<AnalysisResult>(schema);
 const validateDrawing = new Ajv2020({ strict: false, strictNumbers: true }).compile<DrawingAnalysis>(drawingSchema);
 const validateBehavioral = new Ajv2020({ strict: false, strictNumbers: true }).compile<BehavioralReport>(behavioralSchema);
+const validateFixedIndex = new Ajv2020({ strict: false, strictNumbers: true }).compile<FixedIndexResult>(fixedIndexSchema);
 export class ApiRequestError extends Error {
   constructor(message: string, public readonly status: number | null = null) { super(message); }
 }
@@ -79,6 +82,11 @@ export async function createBehavioralReport(input: BehavioralRequest, token: st
   if (report.poolSurfaces !== input.poolSurfaces || report.records.length !== input.sessionIds.length
     || report.records.some(row => !input.sessionIds.includes(row.sessionId))) return invalidLabResponse();
   return report;
+}
+export async function analyzeFixedIndex(session: Session): Promise<FixedIndexResult> {
+  const data = await request('/api/analyze-v3', 'POST', serializeSession(session), undefined, 120000);
+  if (!validateFixedIndex(data) || data.sessionId !== session.id) throw new ApiRequestError('Invalid response for the fixed v3 index.');
+  return data;
 }
 export async function saveSession(session: Session): Promise<SaveResponse> {
   const data = await request(`/api/sessions/${encodeURIComponent(session.id)}`, 'PUT', serializeSession(session));

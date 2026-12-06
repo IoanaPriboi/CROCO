@@ -181,6 +181,9 @@ fieldset.lab-fields { border: 0; padding: 0; min-width: 0; }
 .skip-link { position: absolute; top: -100px; left: 20px; padding: 12px; background: var(--paper); color: var(--ink); z-index: 1; }
 .skip-link:focus { top: 8px; }
 .drawing-guide { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+.fixed-index-panel { padding: 22px; margin-bottom: 26px; border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); }
+.fixed-index-panel h2 { margin-top: 0; }
+.fixed-index-number { font-size: clamp(40px, 8vw, 64px); font-weight: bold; margin: 12px 0; font-variant-numeric: tabular-nums; }
 .drawing-guide p { margin: 0 0 4px; }
 .drawing-guide-status { min-height: 2lh; font-variant-numeric: tabular-nums; }
 
