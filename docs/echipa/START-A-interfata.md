@@ -176,3 +176,12 @@ Revizia următoare, preluată de la Gabi: [text de 5px, cod pe sesiune și unelt
 - [ ] Impact și prezentare: explici utilizarea concretă și limitele; pregătești demo-ul și exportul de rezervă cu B/C.
 - [ ] Textele introduse respectă STIL.md: fără emoji, liniuțe lungi, simboluri decorative sau promisiuni neverificate. Diacriticele și notația tehnică necesară rămân.
 - [ ] În handoff menționezi criteriul susținut și verificarea efectuată, nu o notă estimată.
+
+## Analiza unificată v3, autorizată de Ioana
+
+- [x] Cei 11 candidați ai Gabrielei, ponderi per factor, un singur motor pentru CLI și Lab.
+- [x] Verificări de split, redundanță, valori lipsă și versiuni de raport.
+- [x] Teste, contracte, build și import/export în Chrome.
+- [ ] Gabi rulează pe baza privată și trimite raportul v3 și graficele actualizate.
+
+Vezi [predarea unificată](LIVRARE-INDEX-UNIFICAT.md).

@@ -10,7 +10,8 @@ Read in order: this document -> `types.ts` -> `features.md` for C -> `examples/R
 - `session-v1.schema.json`: JSON Schema 2020-12 for Session (including event shapes).
 - `analysis-v1.schema.json`: JSON Schema 2020-12 for AnalysisResult.
 - `drawing-analysis-v1.schema.json` and `drawing-analysis.md`: descriptive drawing report and exact mathematical definitions, separate from calibrated features.
-- `behavioral-index-v2.schema.json` and `behavioral-index-v2.md`: separate exploratory grouped index using drawing shape, ordered paths, pauses, construction and tracking. It reuses existing recordings and does not activate a legacy WeightConfig.
+- `behavioral-index-v3.schema.json` and `behavioral-index-v3.md`: current unified eleven-candidate, per-factor report; one Python engine serves Lab and both CLI entry points.
+- Archived `behavioral-index-v2.schema.json` and `behavioral-index-v2.md`: separate exploratory grouped index using drawing shape, ordered paths, pauses, construction and tracking. It reuses existing recordings and does not activate a legacy WeightConfig.
 - `cursor-capture.md`: viewport sampling, held/unknown positions, timestamps and compatibility rules.
 - `text-display.md`: text presentation versions and raw display observations, without inferred human/AI labels.
 - `data-inventory.md`: why each field is collected, intentional overlap, correlated summaries and collection limits.

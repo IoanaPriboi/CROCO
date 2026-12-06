@@ -37,7 +37,7 @@ The frontend must preserve local results/export when the API is unavailable. Num
 
 - No human probability or claim of reliable bot detection without validation.
 - Missing camera, disability, slow input, abandonment or missing data never means bot. Incomplete sessions stay incomplete.
-- No emotion inference or psychological interpretation of drawings. Gaze/text/loading weights are zero in this MVP.
+- No emotion inference or psychological interpretation of drawings. Gaze/text/loading weights are zero in the legacy MVP. Ioana authorized textKeyIntervalMs only in the exploratory operator index v3; gaze/loading stay unweighted. See contracts/behavioral-index-v3.md.
 - Screen-only agent trials must use screenshots and mouse/keyboard only; no DOM, source, accessibility tree, network inspection, console or injected events. Record actual tools and limitations.
 - Keep reference, weighting and held-out evaluation separate; do not tune using evaluation data.
 - No cookies from other sites, browser history, raw camera recordings, API keys, tokens or personal datasets in Git. Camera requires consent and stays optional.

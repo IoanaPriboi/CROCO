@@ -4,7 +4,7 @@ import { ApiRequestError, createBehavioralReport, parseBehavioralReport } from '
 import { displayNumber } from '../results/WeightsTable';
 
 const families: Record<BehavioralFamilyId, string> = {
-  rhythm: 'Drawing rhythm', construction: 'Path construction', repetition: 'Drawing repetition', tracking: 'Target tracking',
+  rhythm: 'Drawing rhythm', construction: 'Path construction', repetition: 'Drawing repetition', tracking: 'Target tracking', text: 'Text entry',
 };
 const number = displayNumber;
 
@@ -49,7 +49,7 @@ export function BehavioralLab({ token, sessionIds, onDisconnect }: {
   }
   return <section aria-labelledby="behavioral-title">
     <h2 id="behavioral-title">Expanded behavioral index</h2>
-    <p>Compare drawing rhythm, path construction, drawing repetition and target tracking.</p>
+    <p>Compare 11 candidate measurements from drawing, target tracking and text entry.</p>
     <p className="result-note">Exploratory reanalysis of previously inspected data. No probability, verdict or independent validation. Legacy calibration is unchanged.</p>
     <label className="lab-check"><input type="checkbox" checked={pool} disabled={busy} onChange={event => { setPool(event.target.checked); setReport(null); }} />Pool different surface sizes for exploratory analysis</label>
     <p className="result-note">Pooling cannot separate screen effects from differences between people. Select labeled reference, weighting and evaluation sessions on the Sessions tab.</p>
@@ -66,7 +66,7 @@ export function BehavioralLab({ token, sessionIds, onDisconnect }: {
       <p className="result-note">{report.poolSurfaces ? 'Surface sizes pooled for exploration.' : 'Exact surface matching.'} {report.surfaces.join(', ')}</p>
       <button className="button secondary" onClick={exportReport}>Export expanded report</button>
       <details><summary>Method and limitations</summary>{report.notes.map(note => <p key={note}>{note}</p>)}
-        <p>Within each family, average the retained factor flags. Weight = max(0, agent mean - human mean) / 4. Human means give each person equal influence. Adapted uses the mean of normal and informed agent means.</p>
+        <p>Each retained factor has weight = max(0, agent flag rate - human flag rate) / 11. Categories organize the display only. Human means give each person equal influence. Adapted uses the mean of normal and informed agent means.</p>
       </details>
       <p className="result-note">Tables scroll horizontally on smaller screens.</p>
       <details open><summary>Factor selection</summary><div className="lab-table-scroll" tabIndex={0} role="region" aria-label="Factor selection">
@@ -76,13 +76,13 @@ export function BehavioralLab({ token, sessionIds, onDisconnect }: {
             <td>{rule.retained ? 'Retained' : rule.redundantWith ? `Represented by ${report.factors[rule.redundantWith].label}` : rule.reason}</td></tr>)}
         </tbody></table></div></details>
       <label htmlFor="expanded-phase">Configuration</label><select id="expanded-phase" value={phase} onChange={event => setPhase(event.target.value as BehavioralPhase)}><option value="baseline">Baseline</option><option value="adapted">Adapted</option></select>
-      <h3>Family weights</h3><div className="lab-table-scroll" tabIndex={0} role="region" aria-label="Family weights"><table className="lab-table">
-        <caption>Each family contributes at most 0.25. Missing weights are unavailable, not zero.</caption>
-        <thead><tr><th>Family</th><th>Human mean</th><th>Normal mean</th><th>Informed mean</th><th>Weight</th><th>Samples</th></tr></thead><tbody>
-          {Object.entries(report.phases[phase]).map(([id, weight]) => <tr key={id}><th scope="row">{families[id as BehavioralFamilyId]}</th>
+      <h3>Factor weights</h3><div className="lab-table-scroll" tabIndex={0} role="region" aria-label="Factor weights"><table className="lab-table">
+        <caption>Each candidate contributes at most 1/11. Excluded factors do not transfer their budget. Candidates without enough training data are explicitly disabled; zero assigned weight is not a measured zero flag rate.</caption>
+        <thead><tr><th>Factor</th><th>Human rate</th><th>Normal rate</th><th>Informed rate</th><th>Weight</th><th>Samples</th></tr></thead><tbody>
+          {Object.entries(report.phases[phase]).map(([id, weight]) => <tr key={id}><th scope="row">{report.factors[id as BehavioralFactorId].label}</th>
             <td>{number(weight.humanMean)}</td><td>{number(weight.normalMean)}</td><td>{number(weight.informedMean)}</td><td>{number(weight.weight)}{weight.reason && <p>{weight.reason}</p>}</td>
             <td>{weight.humanPeople} people / {weight.humanSessions} human sessions, {weight.normalRuns} normal, {weight.informedRuns} informed
-              {weight.excludedIds.length > 0 && <details><summary>Excluded from this family</summary>{weight.excludedIds.map(id => <p className="lab-id" key={id}>{id}</p>)}</details>}</td></tr>)}
+              {weight.excludedIds.length > 0 && <details><summary>Excluded from this factor</summary>{weight.excludedIds.map(id => <p className="lab-id" key={id}>{id}</p>)}</details>}</td></tr>)}
         </tbody></table></div>
       <h3>Exploratory evaluation</h3><p className="result-note">Possible ranges describe missing observations. They are not confidence intervals. A zero index does not prove someone is human.</p>
       {!report.evaluation.length && <p>No evaluation sessions selected.</p>}
@@ -92,7 +92,7 @@ export function BehavioralLab({ token, sessionIds, onDisconnect }: {
         return <article className="lab-evaluation" key={item.sessionId}><h4>{record.group}: {record.label}</h4><p className="lab-id">{item.sessionId}</p>
           <p>{score.index !== null ? number(score.index) : score.lowerBound !== null ? `Unavailable. Possible range: ${number(score.lowerBound)} to ${number(score.upperBound)}.` : 'Index unavailable.'}</p>
           <p className="result-note">{score.message}</p><details><summary>Explain this result</summary>
-            {Object.entries(score.families).map(([id, family]) => <p key={id}>{families[id as BehavioralFamilyId]}: score {number(family.score)}, weight {number(family.weight)}, contribution {number(family.contribution)}. {family.missing.length ? `Missing: ${family.missing.map(n => report.factors[n].label).join(', ')}.` : ''}</p>)}
+            {Object.entries(score.contributions).map(([id, family]) => <p key={id}>{report.factors[id as BehavioralFactorId].label}: score {number(family.score)}, weight {number(family.weight)}, contribution {number(family.contribution)}. {family.missing.length ? `Missing: ${family.missing.map(n => report.factors[n].label).join(', ')}.` : ''}</p>)}
             <div className="lab-table-scroll" tabIndex={0} role="region" aria-label={`Factors for ${item.sessionId}`}><table className="lab-table"><thead><tr><th>Factor</th><th>Value</th><th>Reference comparison</th></tr></thead><tbody>
               {Object.entries(record.features).map(([id, feature]) => <tr key={id}><th scope="row">{report.factors[id as BehavioralFactorId].label}</th>
                 <td>{number(feature.value)} {feature.reason && `(${feature.reason})`}</td><td>{score.flags[id as BehavioralFactorId] === null ? 'Not scored' : score.flags[id as BehavioralFactorId] ? 'Outside range' : 'Within range'}</td></tr>)}

@@ -34,3 +34,32 @@ def test_database_input_is_read_only_and_uses_existing_metadata(tmp_path):
     assert rows[0].metadata.participantGroupId == 'h1'
     assert rows[0].metadata.split == 'evaluation'
     assert db.read_bytes() == original
+
+
+def test_both_cli_names_emit_same_report_as_api_engine_without_overwriting(tmp_path):
+    import extended
+    from app.behavioral import build_report
+    from app.storage import Storage
+    from app.models import LabMetadata
+    db = tmp_path / 'lab.sqlite3'
+    storage = Storage(db)
+    for i, (label, split, group) in enumerate([
+        ('human','reference','r1'), ('human','reference','r2'),
+        ('human','weighting','w1'), ('human','weighting','w2'),
+        ('agentNormal','weighting','n'), ('agentNormal','weighting','n'),
+        ('agentInformed','weighting','i'), ('agentInformed','weighting','i'),
+        ('human','evaluation','e'),
+    ]):
+        session = make_session(f'cli-unit-{i}', .1+i*.01, .2, .01)
+        storage.save_session(session)
+        storage.set_metadata(session.id, LabMetadata(participantGroupId=group, label=label,
+            split=split, auditedVisualOnly=None if label == 'human' else True))
+    original = db.read_bytes()
+    expected = build_report(cli.read_database(db), True).model_dump(mode='json')
+    args = ['--database', str(db), '--pool-surfaces', '--out', str(tmp_path / 'out')]
+    assert cli.main(args) == 0
+    assert extended.main(args) == 0
+    outputs = list((tmp_path / 'out').glob('*.json'))
+    assert len(outputs) == 2
+    assert all(json.loads(p.read_text()) == expected for p in outputs)
+    assert db.read_bytes() == original

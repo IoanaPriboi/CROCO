@@ -1,7 +1,7 @@
 import Ajv2020 from 'ajv/dist/2020';
 import schema from '../../../contracts/analysis-v1.schema.json';
 import drawingSchema from '../../../contracts/drawing-analysis-v1.schema.json';
-import behavioralSchema from '../../../contracts/behavioral-index-v2.schema.json';
+import behavioralSchema from '../../../contracts/behavioral-index-v3.schema.json';
 import type { BehavioralReport, BehavioralRequest } from '../contracts';
 import type { DrawingAnalysis } from '../contracts';
 import type { AnalysisResult, SaveResponse, Session, LabMetadata, LabSession, RecalibrateRequest, WeightConfig, EvaluateRequest, EvaluationResponse } from '../contracts';
@@ -55,19 +55,21 @@ export async function analyzeDrawing(session: Session): Promise<DrawingAnalysis>
   return data;
 }
 
-const factorKeys = ['shapeDistance', 'orderExcess', 'pauseFraction', 'turnAngle', 'strokeCount', 'speedVariation', 'trackingError'];
-const familyKeys = ['rhythm', 'construction', 'repetition', 'tracking'];
+const factorKeys = ['shapeDistance', 'medianPauseMs', 'medianTurnAngleRad', 'medianStraightness', 'directionEntropy', 'drawSpeedCV', 'treeSpeedChange', 'initialDelayMs', 'trackingError', 'jumpReacquireMs', 'textKeyIntervalMs'];
 const exactKeys = (value: object, keys: string[]) => Object.keys(value).length === keys.length && keys.every(key => key in value);
 export function parseBehavioralReport(value: unknown): BehavioralReport {
+  if ((value as { analysisVersion?: string } | null)?.analysisVersion === 'behavioral-index-v2') {
+    throw new ApiRequestError('This is an archived v2 report. Keep it unchanged and recalculate v3 from the original labeled sessions.');
+  }
   if (!validateBehavioral(value) || !exactKeys(value.factors, factorKeys)
     || !exactKeys(value.phases, ['baseline', 'adapted'])
-    || Object.values(value.phases).some(phase => !exactKeys(phase, familyKeys))
+    || Object.values(value.phases).some(phase => !exactKeys(phase, factorKeys))
     || value.records.some(row => !exactKeys(row.features, factorKeys))
     || new Set(value.records.map(row => row.sessionId)).size !== value.records.length
     || new Set(value.evaluation.map(row => row.sessionId)).size !== value.evaluation.length
     || value.evaluation.some(row => !value.records.some(record => record.sessionId === row.sessionId && record.split === 'evaluation')
       || !exactKeys(row.results, ['baseline', 'adapted'])
-      || Object.values(row.results).some(score => !exactKeys(score.flags, factorKeys) || !exactKeys(score.families, familyKeys)))) {
+      || Object.values(row.results).some(score => !exactKeys(score.flags, factorKeys) || !exactKeys(score.contributions, factorKeys)))) {
     throw new ApiRequestError('The server or file returned an invalid response for the expanded index.');
   }
   return value;

@@ -1,4 +1,4 @@
-"""Read existing CSV plans or a local Lab database; write a NEW private v2 report."""
+"""Read existing CSV plans or a local Lab database; write a NEW private v3 report."""
 from __future__ import annotations
 import argparse
 import csv
@@ -45,7 +45,7 @@ def read_plans(humans: Path, human_folder: Path, agents: Path, agent_folder: Pat
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description='Exploratory behavioral index v2; never changes the legacy calibration.')
+    parser = argparse.ArgumentParser(description='Exploratory behavioral index v3; never changes the legacy calibration.')
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument('--database', type=Path, help='Read existing Lab labels and splits from SQLite without modifying it.')
     inputs.add_argument('--describe-only', type=Path, nargs='+', help='Extract factors only, without labels or fitted scores.')
@@ -54,7 +54,7 @@ def main(argv=None) -> int:
     parser.add_argument('--agents', type=Path)
     parser.add_argument('--agent-folder', type=Path, default=PRIVATE / 'exports' / 'agent')
     parser.add_argument('--pool-surfaces', action='store_true', help='Explicitly pool surface sizes for exploratory analysis.')
-    parser.add_argument('--out', type=Path, default=PRIVATE / 'reports' / 'behavioral-v2')
+    parser.add_argument('--out', type=Path, default=PRIVATE / 'reports' / 'behavioral-v3')
     args = parser.parse_args(argv)
     if args.describe_only:
         sessions = []
@@ -63,7 +63,7 @@ def main(argv=None) -> int:
             sessions.append({'file': path.name, 'sessionId': session.id,
                 'protocolId': session.protocolId, 'status': session.status,
                 'features': {n: v.model_dump(mode='json') for n, v in extract_behavioral(session).items()}})
-        data = {'analysisVersion': 'behavioral-index-v2', 'descriptiveOnly': True, 'sessions': sessions}
+        data = {'analysisVersion': 'behavioral-index-v3', 'descriptiveOnly': True, 'sessions': sessions}
         print(f'Extracted factors from {len(sessions)} exports. No labels, splits or scores were invented.')
     else:
         if args.database:
@@ -87,7 +87,7 @@ def main(argv=None) -> int:
                                                      for phase, score in result.results.items()))
     args.out.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-    dest = args.out / f'behavioral-v2-{stamp}-{uuid.uuid4().hex[:8]}.json'
+    dest = args.out / f'behavioral-v3-{stamp}-{uuid.uuid4().hex[:8]}.json'
     with dest.open('x', encoding='utf-8') as stream:
         json.dump(data, stream, indent=2, allow_nan=False)
     print(f'Saved new report: {dest}')

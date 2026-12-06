@@ -1,4 +1,4 @@
-"""Exploratory grouped index. Fitting never reads evaluation measurements."""
+"""Unified exploratory per-factor index. Fitting never reads evaluation measurements."""
 from collections import defaultdict
 from itertools import combinations
 import hashlib
@@ -6,9 +6,9 @@ import json
 import math
 import statistics
 
-from .behavioral_features import FACTORS, FAMILIES, extract_behavioral
+from .behavioral_features import FACTORS, extract_behavioral
 from .behavioral_models import (BehavioralRecord, BehavioralReport, BehavioralEvaluation,
-    BehavioralScore, FamilyContribution, FamilyCalibration, FactorRule, FactorCorrelation)
+    BehavioralScore, FactorContribution, FactorCalibration, FactorRule, FactorCorrelation)
 from .models import LabSession
 from .calibration import session_surfaces
 from .http_utils import ApiException
@@ -16,10 +16,11 @@ from .http_utils import ApiException
 NOTES = [
     'Exploratory reanalysis of previously inspected data. Not independent validation.',
     'The index is not a probability and has no human/bot threshold.',
-    'Four fixed family budgets. Correlated factors are screened using human training participants only.',
+    'Eleven fixed candidate budgets; weights are fitted per factor. Correlated factors are screened using human training participants only.',
     'Missing-data bounds are possible scores, not confidence intervals. Missing input never means bot.',
     'Small samples, repeated people and agent controller latency limit generalization.',
     'Evaluation sample minimums are not enforced. Evaluation results are descriptive.',
+    'Unobserved return times after target jumps are missing, never imputed as 5000 ms. Text measures insertion events, not physical key presses.',
     'Shape compares displayed polylines, including segments rendered across timing gaps. It does not reconstruct unobserved physical motion. Speed still excludes gaps over 200 ms.',
 ]
 
@@ -138,24 +139,16 @@ def _flags(row, rules):
             for name, rule in rules.items()}
 
 
-def _family_score(row, names, rules):
-    flags = _flags(row, rules)
-    return None if any(flags[n] is None for n in names) else statistics.fmean(flags[n] for n in names)
-
-
-def _fit_family(rows, rules, family, phase):
-    names = [name for name, rule in rules.items() if rule.family == family and rule.retained]
+def _fit_factor(rows, rules, name, phase):
     base = dict(weight=None, reason=None, humanMean=None, normalMean=None, informedMean=None,
                 humanPeople=0, humanSessions=0, normalRuns=0, informedRuns=0, excludedIds=[])
-    if not names:
-        missing_ref = any(rule.family == family and rule.reason == 'insufficient-reference-people' for rule in rules.values())
-        return FamilyCalibration(**{**base, 'weight': None if missing_ref else 0.0,
-            'reason': 'insufficient-reference-people' if missing_ref else 'no-retained-factors'})
+    if not rules[name].retained:
+        return FactorCalibration(**{**base, 'weight': 0.0, 'reason': rules[name].reason})
     people, normal, informed, excluded = defaultdict(list), [], [], []
     for row in rows:
         if row.split != 'weighting' or (phase == 'baseline' and row.label == 'agentInformed'):
             continue
-        score = _family_score(row, names, rules)
+        score = _flags(row, rules)[name]
         if score is None:
             excluded.append(row.sessionId)
         elif row.label == 'human': people[row.group].append(score)
@@ -166,8 +159,8 @@ def _fit_family(rows, rules, family, phase):
     idd = statistics.fmean(informed) if informed else None
     enough = len(people) >= 2 and len(normal) >= 2 and (phase == 'baseline' or len(informed) >= 2)
     d = nd if phase == 'baseline' else (nd + idd) / 2 if nd is not None and idd is not None else None
-    return FamilyCalibration(weight=max(0.0, d-f)/4 if enough else None,
-        reason=None if enough else 'insufficient-family-weighting-data', humanMean=f, normalMean=nd,
+    return FactorCalibration(weight=max(0.0, d-f)/len(FACTORS) if enough else 0.0,
+        reason=None if enough else 'insufficient-factor-weighting-data', humanMean=f, normalMean=nd,
         informedMean=idd, humanPeople=len(people), humanSessions=sum(map(len, people.values())),
         normalRuns=len(normal), informedRuns=len(informed), excludedIds=excluded)
 
@@ -175,9 +168,9 @@ def _fit_family(rows, rules, family, phase):
 def score_record(row, report, phase):
     flags = _flags(row, report.factors)
     contributions, total_lo, total_hi, observed, total_weight = {}, 0.0, 0.0, 0.0, 0.0
-    unavailable, partial = bool(row.exclusionReason), False
-    for family, calibration in report.phases[phase].items():
-        names = [n for n, rule in report.factors.items() if rule.family == family and rule.retained]
+    unavailable, partial = bool(row.exclusionReason) or not any(c.reason is None for c in report.phases[phase].values()), False
+    for name, calibration in report.phases[phase].items():
+        names = [name] if report.factors[name].retained else []
         missing = [n for n in names if flags[n] is None]
         weight = calibration.weight
         score = None if missing or not names else statistics.fmean(flags[n] for n in names)
@@ -195,31 +188,33 @@ def score_record(row, report, phase):
             partial |= bool(missing)
         if lo is not None:
             total_lo += lo; total_hi += hi
-        contributions[family] = FamilyContribution(score=score, weight=weight, contribution=contribution,
+        contributions[name] = FactorContribution(score=score, weight=weight, contribution=contribution,
             lowerBound=lo, upperBound=hi, missing=missing)
+    total_lo = min(1.0, math.fsum(c.lowerBound or 0 for c in contributions.values()))
+    total_hi = min(1.0, math.fsum(c.upperBound or 0 for c in contributions.values()))
     message = (f'Excluded: {row.exclusionReason}.' if row.exclusionReason else
-               'Some family weights could not be fitted. More comparable training data is needed.' if unavailable else
+               'Some factor weights could not be fitted. More comparable training data is needed.' if unavailable else
                'Some active factors are missing. Bounds are possible scores, not confidence intervals.' if partial else
                'No separating evidence in this configuration.' if total_weight == 0 else
                'Exploratory index. Not a probability or a human/AI verdict.')
     return BehavioralScore(index=None if unavailable or partial else total_lo,
         lowerBound=None if unavailable else total_lo, upperBound=None if unavailable else total_hi,
-        coverage=None if unavailable or total_weight == 0 else observed / total_weight,
-        message=message, flags=flags, families=contributions)
+        coverage=None if unavailable or total_weight == 0 else min(1.0, observed / total_weight),
+        message=message, flags=flags, contributions=contributions)
 
 
 def fit_records(records: list[BehavioralRecord], pool_surfaces: bool) -> BehavioralReport:
     usable = _validate(records, pool_surfaces)
     training = [r for r in usable if r.split != 'evaluation']
     rules, correlations = _rules(training)
-    phases = {phase: {family: _fit_family(training, rules, family, phase) for family in FAMILIES}
+    phases = {phase: {name: _fit_factor(training, rules, name, phase) for name in FACTORS}
               for phase in ('baseline', 'adapted')}
-    signature = json.dumps({'version': 'behavioral-index-v2', 'pool': pool_surfaces,
+    signature = json.dumps({'version': 'behavioral-index-v3', 'pool': pool_surfaces,
         'training': [r.model_dump(mode='json') for r in sorted(training, key=lambda r: r.sessionId)]}, sort_keys=True)
     cohort = usable[0] if usable else None
     notes = NOTES + (['Different surface sizes are pooled. Device and participant effects cannot be separated.']
                      if pool_surfaces else ['Exact surface matching is required for this report.'])
-    report = BehavioralReport(configVersion='behavioral-v2-' + hashlib.sha256(signature.encode()).hexdigest()[:16],
+    report = BehavioralReport(configVersion='behavioral-v3-' + hashlib.sha256(signature.encode()).hexdigest()[:16],
         poolSurfaces=pool_surfaces, protocolId=cohort.protocolId if cohort else None,
         inputMode=cohort.inputMode if cohort else None, surfaces=sorted({r.surface for r in usable if r.surface}),
         notes=notes, factors=rules, correlations=correlations, phases=phases, records=records, evaluation=[])

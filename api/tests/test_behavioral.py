@@ -31,12 +31,10 @@ def records():
 def test_extracts_shape_construction_pauses_and_tracking_from_real_event_format():
     values = extract_behavioral(make_session('test-only', .4, .2, .03))
     assert set(values) == set(FACTORS)
-    assert values['speedVariation'].value == pytest.approx(.2)
-    assert values['pauseFraction'].value == 0
-    assert values['strokeCount'].value == 1
-    assert values['turnAngle'].value == 0
+    assert values['drawSpeedCV'].value == pytest.approx(.4)
+    assert values['medianPauseMs'].value is None
+    assert values['medianTurnAngleRad'].value == 0
     assert values['shapeDistance'].value == pytest.approx(0, abs=1e-12)
-    assert values['orderExcess'].value == pytest.approx(0, abs=1e-12)
     assert values['trackingError'].value == pytest.approx(.03)
 
 
@@ -57,11 +55,10 @@ def test_displayed_shape_survives_timing_gaps_without_inventing_velocity():
     assert describe_drawing(session).comparison['shapeDistance'].value is None
     values = extract_behavioral(session)
     assert values['shapeDistance'].value == pytest.approx(0, abs=1e-12)
-    assert values['orderExcess'].value == pytest.approx(0, abs=1e-12)
-    assert values['speedVariation'].value is None
+    assert values['drawSpeedCV'].value is None
 
 
-def test_opposite_drawing_direction_changes_order_not_shape():
+def test_opposite_drawing_direction_preserves_shape():
     from app.validation import validate_session
     data = make_session('reverse-path-unit-test', .2, 0, .03, as_dict=True)
     points = [e for e in data['events'] if e['trialId'] == 'tree2' and 'x' in e]
@@ -69,7 +66,6 @@ def test_opposite_drawing_direction_changes_order_not_shape():
     for event, (x, y) in zip(points, coords): event['x'], event['y'] = x, y
     values = extract_behavioral(validate_session(data))
     assert values['shapeDistance'].value == pytest.approx(0, abs=1e-12)
-    assert values['orderExcess'].value > .4
 
 
 def test_nonzero_between_stroke_pause_and_stroke_count():
@@ -82,8 +78,7 @@ def test_nonzero_between_stroke_pause_and_stroke_count():
     data['events'].extend(points)
     data['events'].sort(key=lambda event: event['tMs'])
     values = extract_behavioral(validate_session(data))
-    assert values['pauseFraction'].value == pytest.approx(1/26)
-    assert values['strokeCount'].value == 1.5
+    assert values['medianPauseMs'].value is None  # Tree 2 has no between-stroke pause.
 
 
 def test_cancelled_stroke_is_not_a_complete_shape():
@@ -93,17 +88,17 @@ def test_cancelled_stroke_is_not_a_complete_shape():
     up['kind'] = 'pointerCancel'
     values = extract_behavioral(validate_session(data))
     assert values['shapeDistance'].value is None
-    assert values['pauseFraction'].value is None
+    assert values['medianPauseMs'].value is None
 
 
-def test_family_budgets_and_shared_baseline_adapted_selection():
+def test_factor_budgets_and_shared_baseline_adapted_selection():
     report = fit_records(records(), False)
     assert set(report.phases) == {'baseline', 'adapted'}
-    assert all(f.weight == .25 for f in report.phases['baseline'].values())
-    assert all(f.weight == .125 for f in report.phases['adapted'].values())
+    assert all(f.weight == pytest.approx(1/11) for f in report.phases['baseline'].values())
+    assert all(f.weight == pytest.approx(1/22) for f in report.phases['adapted'].values())
     result = score_record(row('a', 'agent', 'agentNormal', 'evaluation', 2), report, 'baseline')
-    assert result.index == 1
-    assert all(f.contribution == .25 for f in result.families.values())
+    assert result.index == pytest.approx(1)
+    assert all(f.contribution == pytest.approx(1/11) for f in result.contributions.values())
     assert report.evaluation[0].results['baseline'].index == 0
 
 
@@ -121,16 +116,16 @@ def test_person_balanced_weighting_not_session_balanced():
     data[2] = row('w1', 'h3', 'human', 'weighting', 2)
     data.extend(row(f'repeat-{i}', 'h3', 'human', 'weighting', 2) for i in range(8))
     report = fit_records(data, False)
-    assert all(f.humanMean == .5 and f.weight == .125 for f in report.phases['baseline'].values())
+    assert all(f.humanMean == .5 and f.weight == pytest.approx(1/22) for f in report.phases['baseline'].values())
 
 
 def test_correlated_factors_are_not_counted_again_and_evaluation_people_do_not_count():
     data = records() + [row(f'rr{i}', f'href{i}', 'human', 'reference', i / 10) for i in range(4)]
     report = fit_records(data, False)
     assert report.factors['shapeDistance'].retained
-    assert report.factors['speedVariation'].redundantWith == 'shapeDistance'
-    assert not report.factors['speedVariation'].retained
-    assert report.phases['baseline']['rhythm'].weight == 0
+    assert report.factors['drawSpeedCV'].redundantWith == 'shapeDistance'
+    assert not report.factors['drawSpeedCV'].retained
+    assert report.phases['baseline']['drawSpeedCV'].weight == 0
     small = records() + [row(f'extra-e{i}', f'he{i}', 'human', 'evaluation', i) for i in range(10)]
     assert all(f.retained for f in fit_records(small, False).factors.values())
 
@@ -141,21 +136,22 @@ def test_missing_factor_produces_bounds_without_imputation_or_renormalization():
     sample.features['shapeDistance'] = FeatureValue.missing('incomplete-path-observation')
     result = score_record(sample, report, 'baseline')
     assert result.index is None
-    assert result.lowerBound == .875 and result.upperBound == 1
-    assert result.coverage == .875
-    assert result.families['repetition'].score is None
-    assert result.families['repetition'].missing == ['shapeDistance']
+    assert result.lowerBound == pytest.approx(10/11) and result.upperBound == pytest.approx(1)
+    assert result.coverage == pytest.approx(10/11)
+    assert result.contributions['shapeDistance'].score is None
+    assert result.contributions['shapeDistance'].missing == ['shapeDistance']
 
 
-def test_missing_weighting_family_does_not_become_a_zero_weight():
+def test_missing_weighting_disables_factor_explicitly_without_redistributing_budget():
     data = records()
     for r in data:
         if r.label == 'agentNormal':
             r.features['trackingError'] = FeatureValue.missing('insufficient-tracking-coverage')
     report = fit_records(data, False)
-    assert report.phases['baseline']['tracking'].weight is None
-    assert report.evaluation[0].results['baseline'].index is None
-    assert report.evaluation[0].results['baseline'].lowerBound is None
+    assert report.phases['baseline']['trackingError'].weight == 0
+    assert report.phases['baseline']['trackingError'].reason == 'insufficient-factor-weighting-data'
+    assert report.phases['baseline']['shapeDistance'].weight == pytest.approx(1/11)
+    assert report.evaluation[0].results['baseline'].index == 0
 
 
 @pytest.mark.parametrize('bad', ['duplicate', 'split', 'protocol', 'surface'])

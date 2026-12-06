@@ -89,7 +89,7 @@ def main():
     session_schema = load(ROOT / 'session-v1.schema.json')
     analysis_schema = load(ROOT / 'analysis-v1.schema.json')
     drawing_schema = load(ROOT / 'drawing-analysis-v1.schema.json')
-    behavioral_schema = load(ROOT / 'behavioral-index-v2.schema.json')
+    behavioral_schema = load(ROOT / 'behavioral-index-v3.schema.json')
     for schema in [session_schema, analysis_schema, drawing_schema, behavioral_schema]:
         Draft202012Validator.check_schema(schema)
     session_validator = Draft202012Validator(session_schema, format_checker=FormatChecker())
@@ -134,6 +134,8 @@ def main():
             session_validator.validate(payload)
             check_lifecycle(payload)
         elif payload.get('analysisVersion') == 'behavioral-index-v2':
+            Draft202012Validator(load(ROOT / 'behavioral-index-v2.schema.json')).validate(payload)
+        elif payload.get('analysisVersion') == 'behavioral-index-v3':
             behavioral_validator.validate(payload)
             assert payload['exploratory'] is True
             assert all(row['sessionId'].startswith('synthetic-') for row in payload['records'])
@@ -159,7 +161,7 @@ def main():
                 pass
             else:
                 raise AssertionError(f"Expected lifecycle rejection: {case['file']}")
-    print(f'PASS: 4 schemas, {len(enum_pairs)} shared enums, {len(shapes)} field maps, {valid_count} valid fixtures, {len(cases)} rejected fixtures.')
+    print(f'PASS: 5 schemas, {len(enum_pairs)} shared enums, {len(shapes)} field maps, {valid_count} valid fixtures, {len(cases)} rejected fixtures.')
 
 
 if __name__ == '__main__':

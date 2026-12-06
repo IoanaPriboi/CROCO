@@ -23,10 +23,10 @@ def test_report_requires_operator_and_preserves_legacy_analysis(monkeypatch):
     response = client.post('/api/lab/behavioral-report', json=body, headers={'Authorization': 'Bearer unit-test-token'})
     assert response.status_code == 200
     data = response.json()
-    assert data['analysisVersion'] == 'behavioral-index-v2'
+    assert data['analysisVersion'] == 'behavioral-index-v3'
     assert data['evaluation'][0]['results']['baseline']['index'] is None
     assert data['records'][0]['features']['shapeDistance']['value'] is not None
-    schema = json.loads((Path(__file__).parents[2] / 'contracts/behavioral-index-v2.schema.json').read_text())
+    schema = json.loads((Path(__file__).parents[2] / 'contracts/behavioral-index-v3.schema.json').read_text())
     Draft202012Validator(schema).validate(data)
     assert stored.list_configs() == []
     assert client.post('/api/analyze', json=session.model_dump(mode='json', exclude_unset=True)).json() == legacy_before

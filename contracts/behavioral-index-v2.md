@@ -1,5 +1,8 @@
 # CROCO behavioral index v2
 
+Historical version, superseded for new calculations by behavioral-index-v3.md.
+Old reports retain their original meaning.
+
 Status: exploratory extension authorized by Ioana on 2026-12-06. It is separate
 from the frozen three-feature calibration. Previously inspected evaluation data
 is reused descriptively, not presented as independent validation. No trial or

@@ -71,9 +71,9 @@ export type AnalysisResult = {
 };
 export type HealthResponse = { status: 'ok' };
 
-/** Exploratory v2 report. Does not replace or activate a v1 WeightConfig. */
-export type BehavioralFactorId = 'shapeDistance' | 'orderExcess' | 'pauseFraction' | 'turnAngle' | 'strokeCount' | 'speedVariation' | 'trackingError';
-export type BehavioralFamilyId = 'rhythm' | 'construction' | 'repetition' | 'tracking';
+/** Unified exploratory v3 report. Does not replace or activate a v1 WeightConfig. */
+export type BehavioralFactorId = 'shapeDistance' | 'medianPauseMs' | 'medianTurnAngleRad' | 'medianStraightness' | 'directionEntropy' | 'drawSpeedCV' | 'treeSpeedChange' | 'initialDelayMs' | 'trackingError' | 'jumpReacquireMs' | 'textKeyIntervalMs';
+export type BehavioralFamilyId = 'rhythm' | 'construction' | 'repetition' | 'tracking' | 'text';
 export type BehavioralPhase = 'baseline' | 'adapted';
 export type BehavioralRequest = { sessionIds: string[]; poolSurfaces: boolean };
 export type BehavioralFactorRule = {
@@ -85,7 +85,7 @@ export type BehavioralRecord = {
   protocolId: ProtocolId; inputMode: InputMode; surface: string | null;
   features: Record<BehavioralFactorId, FeatureValue>; exclusionReason: string | null;
 };
-export type BehavioralFamilyCalibration = {
+export type BehavioralFactorCalibration = {
   weight: number | null; reason: string | null; humanMean: number | null; normalMean: number | null; informedMean: number | null;
   humanPeople: number; humanSessions: number; normalRuns: number; informedRuns: number; excludedIds: string[];
 };
@@ -95,14 +95,14 @@ export type BehavioralContribution = {
 };
 export type BehavioralScore = {
   index: number | null; lowerBound: number | null; upperBound: number | null; coverage: number | null; message: string;
-  flags: Record<BehavioralFactorId, boolean | null>; families: Record<BehavioralFamilyId, BehavioralContribution>;
+  flags: Record<BehavioralFactorId, boolean | null>; contributions: Record<BehavioralFactorId, BehavioralContribution>;
 };
 export type BehavioralReport = {
-  analysisVersion: 'behavioral-index-v2'; exploratory: true; configVersion: string; poolSurfaces: boolean;
+  analysisVersion: 'behavioral-index-v3'; exploratory: true; configVersion: string; poolSurfaces: boolean;
   protocolId: ProtocolId | null; inputMode: InputMode | null; surfaces: string[]; notes: string[];
   factors: Record<BehavioralFactorId, BehavioralFactorRule>;
   correlations: { left: BehavioralFactorId; right: BehavioralFactorId; rho: number | null; people: number }[];
-  phases: Record<BehavioralPhase, Record<BehavioralFamilyId, BehavioralFamilyCalibration>>;
+  phases: Record<BehavioralPhase, Record<BehavioralFactorId, BehavioralFactorCalibration>>;
   records: BehavioralRecord[];
   evaluation: { sessionId: string; results: Record<BehavioralPhase, BehavioralScore> }[];
 };

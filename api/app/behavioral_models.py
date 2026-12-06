@@ -1,11 +1,10 @@
-"""Wire models for the separate exploratory behavioral-index-v2 report."""
+"""Wire models for the separate exploratory behavioral-index-v3 report."""
 from typing import Annotated, Literal
 from pydantic import Field, StrictBool, StrictInt, StrictStr
 from .models import Strict, Number, FeatureValue, ProtocolId, InputMode
 
-FactorId = Literal['speedVariation', 'pauseFraction', 'strokeCount', 'turnAngle',
-                   'shapeDistance', 'orderExcess', 'trackingError']
-FamilyId = Literal['rhythm', 'construction', 'repetition', 'tracking']
+FactorId = Literal['shapeDistance', 'medianPauseMs', 'medianTurnAngleRad', 'medianStraightness', 'directionEntropy', 'drawSpeedCV', 'treeSpeedChange', 'initialDelayMs', 'trackingError', 'jumpReacquireMs', 'textKeyIntervalMs']
+FamilyId = Literal['rhythm', 'construction', 'repetition', 'tracking', 'text']
 Phase = Literal['baseline', 'adapted']
 Fraction = Annotated[Number, Field(ge=0, le=1)]
 Count = Annotated[StrictInt, Field(ge=0)]
@@ -24,7 +23,7 @@ class BehavioralRecord(Strict):
     protocolId: ProtocolId
     inputMode: InputMode
     surface: StrictStr | None
-    features: dict[FactorId, FeatureValue] = Field(min_length=7, max_length=7)
+    features: dict[FactorId, FeatureValue] = Field(min_length=11, max_length=11)
     exclusionReason: StrictStr | None
 
 
@@ -48,8 +47,8 @@ class FactorCorrelation(Strict):
     people: Count
 
 
-class FamilyCalibration(Strict):
-    weight: Number | None = Field(ge=0, le=.25)
+class FactorCalibration(Strict):
+    weight: Number | None = Field(ge=0, le=1/11)
     reason: StrictStr | None
     humanMean: Fraction | None
     normalMean: Fraction | None
@@ -61,12 +60,12 @@ class FamilyCalibration(Strict):
     excludedIds: list[StrictStr]
 
 
-class FamilyContribution(Strict):
+class FactorContribution(Strict):
     score: Fraction | None
-    weight: Number | None = Field(ge=0, le=.25)
-    contribution: Number | None = Field(ge=0, le=.25)
-    lowerBound: Number | None = Field(ge=0, le=.25)
-    upperBound: Number | None = Field(ge=0, le=.25)
+    weight: Number | None = Field(ge=0, le=1/11)
+    contribution: Number | None = Field(ge=0, le=1/11)
+    lowerBound: Number | None = Field(ge=0, le=1/11)
+    upperBound: Number | None = Field(ge=0, le=1/11)
     missing: list[FactorId]
 
 
@@ -76,8 +75,8 @@ class BehavioralScore(Strict):
     upperBound: Fraction | None
     coverage: Fraction | None
     message: StrictStr
-    flags: dict[FactorId, StrictBool | None] = Field(min_length=7, max_length=7)
-    families: dict[FamilyId, FamilyContribution] = Field(min_length=4, max_length=4)
+    flags: dict[FactorId, StrictBool | None] = Field(min_length=11, max_length=11)
+    contributions: dict[FactorId, FactorContribution] = Field(min_length=11, max_length=11)
 
 
 class BehavioralEvaluation(Strict):
@@ -86,7 +85,7 @@ class BehavioralEvaluation(Strict):
 
 
 class BehavioralReport(Strict):
-    analysisVersion: Literal['behavioral-index-v2'] = 'behavioral-index-v2'
+    analysisVersion: Literal['behavioral-index-v3'] = 'behavioral-index-v3'
     exploratory: Literal[True] = True
     configVersion: StrictStr
     poolSurfaces: StrictBool
@@ -94,8 +93,8 @@ class BehavioralReport(Strict):
     inputMode: InputMode | None
     surfaces: list[StrictStr]
     notes: list[StrictStr]
-    factors: dict[FactorId, FactorRule] = Field(min_length=7, max_length=7)
+    factors: dict[FactorId, FactorRule] = Field(min_length=11, max_length=11)
     correlations: list[FactorCorrelation]
-    phases: dict[Phase, Annotated[dict[FamilyId, FamilyCalibration], Field(min_length=4, max_length=4)]] = Field(min_length=2, max_length=2)
+    phases: dict[Phase, Annotated[dict[FactorId, FactorCalibration], Field(min_length=11, max_length=11)]] = Field(min_length=2, max_length=2)
     records: list[BehavioralRecord]
     evaluation: list[BehavioralEvaluation]

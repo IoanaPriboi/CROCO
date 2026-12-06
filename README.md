@@ -12,6 +12,10 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 
 ## Începe aici
 
+Analiza curentă este v3, unificată cu cei 11 indicatori ai Gabrielei.
+[Pașii pentru Gabi și diferențele față de rapoartele vechi](docs/echipa/LIVRARE-INDEX-UNIFICAT.md).
+
+
 Integrarea curentă include [modificările Gabrielei și verificările finale](docs/echipa/LIVRARE-INTEGRARE-TEXT-C4.md): text de 6-8px cu cod derivat din seed, cache pentru validarea backendului și scriptul de colectare. Revizia ulterioară cerută de Ioana mărește caracterele la 6-8px; detalii în contracts/text-display.md.
 
 Actualizare aprobată pentru publicare: `full-v3` introduce un traseu al punctului variabil
@@ -101,7 +105,7 @@ factorilor și ponderile sunt calculate în Python din reference/weighting;
 evaluation este afișat separat ca reanaliză exploratorie. Formulele vechi nu sunt
 înlocuite sau activate implicit. Gabi poate rula aceeași analiză pe SQLite local
 și trimite numai raportul JSON, care se deschide prin `Open expanded report`.
-Pași exacți: [predarea indexului v2](docs/echipa/LIVRARE-INDEX-V2.md).
+Pași exacți: [predarea indexului unificat v3](docs/echipa/LIVRARE-INDEX-UNIFICAT.md).
 
 Butonul `Lab` apare pe început și rezultate, niciodată în timpul unei probe. La revenire, sesiunea și comparația importată sunt păstrate, iar analiza este actualizată.
 

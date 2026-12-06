@@ -305,19 +305,17 @@ Before fitting, the script rejects duplicate session IDs and human participant c
 
 The pooled script does not enforce Lab's evaluation sample minimums. Evaluation results remain descriptive, including when exclusions reduce a subgroup to one run. Report the included and excluded sessions alongside the scores. Keep the frozen reports unchanged; check input integrity separately without retuning on evaluation results.
 
-### Separate behavioral index v2
+### Unified exploratory index v3
 
-Use the [v2 handoff](echipa/LIVRARE-INDEX-V2.md) for the new grouped index. It reads
-existing labels and splits without changing SQLite and writes a new report:
+Use [the unified handoff](echipa/LIVRARE-INDEX-UNIFICAT.md) for the current eleven
+candidate index. Both CLI names and Lab call the same Python calculation.
 
 ```powershell
-.venv/Scripts/python.exe scripts/behavioral.py --database data/croco.sqlite3 --pool-surfaces --out ../demo/private/reports/behavioral-v2
+.venv/Scripts/python.exe scripts/extended.py --database data/croco.sqlite3 --pool-surfaces --out ../demo/private/reports/unified-v3
 ```
 
-This explicitly exploratory reanalysis includes shape, ordered paths, pauses,
-stroke construction and tracking. It does not replace the frozen `final-*`
-reports or activate a v1 calibration. The JSON report can be imported in Lab's
-Expanded index tab. Keep the report private; it contains participant codes.
+The database is read-only. Labels and splits stay unchanged. Old v2 and pooled
+reports stay archived; the current UI imports v3. Private reports do not enter Git.
 
 ### Preserving the original freeze
 

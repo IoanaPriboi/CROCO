@@ -1,0 +1,1491 @@
+{
+  "analysisVersion": "behavioral-index-v3",
+  "exploratory": true,
+  "configVersion": "behavioral-v3-24669fb25a548ec6",
+  "poolSurfaces": true,
+  "protocolId": "mvp-v1",
+  "inputMode": "mouse",
+  "surfaces": [
+    "600x360"
+  ],
+  "notes": [
+    "Exploratory reanalysis of previously inspected data. Not independent validation.",
+    "The index is not a probability and has no human/bot threshold.",
+    "Eleven fixed candidate budgets; weights are fitted per factor. Correlated factors are screened using human training participants only.",
+    "Missing-data bounds are possible scores, not confidence intervals. Missing input never means bot.",
+    "Small samples, repeated people and agent controller latency limit generalization.",
+    "Evaluation sample minimums are not enforced. Evaluation results are descriptive.",
+    "Unobserved return times after target jumps are missing, never imputed as 5000 ms. Text measures insertion events, not physical key presses.",
+    "Shape compares displayed polylines, including segments rendered across timing gaps. It does not reconstruct unobserved physical motion. Speed still excludes gaps over 200 ms.",
+    "Different surface sizes are pooled. Device and participant effects cannot be separated."
+  ],
+  "factors": {
+    "shapeDistance": {
+      "family": "repetition",
+      "label": "Shape difference",
+      "unit": "drawing-size units",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "medianPauseMs": {
+      "family": "rhythm",
+      "label": "Median between-stroke pause",
+      "unit": "ms",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "medianTurnAngleRad": {
+      "family": "construction",
+      "label": "Typical turn angle",
+      "unit": "radians",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "medianStraightness": {
+      "family": "construction",
+      "label": "Stroke straightness",
+      "unit": "ratio",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "directionEntropy": {
+      "family": "construction",
+      "label": "Direction entropy",
+      "unit": "normalized entropy",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "drawSpeedCV": {
+      "family": "rhythm",
+      "label": "Drawing speed variation",
+      "unit": "CV",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "treeSpeedChange": {
+      "family": "rhythm",
+      "label": "Change in drawing speed",
+      "unit": "ratio",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "initialDelayMs": {
+      "family": "rhythm",
+      "label": "Delay before drawing",
+      "unit": "ms",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "trackingError": {
+      "family": "tracking",
+      "label": "Pointer-to-target distance",
+      "unit": "surface diagonals",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "jumpReacquireMs": {
+      "family": "tracking",
+      "label": "Observed return after target jumps",
+      "unit": "ms",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "textKeyIntervalMs": {
+      "family": "text",
+      "label": "Single-character insertion interval",
+      "unit": "ms",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    }
+  },
+  "correlations": [
+    {
+      "left": "shapeDistance",
+      "right": "medianPauseMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "medianTurnAngleRad",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "medianStraightness",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "directionEntropy",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "drawSpeedCV",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "treeSpeedChange",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "initialDelayMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "medianTurnAngleRad",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "medianStraightness",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "directionEntropy",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "drawSpeedCV",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "treeSpeedChange",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "initialDelayMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "medianStraightness",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "directionEntropy",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "drawSpeedCV",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "treeSpeedChange",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "initialDelayMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianStraightness",
+      "right": "directionEntropy",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianStraightness",
+      "right": "drawSpeedCV",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianStraightness",
+      "right": "treeSpeedChange",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianStraightness",
+      "right": "initialDelayMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianStraightness",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianStraightness",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "medianStraightness",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "directionEntropy",
+      "right": "drawSpeedCV",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "directionEntropy",
+      "right": "treeSpeedChange",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "directionEntropy",
+      "right": "initialDelayMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "directionEntropy",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "directionEntropy",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "directionEntropy",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "treeSpeedChange",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "initialDelayMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "treeSpeedChange",
+      "right": "initialDelayMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "treeSpeedChange",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "treeSpeedChange",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "treeSpeedChange",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "initialDelayMs",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "initialDelayMs",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "initialDelayMs",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "trackingError",
+      "right": "jumpReacquireMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "trackingError",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "jumpReacquireMs",
+      "right": "textKeyIntervalMs",
+      "rho": null,
+      "people": 4
+    }
+  ],
+  "phases": {
+    "baseline": {
+      "shapeDistance": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "medianPauseMs": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "medianTurnAngleRad": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "medianStraightness": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "directionEntropy": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "drawSpeedCV": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "treeSpeedChange": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "initialDelayMs": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "trackingError": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "jumpReacquireMs": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "textKeyIntervalMs": {
+        "weight": 0.09090909090909091,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      }
+    },
+    "adapted": {
+      "shapeDistance": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "medianPauseMs": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "medianTurnAngleRad": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "medianStraightness": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "directionEntropy": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "drawSpeedCV": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "treeSpeedChange": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "initialDelayMs": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "trackingError": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "jumpReacquireMs": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "textKeyIntervalMs": {
+        "weight": 0.045454545454545456,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      }
+    }
+  },
+  "records": [
+    {
+      "sessionId": "synthetic-r1",
+      "group": "h1",
+      "label": "human",
+      "split": "reference",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.0,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 0.0,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 0.0,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 0.0,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 0.0,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 0.0,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 0.0,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 0.0,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.0,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 0.0,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 0.0,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-r2",
+      "group": "h2",
+      "label": "human",
+      "split": "reference",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 1.0,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 1.0,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 1.0,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 1.0,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 1.0,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 1.0,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 1.0,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 1.0,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 1.0,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 1.0,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 1.0,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-w1",
+      "group": "h3",
+      "label": "human",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 0.5,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 0.5,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 0.5,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 0.5,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-w2",
+      "group": "h4",
+      "label": "human",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 0.5,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 0.5,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 0.5,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 0.5,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-n1",
+      "group": "normal",
+      "label": "agentNormal",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 2.0,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 2.0,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 2.0,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 2.0,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 2.0,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 2.0,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 2.0,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 2.0,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 2.0,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 2.0,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 2.0,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-n2",
+      "group": "normal",
+      "label": "agentNormal",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 2.0,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 2.0,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 2.0,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 2.0,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 2.0,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 2.0,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 2.0,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 2.0,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 2.0,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 2.0,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 2.0,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-i1",
+      "group": "informed",
+      "label": "agentInformed",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 0.5,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 0.5,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 0.5,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 0.5,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-i2",
+      "group": "informed",
+      "label": "agentInformed",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 0.5,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 0.5,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 0.5,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 0.5,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-e1",
+      "group": "h5",
+      "label": "human",
+      "split": "evaluation",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianPauseMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianTurnAngleRad": {
+          "value": 0.5,
+          "reason": null
+        },
+        "medianStraightness": {
+          "value": 0.5,
+          "reason": null
+        },
+        "directionEntropy": {
+          "value": 0.5,
+          "reason": null
+        },
+        "drawSpeedCV": {
+          "value": 0.5,
+          "reason": null
+        },
+        "treeSpeedChange": {
+          "value": 0.5,
+          "reason": null
+        },
+        "initialDelayMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        },
+        "jumpReacquireMs": {
+          "value": 0.5,
+          "reason": null
+        },
+        "textKeyIntervalMs": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    }
+  ],
+  "evaluation": [
+    {
+      "sessionId": "synthetic-e1",
+      "results": {
+        "baseline": {
+          "index": 0.0,
+          "lowerBound": 0.0,
+          "upperBound": 0.0,
+          "coverage": 1.0,
+          "message": "Exploratory index. Not a probability or a human/AI verdict.",
+          "flags": {
+            "shapeDistance": false,
+            "medianPauseMs": false,
+            "medianTurnAngleRad": false,
+            "medianStraightness": false,
+            "directionEntropy": false,
+            "drawSpeedCV": false,
+            "treeSpeedChange": false,
+            "initialDelayMs": false,
+            "trackingError": false,
+            "jumpReacquireMs": false,
+            "textKeyIntervalMs": false
+          },
+          "contributions": {
+            "shapeDistance": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "medianPauseMs": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "medianTurnAngleRad": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "medianStraightness": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "directionEntropy": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "drawSpeedCV": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "treeSpeedChange": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "initialDelayMs": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "trackingError": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "jumpReacquireMs": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "textKeyIntervalMs": {
+              "score": 0.0,
+              "weight": 0.09090909090909091,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            }
+          }
+        },
+        "adapted": {
+          "index": 0.0,
+          "lowerBound": 0.0,
+          "upperBound": 0.0,
+          "coverage": 1.0,
+          "message": "Exploratory index. Not a probability or a human/AI verdict.",
+          "flags": {
+            "shapeDistance": false,
+            "medianPauseMs": false,
+            "medianTurnAngleRad": false,
+            "medianStraightness": false,
+            "directionEntropy": false,
+            "drawSpeedCV": false,
+            "treeSpeedChange": false,
+            "initialDelayMs": false,
+            "trackingError": false,
+            "jumpReacquireMs": false,
+            "textKeyIntervalMs": false
+          },
+          "contributions": {
+            "shapeDistance": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "medianPauseMs": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "medianTurnAngleRad": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "medianStraightness": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "directionEntropy": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "drawSpeedCV": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "treeSpeedChange": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "initialDelayMs": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "trackingError": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "jumpReacquireMs": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "textKeyIntervalMs": {
+              "score": 0.0,
+              "weight": 0.045454545454545456,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

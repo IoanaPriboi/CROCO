@@ -1,11 +1,14 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import fixture from '../../../contracts/examples/behavioral-index-v2.synthetic.json';
+import fixture from '../../../contracts/examples/behavioral-index-v3.synthetic.json';
 import { BehavioralLab } from './BehavioralLab';
-import { createBehavioralReport } from '../api/client';
+import { createBehavioralReport, parseBehavioralReport } from '../api/client';
 
 afterEach(() => vi.unstubAllGlobals());
 const ids = fixture.records.map(record => record.sessionId);
+it('explains that archived v2 reports must be recalculated, never silently reinterpreted', () => {
+  expect(() => parseBehavioralReport({ ...fixture, analysisVersion: 'behavioral-index-v2' })).toThrow(/archived v2 report/i);
+});
 it('requests explicit pooling and explains contributions from Python', async () => {
   const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify(fixture)));
   vi.stubGlobal('fetch', fetcher);

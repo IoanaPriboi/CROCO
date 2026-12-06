@@ -1,0 +1,968 @@
+{
+  "$defs": {
+    "BehavioralEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "title": "Sessionid",
+          "type": "string"
+        },
+        "results": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BehavioralScore"
+          },
+          "maxProperties": 2,
+          "minProperties": 2,
+          "propertyNames": {
+            "enum": [
+              "baseline",
+              "adapted"
+            ]
+          },
+          "title": "Results",
+          "type": "object"
+        }
+      },
+      "required": [
+        "sessionId",
+        "results"
+      ],
+      "title": "BehavioralEvaluation",
+      "type": "object"
+    },
+    "BehavioralRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "sessionId": {
+          "title": "Sessionid",
+          "type": "string"
+        },
+        "group": {
+          "title": "Group",
+          "type": "string"
+        },
+        "label": {
+          "enum": [
+            "human",
+            "agentNormal",
+            "agentInformed"
+          ],
+          "title": "Label",
+          "type": "string"
+        },
+        "split": {
+          "enum": [
+            "reference",
+            "weighting",
+            "evaluation"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "protocolId": {
+          "enum": [
+            "draw-v1",
+            "mvp-v1",
+            "full-v1",
+            "full-v2",
+            "full-v3",
+            "full-gaze-v1"
+          ],
+          "title": "Protocolid",
+          "type": "string"
+        },
+        "inputMode": {
+          "enum": [
+            "mouse",
+            "touch",
+            "pen",
+            "keyboard",
+            "mixed"
+          ],
+          "title": "Inputmode",
+          "type": "string"
+        },
+        "surface": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Surface"
+        },
+        "features": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FeatureValue"
+          },
+          "maxProperties": 11,
+          "minProperties": 11,
+          "propertyNames": {
+            "enum": [
+              "shapeDistance",
+              "medianPauseMs",
+              "medianTurnAngleRad",
+              "medianStraightness",
+              "directionEntropy",
+              "drawSpeedCV",
+              "treeSpeedChange",
+              "initialDelayMs",
+              "trackingError",
+              "jumpReacquireMs",
+              "textKeyIntervalMs"
+            ]
+          },
+          "title": "Features",
+          "type": "object"
+        },
+        "exclusionReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exclusionreason"
+        }
+      },
+      "required": [
+        "sessionId",
+        "group",
+        "label",
+        "split",
+        "protocolId",
+        "inputMode",
+        "surface",
+        "features",
+        "exclusionReason"
+      ],
+      "title": "BehavioralRecord",
+      "type": "object"
+    },
+    "BehavioralScore": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Index"
+        },
+        "lowerBound": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lowerbound"
+        },
+        "upperBound": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upperbound"
+        },
+        "coverage": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coverage"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "flags": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxProperties": 11,
+          "minProperties": 11,
+          "propertyNames": {
+            "enum": [
+              "shapeDistance",
+              "medianPauseMs",
+              "medianTurnAngleRad",
+              "medianStraightness",
+              "directionEntropy",
+              "drawSpeedCV",
+              "treeSpeedChange",
+              "initialDelayMs",
+              "trackingError",
+              "jumpReacquireMs",
+              "textKeyIntervalMs"
+            ]
+          },
+          "title": "Flags",
+          "type": "object"
+        },
+        "contributions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/FactorContribution"
+          },
+          "maxProperties": 11,
+          "minProperties": 11,
+          "propertyNames": {
+            "enum": [
+              "shapeDistance",
+              "medianPauseMs",
+              "medianTurnAngleRad",
+              "medianStraightness",
+              "directionEntropy",
+              "drawSpeedCV",
+              "treeSpeedChange",
+              "initialDelayMs",
+              "trackingError",
+              "jumpReacquireMs",
+              "textKeyIntervalMs"
+            ]
+          },
+          "title": "Contributions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "index",
+        "lowerBound",
+        "upperBound",
+        "coverage",
+        "message",
+        "flags",
+        "contributions"
+      ],
+      "title": "BehavioralScore",
+      "type": "object"
+    },
+    "FactorCalibration": {
+      "additionalProperties": false,
+      "properties": {
+        "weight": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weight"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "humanMean": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Humanmean"
+        },
+        "normalMean": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Normalmean"
+        },
+        "informedMean": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Informedmean"
+        },
+        "humanPeople": {
+          "minimum": 0,
+          "title": "Humanpeople",
+          "type": "integer"
+        },
+        "humanSessions": {
+          "minimum": 0,
+          "title": "Humansessions",
+          "type": "integer"
+        },
+        "normalRuns": {
+          "minimum": 0,
+          "title": "Normalruns",
+          "type": "integer"
+        },
+        "informedRuns": {
+          "minimum": 0,
+          "title": "Informedruns",
+          "type": "integer"
+        },
+        "excludedIds": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Excludedids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "weight",
+        "reason",
+        "humanMean",
+        "normalMean",
+        "informedMean",
+        "humanPeople",
+        "humanSessions",
+        "normalRuns",
+        "informedRuns",
+        "excludedIds"
+      ],
+      "title": "FactorCalibration",
+      "type": "object"
+    },
+    "FactorContribution": {
+      "additionalProperties": false,
+      "properties": {
+        "score": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Weight"
+        },
+        "contribution": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Contribution"
+        },
+        "lowerBound": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lowerbound"
+        },
+        "upperBound": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": 0,
+              "le": 0.09090909090909091
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upperbound"
+        },
+        "missing": {
+          "items": {
+            "enum": [
+              "shapeDistance",
+              "medianPauseMs",
+              "medianTurnAngleRad",
+              "medianStraightness",
+              "directionEntropy",
+              "drawSpeedCV",
+              "treeSpeedChange",
+              "initialDelayMs",
+              "trackingError",
+              "jumpReacquireMs",
+              "textKeyIntervalMs"
+            ],
+            "type": "string"
+          },
+          "title": "Missing",
+          "type": "array"
+        }
+      },
+      "required": [
+        "score",
+        "weight",
+        "contribution",
+        "lowerBound",
+        "upperBound",
+        "missing"
+      ],
+      "title": "FactorContribution",
+      "type": "object"
+    },
+    "FactorCorrelation": {
+      "additionalProperties": false,
+      "properties": {
+        "left": {
+          "enum": [
+            "shapeDistance",
+            "medianPauseMs",
+            "medianTurnAngleRad",
+            "medianStraightness",
+            "directionEntropy",
+            "drawSpeedCV",
+            "treeSpeedChange",
+            "initialDelayMs",
+            "trackingError",
+            "jumpReacquireMs",
+            "textKeyIntervalMs"
+          ],
+          "title": "Left",
+          "type": "string"
+        },
+        "right": {
+          "enum": [
+            "shapeDistance",
+            "medianPauseMs",
+            "medianTurnAngleRad",
+            "medianStraightness",
+            "directionEntropy",
+            "drawSpeedCV",
+            "treeSpeedChange",
+            "initialDelayMs",
+            "trackingError",
+            "jumpReacquireMs",
+            "textKeyIntervalMs"
+          ],
+          "title": "Right",
+          "type": "string"
+        },
+        "rho": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "ge": -1,
+              "le": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rho"
+        },
+        "people": {
+          "minimum": 0,
+          "title": "People",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "left",
+        "right",
+        "rho",
+        "people"
+      ],
+      "title": "FactorCorrelation",
+      "type": "object"
+    },
+    "FactorRule": {
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "enum": [
+            "rhythm",
+            "construction",
+            "repetition",
+            "tracking",
+            "text"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "lower": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Upper"
+        },
+        "referencePeople": {
+          "minimum": 0,
+          "title": "Referencepeople",
+          "type": "integer"
+        },
+        "referenceSessions": {
+          "minimum": 0,
+          "title": "Referencesessions",
+          "type": "integer"
+        },
+        "retained": {
+          "title": "Retained",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        },
+        "redundantWith": {
+          "anyOf": [
+            {
+              "enum": [
+                "shapeDistance",
+                "medianPauseMs",
+                "medianTurnAngleRad",
+                "medianStraightness",
+                "directionEntropy",
+                "drawSpeedCV",
+                "treeSpeedChange",
+                "initialDelayMs",
+                "trackingError",
+                "jumpReacquireMs",
+                "textKeyIntervalMs"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Redundantwith"
+        }
+      },
+      "required": [
+        "family",
+        "label",
+        "unit",
+        "lower",
+        "upper",
+        "referencePeople",
+        "referenceSessions",
+        "retained",
+        "reason",
+        "redundantWith"
+      ],
+      "title": "FactorRule",
+      "type": "object"
+    },
+    "FeatureValue": {
+      "additionalProperties": false,
+      "description": "Either value is a finite number and reason is None, or value is None and reason explains why.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "value",
+        "reason"
+      ],
+      "title": "FeatureValue",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "analysisVersion": {
+      "const": "behavioral-index-v3",
+      "default": "behavioral-index-v3",
+      "title": "Analysisversion",
+      "type": "string"
+    },
+    "exploratory": {
+      "const": true,
+      "default": true,
+      "title": "Exploratory",
+      "type": "boolean"
+    },
+    "configVersion": {
+      "title": "Configversion",
+      "type": "string"
+    },
+    "poolSurfaces": {
+      "title": "Poolsurfaces",
+      "type": "boolean"
+    },
+    "protocolId": {
+      "anyOf": [
+        {
+          "enum": [
+            "draw-v1",
+            "mvp-v1",
+            "full-v1",
+            "full-v2",
+            "full-v3",
+            "full-gaze-v1"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Protocolid"
+    },
+    "inputMode": {
+      "anyOf": [
+        {
+          "enum": [
+            "mouse",
+            "touch",
+            "pen",
+            "keyboard",
+            "mixed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Inputmode"
+    },
+    "surfaces": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Surfaces",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Notes",
+      "type": "array"
+    },
+    "factors": {
+      "additionalProperties": {
+        "$ref": "#/$defs/FactorRule"
+      },
+      "maxProperties": 11,
+      "minProperties": 11,
+      "propertyNames": {
+        "enum": [
+          "shapeDistance",
+          "medianPauseMs",
+          "medianTurnAngleRad",
+          "medianStraightness",
+          "directionEntropy",
+          "drawSpeedCV",
+          "treeSpeedChange",
+          "initialDelayMs",
+          "trackingError",
+          "jumpReacquireMs",
+          "textKeyIntervalMs"
+        ]
+      },
+      "title": "Factors",
+      "type": "object"
+    },
+    "correlations": {
+      "items": {
+        "$ref": "#/$defs/FactorCorrelation"
+      },
+      "title": "Correlations",
+      "type": "array"
+    },
+    "phases": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/FactorCalibration"
+        },
+        "maxProperties": 11,
+        "minProperties": 11,
+        "propertyNames": {
+          "enum": [
+            "shapeDistance",
+            "medianPauseMs",
+            "medianTurnAngleRad",
+            "medianStraightness",
+            "directionEntropy",
+            "drawSpeedCV",
+            "treeSpeedChange",
+            "initialDelayMs",
+            "trackingError",
+            "jumpReacquireMs",
+            "textKeyIntervalMs"
+          ]
+        },
+        "type": "object"
+      },
+      "maxProperties": 2,
+      "minProperties": 2,
+      "propertyNames": {
+        "enum": [
+          "baseline",
+          "adapted"
+        ]
+      },
+      "title": "Phases",
+      "type": "object"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/BehavioralRecord"
+      },
+      "title": "Records",
+      "type": "array"
+    },
+    "evaluation": {
+      "items": {
+        "$ref": "#/$defs/BehavioralEvaluation"
+      },
+      "title": "Evaluation",
+      "type": "array"
+    }
+  },
+  "required": [
+    "configVersion",
+    "poolSurfaces",
+    "protocolId",
+    "inputMode",
+    "surfaces",
+    "notes",
+    "factors",
+    "correlations",
+    "phases",
+    "records",
+    "evaluation"
+  ],
+  "title": "BehavioralReport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}
