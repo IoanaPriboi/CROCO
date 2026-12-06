@@ -1,0 +1,15 @@
+{
+  "version": "demo-threshold-v1",
+  "exploratory": true,
+  "configVersion": "behavioral-v3-8437aea9bf9f233f",
+  "phase": "adapted",
+  "method": "midpoint-of-weighting-bound-gap",
+  "threshold": 0.3590909090909091,
+  "humanUpperMax": 0.2863636363636364,
+  "agentLowerMin": 0.4318181818181818,
+  "humanPeople": 5,
+  "humanSessions": 10,
+  "normalRuns": 2,
+  "informedRuns": 2,
+  "note": "Exploratory demo threshold fitted on weighting data already used for weights. Not independent validation or proof of human/AI identity."
+}

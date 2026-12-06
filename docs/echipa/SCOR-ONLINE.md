@@ -4,7 +4,10 @@ Publicat pe 6 decembrie 2026. Interfață: https://croco-aingels.netlify.app/.
 Backend: https://croco-6vo2.onrender.com. Health: /api/health.
 Pagina / a backendului răspunde intenționat 404; nu găzduiește interfața.
 Netlify folosește acum build:public, nu build:collection.
-Deploy Netlify: 6b14ff0f4bc8c04da54154a3, cod sursă fde1c1a.
+Deploy inițial Netlify: 6b14ff0f4bc8c04da54154a3, cod sursă fde1c1a.
+
+Actualizarea rezultatului folosește un [prag demonstrativ exploratoriu](PRAG-DEMO.md)
+în loc de regula roșu pentru orice scor pozitiv. Formula și contractul API rămân.
 
 Verificări locale: 256 teste backend și 206 teste frontend trecute, TypeScript,
 buildurile local/collection/public. În Chrome, buildul public a afișat răspunsul

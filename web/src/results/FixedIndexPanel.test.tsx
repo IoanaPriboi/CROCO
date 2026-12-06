@@ -5,10 +5,11 @@ import sessionFixture from '../../../contracts/examples/session-complete.synthet
 import type { Session } from '../contracts';
 import { FixedIndexPanel } from './FixedIndexPanel';
 import { analyzeFixedIndex } from '../api/client';
+import threshold from './demo-threshold.json';
 
 const session = sessionFixture as Session;
 const result = () => ({ analysisVersion: 'behavioral-index-v3', sessionId: session.id,
-  configVersion: fixture.configVersion, phase: 'adapted', pooledSurfaces: true,
+  configVersion: threshold.configVersion, phase: 'adapted', pooledSurfaces: true,
   maximumIndex: .5, score: structuredClone(fixture.evaluation[0].results.adapted) });
 const response = (data: unknown) => new Response(JSON.stringify(data));
 afterEach(() => vi.unstubAllGlobals());
@@ -17,7 +18,7 @@ it('explains a zero score in green and keeps technical details collapsed', async
   const fetcher = vi.fn().mockResolvedValue(response(result()));
   vi.stubGlobal('fetch', fetcher);
   render(<FixedIndexPanel session={session} />);
-  expect(await screen.findByText('Within the human reference range')).toBeVisible();
+  expect(await screen.findByText('Within the demo human range')).toBeVisible();
   expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--within');
   expect(screen.getByText('Experimental index: 0.000')).not.toBeVisible();
   fireEvent.click(screen.getByText('About this score'));
@@ -26,11 +27,11 @@ it('explains a zero score in green and keeps technical details collapsed', async
   expect(fetcher).toHaveBeenCalledTimes(1);
 });
 
-it('marks a positive score as differences, never as an AI verdict, even when rounded to zero', async () => {
-  const data = result(); data.score.index = .00001;
+it('marks a score strictly above the threshold as higher, never as an AI verdict', async () => {
+  const data = result(); data.score.index = threshold.threshold + .00001;
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
   render(<FixedIndexPanel session={session} />);
-  expect(await screen.findByText('Differences from the human reference detected')).toBeVisible();
+  expect(await screen.findByText('Above the demo human range')).toBeVisible();
   expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--different');
   expect(screen.getByText(/People can show these differences too/)).toBeVisible();
 });
@@ -43,17 +44,38 @@ it('keeps a configuration with no active weight neutral rather than showing a gr
   expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--neutral');
 });
 
-it('shows missing-data bounds rather than a zero score', async () => {
+it('shows green and visible bounds when the entire partial range is below the threshold', async () => {
   const data = result(); data.score.index = null as never;
-  data.score.lowerBound = .1; data.score.upperBound = .2;
+  data.score.lowerBound = .036; data.score.upperBound = .186; data.score.coverage = .718;
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
   render(<FixedIndexPanel session={session} />);
-  expect(await screen.findByText('Not enough data for a complete result')).toBeVisible();
+  expect(await screen.findByText('Within the demo human range')).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--within');
+  expect(screen.getByText('Partial comparison')).toBeVisible();
+  expect(screen.getByText('Possible index: 0.036 to 0.186')).toBeVisible();
+  expect(screen.getByText(/71.8% of the active indicator weight/)).toBeVisible();
+  expect(screen.queryByText(/Experimental index:/)).toBeNull();
+});
+
+it('keeps an interval that crosses the threshold inconclusive', async () => {
+  const data = result(); data.score.index = null as never;
+  data.score.lowerBound = .1; data.score.upperBound = .4; data.score.coverage = .7;
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
+  render(<FixedIndexPanel session={session} />);
+  expect(await screen.findByText('Result overlaps the demo threshold')).toBeVisible();
   expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--neutral');
-  expect(screen.getByText('Incomplete score. Possible range: 0.100 to 0.200.')).not.toBeVisible();
-  fireEvent.click(screen.getByText('About this score'));
-  expect(screen.getByText('Incomplete score. Possible range: 0.100 to 0.200.')).toBeVisible();
-  expect(screen.queryByText('0.000')).toBeNull();
+  expect(screen.getByText('Partial comparison')).toBeVisible();
+  expect(screen.getByText('Possible index: 0.100 to 0.400')).toBeVisible();
+});
+
+it('never claims a match when no active indicators are available', async () => {
+  const data = result(); data.score.index = null as never;
+  data.score.lowerBound = 0; data.score.upperBound = .5; data.score.coverage = 0;
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
+  render(<FixedIndexPanel session={session} />);
+  expect(await screen.findByText('Session recorded. Comparison unavailable.')).toBeVisible();
+  expect(screen.queryByText('Within the demo human range')).toBeNull();
+  expect(screen.queryByText('Partial comparison')).toBeNull();
 });
 
 it('offers retry on offline errors and rejects mismatched session responses', async () => {
@@ -75,5 +97,31 @@ it('does not display an old session score after switching sessions', async () =>
   view.rerender(<FixedIndexPanel session={newer} />);
   await screen.findByText('Configuration: new-config');
   await act(async () => { resolve(response(result())); });
-  expect(screen.queryByText(`Configuration: ${fixture.configVersion}`)).toBeNull();
+  expect(screen.queryByText(`Configuration: ${threshold.configVersion}`)).toBeNull();
+});
+
+it.each([0.1, threshold.threshold])('includes a complete score %s at or below the threshold', async index => {
+  const data = result(); data.score.index = index;
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
+  render(<FixedIndexPanel session={session} />);
+  expect(await screen.findByText('Within the demo human range')).toBeVisible();
+});
+
+it('shows red for an entirely above-threshold partial interval', async () => {
+  const data = result(); data.score.index = null as never;
+  data.score.lowerBound = .4; data.score.upperBound = .5; data.score.coverage = .8;
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
+  render(<FixedIndexPanel session={session} />);
+  expect(await screen.findByText('Above the demo human range')).toBeVisible();
+  expect(screen.getByText('Partial comparison')).toBeVisible();
+});
+
+it('does not apply the frozen threshold to another scoring configuration', async () => {
+  const data = result(); data.configVersion = 'another-config';
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
+  render(<FixedIndexPanel session={session} />);
+  expect(await screen.findByText('Score calculated. Demo comparison unavailable.')).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--neutral');
+  fireEvent.click(screen.getByText('About this score'));
+  expect(screen.getByText('Experimental index: 0.000')).toBeVisible();
 });

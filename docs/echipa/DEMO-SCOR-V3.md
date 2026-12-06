@@ -11,14 +11,15 @@ recalibrare, etichetare sau salvare automată. Nu cere token Lab. Raportul surs�
 baza SQLite nu sunt modificate. Pentru această copie, configVersion este
 behavioral-v3-8437aea9bf9f233f, iar maximul configurat este aproximativ 0.532.
 
-Panoul afișează mai întâi comparația în cuvinte. Pentru scor exact zero și
-pondere activă disponibilă: bifă verde și Within the human reference range.
-Pentru scor pozitiv: X roșu și Differences from the human reference detected,
-cu precizarea vizibilă că și oamenii pot avea aceste diferențe. Acesta nu este
-un prag de clasificare human/AI. Folosim valoarea exactă, nu scorul rotunjit.
-Datele incomplete sau configurația fără pondere activă rămân neutre.
-Scorul cu trei zecimale și intervalul pentru măsurători active lipsă rămân la
-About this score, închis inițial. Incompatibilitatea protocolului/inputului, sesiunea
+Panoul folosește un prag exploratoriu fix de 0.3590909090909091, calculat numai
+din setul de ponderare. [Metoda, limitele și predarea](PRAG-DEMO.md).
+Verde: scorul sau întregul interval este cel mult pragul. Roșu: scorul sau
+întregul interval este strict peste prag. Dacă intervalul traversează pragul,
+rezultatul este neconcludent. Comparația nu este un verdict human/AI.
+Folosim valorile exacte, nu scorurile rotunjite. Un rezultat parțial poate fi
+verde/roșu doar dacă lipsa indicatorilor nu poate schimba partea pragului.
+Scorul complet rămâne la About this score, închis inițial; intervalul parțial
+și acoperirea sunt vizibile. Incompatibilitatea protocolului/inputului, sesiunea
 incompletă sau configurația indisponibilă nu devin zero sau verdict AI. Un scor
 zero nu dovedește umanitatea. Ponderea și formulele sunt cele publicate în v3.
 
