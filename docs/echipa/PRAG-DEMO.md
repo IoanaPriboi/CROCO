@@ -3,6 +3,10 @@
 Rol A, integrare autorizată de Ioana. Actualizare din 6 decembrie 2026.
 Înlocuiește regula vizuală anterioară care afișa roșu pentru orice scor pozitiv.
 Probele, indicatorii, ponderile, API-ul și configurația v3 nu sunt schimbate.
+Mesajele principale sunt Human-like behavior, Automation-like behavior și
+Inconclusive result, cu Experimental classification vizibil. Explicațiile,
+acoperirea și intervalele se deschid prin About this score. Aceste etichete
+descriu comparația experimentală, nu o identitate verificată.
 
 ## Metodă fixată înainte de verificarea evaluării
 

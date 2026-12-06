@@ -24,11 +24,8 @@ export function FixedIndexPanel({ session, refreshKey = 0 }: { session: Session;
   const state = configured && lower !== null && upper !== null
     ? upper <= demoThreshold.threshold ? 'within' : lower > demoThreshold.threshold ? 'different' : 'neutral'
     : 'neutral';
-  const headline = state === 'within' ? 'Within the demo human range'
-    : state === 'different' ? 'Above the demo human range'
-    : (comparable || partial) && !configured ? 'Score calculated. Demo comparison unavailable.'
-    : partial ? 'Result overlaps the demo threshold'
-    : result?.maximumIndex === 0 ? 'Result unavailable' : 'Session recorded. Comparison unavailable.';
+  const headline = state === 'within' ? 'Human-like behavior'
+    : state === 'different' ? 'Automation-like behavior' : 'Inconclusive result';
   return <section className={`fixed-index-panel fixed-index-panel--${state}`} aria-label="Session result">
     <p className="screen-caption">Your result</p>
     {!result && !error && <p role="status">Checking your session...</p>}
@@ -41,17 +38,18 @@ export function FixedIndexPanel({ session, refreshKey = 0 }: { session: Session;
         </svg>
         <h2>{headline}</h2>
       </div>
-      <p>{state === 'within' ? 'Your result falls below the exploratory demo threshold. This does not confirm that someone is human.'
+      <p>Experimental classification</p>
+      <details><summary>About this score</summary>
+        <p>{state === 'within' ? 'Your result is at or below the exploratory demo threshold. This does not confirm that someone is human.'
         : state === 'different' ? 'Your result exceeds the exploratory demo threshold. People can show these differences too; this does not mean AI.'
         : (comparable || partial) && !configured ? 'No matching demo threshold is available for this scoring configuration. Your score is shown in the details.'
         : partial ? 'The available data cannot place your result on either side of the threshold. This is inconclusive, not a failed test.'
         : 'We cannot make a complete comparison for this session. You can still view your drawings and export your data.'}</p>
-      {partial && <div>
-        <p><strong>Partial comparison</strong></p>
-        <p>Possible index: {result.score.lowerBound!.toFixed(3)} to {result.score.upperBound!.toFixed(3)}</p>
-        <p>This comparison uses {(100 * result.score.coverage!).toFixed(1)}% of the active indicator weight. Completing every trial does not guarantee that every indicator can be measured.</p>
-      </div>}
-      <details><summary>About this score</summary>
+        {partial && <div>
+          <p><strong>Partial comparison</strong></p>
+          <p>Possible index: {result.score.lowerBound!.toFixed(3)} to {result.score.upperBound!.toFixed(3)}</p>
+          <p>This comparison uses {(100 * result.score.coverage!).toFixed(1)}% of the active indicator weight. Completing every trial does not guarantee that every indicator can be measured.</p>
+        </div>}
         {configured && <p>Exploratory demo threshold: {demoThreshold.threshold.toFixed(4)}. Fitted on {demoThreshold.humanPeople} people ({demoThreshold.humanSessions} human sessions) and {demoThreshold.normalRuns + demoThreshold.informedRuns} agent runs in the weighting set. The same set was used for weights. This is not independent validation.</p>}
         {result.score.index !== null ? <p>Experimental index: {result.score.index.toFixed(3)}</p>
           : <p>{result.score.lowerBound !== null && result.score.upperBound !== null

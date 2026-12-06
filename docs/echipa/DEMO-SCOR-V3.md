@@ -18,8 +18,10 @@ Verde: scorul sau întregul interval este cel mult pragul. Roșu: scorul sau
 rezultatul este neconcludent. Comparația nu este un verdict human/AI.
 Folosim valorile exacte, nu scorurile rotunjite. Un rezultat parțial poate fi
 verde/roșu doar dacă lipsa indicatorilor nu poate schimba partea pragului.
-Scorul complet rămâne la About this score, închis inițial; intervalul parțial
-și acoperirea sunt vizibile. Incompatibilitatea protocolului/inputului, sesiunea
+Mesajele principale sunt Human-like behavior (verde), Automation-like behavior
+(roșu) și Inconclusive result (neutru), cu Experimental classification dedesubt.
+Scorul, intervalul parțial, acoperirea și explicațiile rămân la About this score,
+închis inițial. Incompatibilitatea protocolului/inputului, sesiunea
 incompletă sau configurația indisponibilă nu devin zero sau verdict AI. Un scor
 zero nu dovedește umanitatea. Ponderea și formulele sunt cele publicate în v3.
 

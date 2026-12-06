@@ -35,12 +35,14 @@ It does not recalibrate for each visitor. An exploratory demo threshold of
 
 | Display | Meaning |
 |---|---|
-| Green check | The score, or its entire possible interval, is at or below the demo threshold. |
-| Red X | The score, or its entire possible interval, is above the demo threshold. |
-| Neutral | The interval crosses the threshold, or a comparison is unavailable. |
+| Green check: Human-like behavior | The score, or its entire possible interval, is at or below the demo threshold. |
+| Red X: Automation-like behavior | The score, or its entire possible interval, is above the demo threshold. |
+| Neutral: Inconclusive result | The interval crosses the threshold, or a comparison is unavailable. |
 
 Completing the challenges does not guarantee every indicator can be measured.
-Partial results retain their possible interval and coverage; missing data is
+The main panel says **Experimental classification**. Explanations, limits and
+technical values are inside the initially collapsed **About this score**.
+Partial results retain their possible interval and coverage there; missing data is
 never replaced with a human or AI label. See **About this score** for details.
 This is not a probability, identity check or validated bot detector. The small
 sample, mixed screen sizes and tested agent/controller limitations restrict

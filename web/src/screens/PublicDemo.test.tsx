@@ -22,7 +22,7 @@ it('public mode explains transmission, hides operator tools and requests only th
   const file = new File([JSON.stringify(session)], 'synthetic.json', { type: 'application/json' });
   Object.defineProperty(file, 'text', { value: async () => JSON.stringify(session) });
   fireEvent.change(screen.getByLabelText('Import session file', { exact: true }), { target: { files: [file] } });
-  expect(await screen.findByText('Score calculated. Demo comparison unavailable.')).toBeVisible();
+  expect(await screen.findByText('Inconclusive result')).toBeVisible();
   expect(screen.getByRole('button', { name: 'Export session' })).toBeEnabled();
   expect(screen.queryByRole('button', { name: 'Save to server' })).toBeNull();
   expect(screen.queryByRole('button', { name: 'Analyze drawing process' })).toBeNull();
