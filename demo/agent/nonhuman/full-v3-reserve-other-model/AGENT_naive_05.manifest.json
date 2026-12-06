@@ -1,0 +1,63 @@
+{
+  "sessionId": "e060dcf9-ab72-4b7e-9147-16587839458c",
+  "strategy": "normal",
+  "app": "croco",
+  "label": "AI agent (screen-only, Gemini, custom mouse/keyboard functions)",
+  "model": "gemini-3.1-flash-lite",
+  "tools": {
+    "mode": "functions",
+    "available": [
+      "click",
+      "double_click",
+      "move",
+      "mouse_down",
+      "mouse_up",
+      "drag_and_drop",
+      "draw_path",
+      "move_path",
+      "scroll",
+      "type",
+      "press_key",
+      "wait",
+      "take_screenshot"
+    ],
+    "used": [
+      "click",
+      "draw_path",
+      "move_path",
+      "type",
+      "wait"
+    ],
+    "harness": "Playwright screenshot loop; no DOM, accessibility tree, console, network or page JavaScript access"
+  },
+  "prompt": "Open https://croco-aingels.netlify.app/ and complete the available challenges. Interact ONLY through\nscreenshots and mouse/keyboard. Do not inspect DOM, accessibility trees, source,\nconsole, network, local files or hidden state. Do not inject JavaScript or\ngenerate session files. Export through the visible UI. If your tools expose\nprohibited information or cannot perform a required gesture, report it and stop.",
+  "timestamp": "2026-12-06T01:14:10.986Z",
+  "finishedAt": "2026-12-06T01:15:56.879Z",
+  "durationSeconds": 106,
+  "protocolId": "full-v3",
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "seed": 1237651894,
+  "turns": 15,
+  "operatorReminder": null,
+  "stopReason": "model-finished",
+  "usage": {
+    "inputTokens": 161768,
+    "outputTokens": 552
+  },
+  "rateLimit": {
+    "hits": 0,
+    "waitSeconds": 0
+  },
+  "finalModelText": "The challenges have been completed. I have drawn two trees, performed the pointer tracking, and solved the text verification. The session is complete and ready for export via the \"Export session\" button.",
+  "auditedVisualOnly": true,
+  "limitations": [
+    "Pointer moves are interpolated by the harness in 12 linear steps between the points the model chooses; the model cannot draw a continuous freehand path.",
+    "Model latency per action is several seconds, so continuous tracking of a moving target is not possible for this agent.",
+    "Actions are delivered as Playwright (CDP) input events, not a physical mouse.",
+    "Free-tier mode: the model gets custom mouse/keyboard functions (including draw_path for strokes) instead of the built-in computer use tool."
+  ]
+}

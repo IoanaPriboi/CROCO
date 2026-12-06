@@ -1,0 +1,18 @@
+{"t":"2026-12-06T01:16:11.308Z","kind":"start","model":"gemini-3.1-flash-lite","variant":"informed","url":"https://croco-aingels.netlify.app/","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-06T01:16:13.734Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":633}}]}
+{"t":"2026-12-06T01:16:18.105Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":911}}]}
+{"t":"2026-12-06T01:16:23.222Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[494,532],[494,750],[450,750],[538,750],[494,650],[400,600],[494,650],[588,600]],"seconds":5}}]}
+{"t":"2026-12-06T01:16:33.569Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"wait","args":{"seconds":20}}]}
+{"t":"2026-12-06T01:16:58.551Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":911}}]}
+{"t":"2026-12-06T01:17:02.450Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":828}}]}
+{"t":"2026-12-06T01:17:07.971Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"move_path","args":{"points":[[626,603],[300,300],[700,700],[400,500],[626,603]],"seconds":20}}]}
+{"t":"2026-12-06T01:17:34.597Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":911}}]}
+{"t":"2026-12-06T01:17:38.590Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,550],[500,750],[450,750],[550,750],[500,650],[420,580],[500,650],[580,580]],"seconds":5}}]}
+{"t":"2026-12-06T01:17:48.111Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"wait","args":{"seconds":20}}]}
+{"t":"2026-12-06T01:18:12.791Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":911}}]}
+{"t":"2026-12-06T01:18:18.217Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"click","args":{"x":490,"y":482}}]}
+{"t":"2026-12-06T01:18:22.929Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"type","args":{"press_enter":true,"text":"RHBUq"}}]}
+{"t":"2026-12-06T01:18:27.946Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"wait","args":{"seconds":10}}]}
+{"t":"2026-12-06T01:18:42.998Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"click","args":{"x":288,"y":691}}]}
+{"t":"2026-12-06T01:18:43.622Z","kind":"download-saved","file":"AGENT_informed_05.json"}
+{"t":"2026-12-06T01:18:47.606Z","kind":"turn","turn":16,"texts":["The session has been completed by drawing two simple trees and successfully tracking the moving dot. The results have been exported via the \"Export session\" button, as instructed."],"calls":[]}

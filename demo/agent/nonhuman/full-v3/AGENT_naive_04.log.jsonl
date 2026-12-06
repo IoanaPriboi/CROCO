@@ -1,0 +1,19 @@
+{"t":"2026-12-06T01:02:53.140Z","kind":"start","model":"gemini-3.5-flash-lite","variant":"naive","url":"https://croco-aingels.netlify.app/","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-06T01:02:56.025Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":501,"y":633}}]}
+{"t":"2026-12-06T01:02:59.283Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":214,"y":910}}]}
+{"t":"2026-12-06T01:03:02.254Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,600],[500,500],[450,450],[550,450],[500,500]]}}]}
+{"t":"2026-12-06T01:03:25.883Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T01:03:58.776Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-06T01:04:02.036Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"click","args":{"x":214,"y":828}}]}
+{"t":"2026-12-06T01:04:28.698Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"move_path","args":{"points":[[334,692],[350,600],[400,500],[500,400],[600,450],[700,550],[650,650],[550,600],[450,500],[350,550],[334,692]],"seconds":10}}]}
+{"t":"2026-12-06T01:04:43.374Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"click","args":{"x":214,"y":910}}]}
+{"t":"2026-12-06T01:04:46.951Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,600],[500,500],[450,450],[550,450],[500,500]]}}]}
+{"t":"2026-12-06T01:05:27.742Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T01:06:05.033Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-06T01:06:35.844Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":481}}]}
+{"t":"2026-12-06T01:07:09.322Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"type","args":{"press_enter":true,"text":"J K A C N V"}}]}
+{"t":"2026-12-06T01:07:47.522Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T01:08:11.909Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":692}}]}
+{"t":"2026-12-06T01:08:12.763Z","kind":"download-saved","file":"AGENT_naive_04.json"}
+{"t":"2026-12-06T01:08:22.150Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T01:08:28.918Z","kind":"turn","turn":17,"texts":["I have successfully completed all the challenges in the Croco verification session (drawing the two trees, following the moving dot, and typing the text from the image challenge) and triggered the export of the session results."],"calls":[]}

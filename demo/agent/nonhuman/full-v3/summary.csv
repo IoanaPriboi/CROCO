@@ -2,6 +2,8 @@
 "AGENT_informed_01.json","ai-agent","informed","complete","full-v3","840x504","5211","0.80","gemini-3.5-flash-lite","22","not for the reference split"
 "AGENT_informed_02.json","ai-agent","informed","complete","full-v3","840x504","5015","0.83","gemini-3.5-flash-lite","23","not for the reference split"
 "AGENT_informed_03.json","ai-agent","informed","complete","full-v3","840x504","5316","0.84","gemini-3.5-flash-lite","19","not for the reference split"
+"AGENT_informed_04.json","ai-agent","informed","complete","full-v3","840x504","4716","0.80","gemini-3.5-flash-lite","23","not for the reference split"
 "AGENT_naive_01.json","ai-agent","normal","complete","full-v3","840x504","4925","0.61","gemini-3.5-flash-lite","23","not for the reference split"
 "AGENT_naive_02.json","ai-agent","normal","complete","full-v3","840x504","5137","0.82","gemini-3.5-flash-lite","18","not for the reference split"
 "AGENT_naive_03.json","ai-agent","normal","complete","full-v3","840x504","4651","0.79","gemini-3.5-flash-lite","23","not for the reference split"
+"AGENT_naive_04.json","ai-agent","normal","complete","full-v3","840x504","6129","0.00","gemini-3.5-flash-lite","17","tracking coverage under 0.5, expect insufficient-tracking-coverage; not for the reference split"

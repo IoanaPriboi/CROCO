@@ -43,6 +43,11 @@ The sessions above are `full-v2`. People were collected on `full-v3`, so the age
 - In these runs the agent drew each tree as one `draw_path` stroke.
 - Only the local JSON export was used. Nothing was saved to the collection server.
 
+### Reserve runs
+
+- `full-v3/AGENT_informed_04` and `AGENT_naive_04` use the same model. `naive_04` is complete but its tracking coverage is 0.00 (the pointer never stayed on the tracking area), so trackingError will be missing.
+- After that, `gemini-3.5-flash-lite` reached its free daily limit (500 requests). Two more reserves ran on a different model, `gemini-3.1-flash-lite`, in `full-v3-reserve-other-model/`: `AGENT_naive_05` (coverage 0.81) and `AGENT_informed_05` (coverage 0.73). Same app, window, surface and prompts; only the model differs, so use them only if a different model is acceptable for evaluation.
+
 ## CROCO Reflex (`reflex/`)
 
 Reflex is the experimental reaction-time playground outside the main app (signal at an unpredictable moment, 10 signals, miss after 2 s). It is not part of the calibrated protocol; these sessions are descriptive.

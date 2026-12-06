@@ -1,0 +1,25 @@
+{"t":"2026-12-06T01:08:35.650Z","kind":"start","model":"gemini-3.5-flash-lite","variant":"informed","url":"https://croco-aingels.netlify.app/","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-06T01:08:38.243Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":501,"y":631}}]}
+{"t":"2026-12-06T01:08:41.505Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,600],[500,500],[480,450],[520,450],[500,500],[470,420],[530,420],[500,500],[500,600]]}}]}
+{"t":"2026-12-06T01:08:47.136Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-06T01:08:50.822Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"drag_and_drop","args":{"end_x":500,"end_y":500,"start_x":500,"start_y":650}}]}
+{"t":"2026-12-06T01:08:54.508Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"drag_and_drop","args":{"end_x":450,"end_y":450,"start_x":500,"start_y":500}}]}
+{"t":"2026-12-06T01:08:58.301Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"drag_and_drop","args":{"end_x":550,"end_y":450,"start_x":500,"start_y":500}}]}
+{"t":"2026-12-06T01:09:02.347Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"wait","args":{"seconds":20}}]}
+{"t":"2026-12-06T01:09:26.839Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-06T01:09:30.244Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":828}}]}
+{"t":"2026-12-06T01:09:34.341Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"move_path","args":{"points":[[260,350],[300,380],[350,400],[400,350],[450,300],[500,350],[550,400],[600,450],[650,400],[700,350],[750,300],[700,350],[650,400],[600,450],[550,500],[500,450],[450,400],[400,350],[350,380],[300,350],[260,350],[300,400],[400,450],[500,400],[600,350],[700,400],[600,450],[500,500],[400,450],[300,400],[260,350]],"seconds":20}}]}
+{"t":"2026-12-06T01:09:59.223Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-06T01:10:02.609Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"drag_and_drop","args":{"end_x":500,"end_y":500,"start_x":500,"start_y":650}}]}
+{"t":"2026-12-06T01:10:07.060Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"drag_and_drop","args":{"end_x":450,"end_y":450,"start_x":500,"start_y":500}}]}
+{"t":"2026-12-06T01:10:16.325Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"drag_and_drop","args":{"end_x":550,"end_y":450,"start_x":500,"start_y":500}}]}
+{"t":"2026-12-06T01:10:20.535Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"wait","args":{"seconds":15}}]}
+{"t":"2026-12-06T01:10:40.289Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-06T01:10:44.790Z","kind":"turn","turn":17,"texts":[],"calls":[{"name":"click","args":{"x":450,"y":482}}]}
+{"t":"2026-12-06T01:10:48.495Z","kind":"turn","turn":18,"texts":[],"calls":[{"name":"type","args":{"press_enter":true,"text":"AXHBP"}}]}
+{"t":"2026-12-06T01:10:52.430Z","kind":"turn","turn":19,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T01:11:03.306Z","kind":"turn","turn":20,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T01:11:14.483Z","kind":"turn","turn":21,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":691}}]}
+{"t":"2026-12-06T01:11:15.266Z","kind":"download-saved","file":"AGENT_informed_04.json"}
+{"t":"2026-12-06T01:11:19.744Z","kind":"turn","turn":22,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T01:11:27.827Z","kind":"turn","turn":23,"texts":["I have successfully completed the session challenges on Croco AI-Engels:\n1. Completed Tree 1 drawing challenge.\n2. Completed the moving dot tracking challenge.\n3. Completed Tree 2 drawing challenge.\n4. Solved the CAPTCHA text verification.\n5. Exported the session successfully via the UI."],"calls":[]}

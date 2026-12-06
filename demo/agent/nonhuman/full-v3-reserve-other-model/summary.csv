@@ -1,0 +1,3 @@
+"file","kind","strategy","status","protocolId","surface","events","trackingCoverage","model","turns","notes"
+"AGENT_informed_05.json","ai-agent","informed","complete","full-v3","840x504","5165","0.73","gemini-3.1-flash-lite","16","not for the reference split"
+"AGENT_naive_05.json","ai-agent","normal","complete","full-v3","840x504","3536","0.81","gemini-3.1-flash-lite","15","not for the reference split"
