@@ -1,0 +1,21 @@
+{"t":"2026-12-05T23:30:17.953Z","kind":"start","model":"gemini-3-flash-preview","variant":"naive","url":"http://localhost:5173","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-05T23:30:22.716Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":622}}]}
+{"t":"2026-12-05T23:30:34.043Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":911}}]}
+{"t":"2026-12-05T23:30:39.088Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,800],[500,600]]}},{"name":"draw_path","args":{"points":[[500,600],[450,550],[450,500],[500,450],[550,450],[600,500],[600,550],[550,600],[500,600]]}}]}
+{"t":"2026-12-05T23:30:47.282Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"click","args":{"x":794,"y":911}}]}
+{"t":"2026-12-05T23:30:55.686Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":827}}]}
+{"t":"2026-12-05T23:31:00.555Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"move","args":{"x":359,"y":447}}]}
+{"t":"2026-12-05T23:31:05.089Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"move","args":{"x":302,"y":454}}]}
+{"t":"2026-12-05T23:31:11.259Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"move","args":{"x":638,"y":560}}]}
+{"t":"2026-12-05T23:31:16.237Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"move","args":{"x":446,"y":617}}]}
+{"t":"2026-12-05T23:31:17.048Z","kind":"api-error","status":429,"body":"{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3-flash (limit: 5 requests per minute on Free Tier). Please retry in 42s or upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}"}
+{"t":"2026-12-05T23:32:04.487Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":911}}]}
+{"t":"2026-12-05T23:32:09.474Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,800],[500,750]]}},{"name":"draw_path","args":{"points":[[500,750],[400,750],[500,650],[600,750],[500,750]]}},{"name":"draw_path","args":{"points":[[500,650],[420,650],[500,580],[580,650],[500,650]]}},{"name":"draw_path","args":{"points":[[500,580],[440,580],[500,530],[560,580],[500,580]]}}]}
+{"t":"2026-12-05T23:33:17.782Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"click","args":{"x":794,"y":911}}]}
+{"t":"2026-12-05T23:33:23.734Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":482}},{"name":"type","args":{"press_enter":true,"text":"CROCO8"}}]}
+{"t":"2026-12-05T23:34:24.667Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"wait","args":{"seconds":3}}]}
+{"t":"2026-12-05T23:35:09.394Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":692}}]}
+{"t":"2026-12-05T23:35:09.877Z","kind":"download-saved","file":"AGENT_naive_02.json"}
+{"t":"2026-12-05T23:35:33.558Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":692}}]}
+{"t":"2026-12-05T23:35:33.963Z","kind":"download-saved","file":"AGENT_naive_02.json"}
+{"t":"2026-12-05T23:35:41.612Z","kind":"turn","turn":17,"texts":["I have completed the available challenges on http://localhost:5173. This included drawing two simple trees, following a moving dot for the tracking challenge, and completing a text-based CAPTCHA. Finally, I exported the session using the \"Export session\" button on the summary page."],"calls":[]}

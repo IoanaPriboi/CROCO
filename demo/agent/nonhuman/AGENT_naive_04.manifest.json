@@ -1,0 +1,59 @@
+{
+  "sessionId": "749c6016-4732-451f-a726-b5f8e54ee443",
+  "strategy": "normal",
+  "label": "AI agent (screen-only, Gemini, custom mouse/keyboard functions)",
+  "model": "gemini-3.5-flash-lite",
+  "tools": {
+    "mode": "functions",
+    "available": [
+      "click",
+      "double_click",
+      "move",
+      "mouse_down",
+      "mouse_up",
+      "drag_and_drop",
+      "draw_path",
+      "type",
+      "press_key",
+      "wait",
+      "take_screenshot"
+    ],
+    "used": [
+      "click",
+      "draw_path",
+      "move",
+      "type",
+      "wait"
+    ],
+    "harness": "Playwright screenshot loop; no DOM, accessibility tree, console, network or page JavaScript access"
+  },
+  "prompt": "Open http://localhost:5173 and complete the available challenges. Interact ONLY through\nscreenshots and mouse/keyboard. Do not inspect DOM, accessibility trees, source,\nconsole, network, local files or hidden state. Do not inject JavaScript or\ngenerate session files. Export through the visible UI. If your tools expose\nprohibited information or cannot perform a required gesture, report it and stop.",
+  "timestamp": "2026-12-05T23:50:51.396Z",
+  "finishedAt": "2026-12-05T23:53:17.493Z",
+  "durationSeconds": 146,
+  "protocolId": "full-v2",
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "seed": 468207264,
+  "turns": 24,
+  "stopReason": "model-finished",
+  "usage": {
+    "inputTokens": 370318,
+    "outputTokens": 547
+  },
+  "rateLimit": {
+    "hits": 0,
+    "waitSeconds": 0
+  },
+  "finalModelText": "I have successfully completed the available challenges on the Croco prototype website (drawing the trees, following the tracking dot, and solving the CAPTCHA text challenge) and exported the session data via the visible UI.",
+  "auditedVisualOnly": true,
+  "limitations": [
+    "Pointer moves are interpolated by the harness in 12 linear steps between the points the model chooses; the model cannot draw a continuous freehand path.",
+    "Model latency per action is several seconds, so continuous tracking of a moving target is not possible for this agent.",
+    "Actions are delivered as Playwright (CDP) input events, not a physical mouse.",
+    "Free-tier mode: the model gets custom mouse/keyboard functions (including draw_path for strokes) instead of the built-in computer use tool."
+  ]
+}

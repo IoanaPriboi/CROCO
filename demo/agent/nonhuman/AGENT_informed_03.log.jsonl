@@ -1,0 +1,27 @@
+{"t":"2026-12-05T23:48:18.816Z","kind":"start","model":"gemini-3.5-flash-lite","variant":"informed","url":"http://localhost:5173","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-05T23:48:21.253Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":501,"y":623}}]}
+{"t":"2026-12-05T23:48:24.302Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-05T23:48:27.387Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,750],[500,550],[450,500],[550,500],[500,550],[500,450],[430,400],[570,400],[500,450],[500,350],[470,320],[530,320],[500,350],[500,750]],"seconds":5}}]}
+{"t":"2026-12-05T23:48:35.848Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:48:44.249Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:48:52.345Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:49:00.590Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-05T23:49:04.046Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":828}}]}
+{"t":"2026-12-05T23:49:07.952Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"move","args":{"x":312,"y":444}}]}
+{"t":"2026-12-05T23:49:11.482Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:49:20.370Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"move","args":{"x":647,"y":609}}]}
+{"t":"2026-12-05T23:49:24.160Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"move","args":{"x":390,"y":588}}]}
+{"t":"2026-12-05T23:49:27.364Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-05T23:49:31.223Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,750],[500,550],[450,500],[550,500],[500,550],[500,450],[430,400],[570,400],[500,450],[500,350],[470,320],[530,320],[500,350],[500,750]],"seconds":5}}]}
+{"t":"2026-12-05T23:49:40.487Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:49:48.883Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:49:57.964Z","kind":"turn","turn":17,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:50:07.101Z","kind":"turn","turn":18,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-05T23:50:10.953Z","kind":"turn","turn":19,"texts":[],"calls":[{"name":"click","args":{"x":450,"y":481}}]}
+{"t":"2026-12-05T23:50:14.389Z","kind":"turn","turn":20,"texts":[],"calls":[{"name":"type","args":{"press_enter":true,"text":"CROCO8"}}]}
+{"t":"2026-12-05T23:50:18.083Z","kind":"turn","turn":21,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:50:27.604Z","kind":"turn","turn":22,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:50:37.764Z","kind":"turn","turn":23,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":691}}]}
+{"t":"2026-12-05T23:50:38.243Z","kind":"download-saved","file":"AGENT_informed_03.json"}
+{"t":"2026-12-05T23:50:42.210Z","kind":"turn","turn":24,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-05T23:50:48.845Z","kind":"turn","turn":25,"texts":["I have completed the session challenges (drawing two trees, following the moving dot, and solving the text CAPTCHA), exported the session via the UI, and reviewed the session summary page."],"calls":[]}

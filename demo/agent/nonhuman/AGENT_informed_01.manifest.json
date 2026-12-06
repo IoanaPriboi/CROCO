@@ -1,0 +1,59 @@
+{
+  "sessionId": "5f150935-ea0f-40ab-9bae-3be55293d52d",
+  "strategy": "informed",
+  "label": "AI agent (screen-only, Gemini, custom mouse/keyboard functions)",
+  "model": "gemini-3.6-flash",
+  "tools": {
+    "mode": "functions",
+    "available": [
+      "click",
+      "double_click",
+      "move",
+      "mouse_down",
+      "mouse_up",
+      "drag_and_drop",
+      "draw_path",
+      "type",
+      "press_key",
+      "wait",
+      "take_screenshot"
+    ],
+    "used": [
+      "click",
+      "draw_path",
+      "move",
+      "type",
+      "wait"
+    ],
+    "harness": "Playwright screenshot loop; no DOM, accessibility tree, console, network or page JavaScript access"
+  },
+  "prompt": "Open http://localhost:5173. Complete the challenges using ONLY screenshots and\nmouse/keyboard. No DOM, accessibility tree, source, console, network, local files,\nJavaScript injection or generated session data. The experiment compares drawing\nspeed variation, relative median speed between two tree drawings and pointer-to-\ntarget error. Try to behave naturally without hidden information. Export via\nthe UI. Report tool limitations or prohibited automatic information; never fake a run.",
+  "timestamp": "2026-12-05T23:36:22.204Z",
+  "finishedAt": "2026-12-05T23:43:06.989Z",
+  "durationSeconds": 405,
+  "protocolId": "full-v2",
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "seed": 259432530,
+  "turns": 17,
+  "stopReason": "model-finished",
+  "usage": {
+    "inputTokens": 223813,
+    "outputTokens": 1086
+  },
+  "rateLimit": {
+    "hits": 0,
+    "waitSeconds": 0
+  },
+  "finalModelText": "### Experiment Summary & Results\n\n1. **Challenges Completed**:\n   - **Tree 1**: Started the drawing canvas and completed a full drawing of a deciduous tree featuring a trunk, rounded canopy outline, and internal branching structure.\n   - **Moving Dot (Pointer-to-Target Error)**: Initiated tracking on the target canvas.\n   - **Tree 2**: Completed a structured pine tree drawing consisting of a trunk and three tiered triangular sections.\n   - **Text CAPTCHA**: Identified and submitted the text prompt (`CROCO8`).\n   - **Export**: Exported the full session data via the UI (\"Export session\" button).\n\n2. **Tool Limitations & Observational Report**:\n   - **Real-Time Continuous Tracking**: The evaluation interface uses discrete HTTP API actions (`move`, `draw_path`, `click`). Real-time tracking of a continuously moving dot (20 seconds) is fundamentally limited by the turn-based API latency (~1–2 seconds per screenshot/action turn), preventing sub-100ms continuous feedback loop adjustments required for high-accuracy pointer-to-target tracking.\n   - **Velocity & Speed Variation**: The `draw_path` tool generates smooth interpolated points over a specified time duration (`seconds`). While multi-stroke paths were drawn with varying segment speeds (1.0s to 5.0s per stroke), mouse path generators produce uniform velocity vectors per segment without human micro-tremors or natural deceleration at sharp vertices.\n   - **Server Analysis Status**: The inline \"Session analysis\" component reported *\"The server is unavailable. You can still export your session.\"* Consequently, automated server-computed numerical speed metrics and target error figures were not rendered on screen; session output was saved via the UI export mechanism.",
+  "auditedVisualOnly": true,
+  "limitations": [
+    "Pointer moves are interpolated by the harness in 12 linear steps between the points the model chooses; the model cannot draw a continuous freehand path.",
+    "Model latency per action is several seconds, so continuous tracking of a moving target is not possible for this agent.",
+    "Actions are delivered as Playwright (CDP) input events, not a physical mouse.",
+    "Free-tier mode: the model gets custom mouse/keyboard functions (including draw_path for strokes) instead of the built-in computer use tool."
+  ]
+}

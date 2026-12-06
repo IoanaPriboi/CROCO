@@ -1,0 +1,19 @@
+{
+  "file": "BOT_naive_01.json",
+  "sessionId": "6a38aaa5-0b26-488a-96cf-f5791f2687ee",
+  "label": "scripted bot (not an AI agent)",
+  "strategy": "naive",
+  "seed": 7018,
+  "timestamp": "2026-12-05T23:02:15.377Z",
+  "protocolId": "full-v2",
+  "status": "complete",
+  "tools": [
+    "Playwright mouse and keyboard",
+    "DOM reads: canvas bounding box, dot position"
+  ],
+  "auditedVisualOnly": false,
+  "limitations": [
+    "Reads the DOM, so it is not a screen-only agent run.",
+    "Do not use in the reference split."
+  ]
+}

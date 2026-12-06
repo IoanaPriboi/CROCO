@@ -1,0 +1,19 @@
+{
+  "file": "BOT_imitator_02.json",
+  "sessionId": "3b53174d-ab6d-46b0-9aa4-285badd370b1",
+  "label": "scripted bot (not an AI agent)",
+  "strategy": "imitator",
+  "seed": 7036,
+  "timestamp": "2026-12-05T23:04:09.567Z",
+  "protocolId": "full-v2",
+  "status": "complete",
+  "tools": [
+    "Playwright mouse and keyboard",
+    "DOM reads: canvas bounding box, dot position"
+  ],
+  "auditedVisualOnly": false,
+  "limitations": [
+    "Reads the DOM, so it is not a screen-only agent run.",
+    "Do not use in the reference split."
+  ]
+}

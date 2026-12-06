@@ -1,0 +1,26 @@
+{"t":"2026-12-05T23:50:53.181Z","kind":"start","model":"gemini-3.5-flash-lite","variant":"naive","url":"http://localhost:5173","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-05T23:50:55.660Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":624}}]}
+{"t":"2026-12-05T23:50:58.552Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-05T23:51:01.803Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,750],[500,550],[450,500],[550,500],[500,550],[500,750]],"seconds":2}}]}
+{"t":"2026-12-05T23:51:07.208Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:51:15.849Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:51:24.102Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"wait","args":{"seconds":9}}]}
+{"t":"2026-12-05T23:51:36.167Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-05T23:51:39.762Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":826}}]}
+{"t":"2026-12-05T23:51:42.944Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"move","args":{"x":360,"y":445}}]}
+{"t":"2026-12-05T23:51:46.919Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"move","args":{"x":310,"y":400}}]}
+{"t":"2026-12-05T23:51:50.954Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"move","args":{"x":663,"y":620}}]}
+{"t":"2026-12-05T23:51:54.819Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":826}}]}
+{"t":"2026-12-05T23:51:58.057Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"move","args":{"x":454,"y":643}}]}
+{"t":"2026-12-05T23:52:01.762Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"move","args":{"x":350,"y":652}}]}
+{"t":"2026-12-05T23:52:06.213Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-05T23:52:09.580Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,750],[500,550],[450,500],[550,500],[500,550],[500,750]],"seconds":2}}]}
+{"t":"2026-12-05T23:52:16.063Z","kind":"turn","turn":17,"texts":[],"calls":[{"name":"wait","args":{"seconds":22}}]}
+{"t":"2026-12-05T23:52:42.508Z","kind":"turn","turn":18,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-05T23:52:46.429Z","kind":"turn","turn":19,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":481}}]}
+{"t":"2026-12-05T23:52:50.191Z","kind":"turn","turn":20,"texts":[],"calls":[{"name":"type","args":{"press_enter":true,"text":"CROCO8"}}]}
+{"t":"2026-12-05T23:52:53.656Z","kind":"turn","turn":21,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:53:02.881Z","kind":"turn","turn":22,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:53:12.045Z","kind":"turn","turn":23,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":691}}]}
+{"t":"2026-12-05T23:53:12.504Z","kind":"download-saved","file":"AGENT_naive_04.json"}
+{"t":"2026-12-05T23:53:15.979Z","kind":"turn","turn":24,"texts":["I have successfully completed the available challenges on the Croco prototype website (drawing the trees, following the tracking dot, and solving the CAPTCHA text challenge) and exported the session data via the visible UI."],"calls":[]}

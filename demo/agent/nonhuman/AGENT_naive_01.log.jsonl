@@ -1,0 +1,20 @@
+{"t":"2026-12-05T23:23:24.402Z","kind":"start","model":"gemini-3.8-flash","variant":"naive","url":"http://localhost:5173","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-05T23:24:23.464Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":620}}]}
+{"t":"2026-12-05T23:25:15.883Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-05T23:25:41.276Z","kind":"api-error","status":503,"body":"{\"error\":{\"message\":\"gemini-3.8-flash is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.\",\"code\":\"service_unavailable\"}}"}
+{"t":"2026-12-05T23:26:00.629Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[470,800],[470,600],[450,550],[430,520]],"seconds":2}},{"name":"draw_path","args":{"points":[[510,800],[510,600],[530,550],[560,510]],"seconds":2}},{"name":"draw_path","args":{"points":[[490,620],[490,520],[480,480]],"seconds":2}}]}
+{"t":"2026-12-05T23:26:16.294Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[420,530],[380,510],[350,470],[350,420],[380,380],[430,360],[480,350],[530,360],[580,380],[610,420],[610,470],[580,510],[540,530],[510,540],[470,540],[420,530]],"seconds":4}}]}
+{"t":"2026-12-05T23:26:27.977Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-05T23:26:35.108Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"click","args":{"x":220,"y":825}}]}
+{"t":"2026-12-05T23:26:55.544Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"move","args":{"x":310,"y":448}}]}
+{"t":"2026-12-05T23:27:27.845Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-05T23:27:43.422Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[480,800],[480,680]],"seconds":1}},{"name":"draw_path","args":{"points":[[520,800],[520,680]],"seconds":1}},{"name":"draw_path","args":{"points":[[360,680],[500,560],[640,680],[360,680]],"seconds":2}}]}
+{"t":"2026-12-05T23:28:03.489Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[390,560],[500,450],[610,560],[390,560]],"seconds":2}},{"name":"draw_path","args":{"points":[[420,450],[500,350],[580,450],[420,450]],"seconds":2}}]}
+{"t":"2026-12-05T23:28:26.731Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-05T23:28:44.222Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"click","args":{"x":450,"y":480}},{"name":"type","args":{"press_enter":false,"text":"CROCO8"}}]}
+{"t":"2026-12-05T23:28:50.179Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":550}}]}
+{"t":"2026-12-05T23:28:57.335Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"wait","args":{"seconds":3}}]}
+{"t":"2026-12-05T23:29:05.927Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"wait","args":{"seconds":3}}]}
+{"t":"2026-12-05T23:29:14.887Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":693}}]}
+{"t":"2026-12-05T23:29:15.913Z","kind":"api-error","status":429,"body":"{\"error\":{\"message\":\"Rate limit exceeded for model gemini-3.8-flash (limit: 20 requests per day on Free Tier). Please retry in 8h30m44s or upgrade your tier at https://ai.dev/rate-limit.\",\"code\":\"too_many_requests\"}}"}
+{"t":"2026-12-05T23:29:16.065Z","kind":"download-saved","file":"AGENT_naive_01.json"}

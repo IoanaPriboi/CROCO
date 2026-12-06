@@ -1,0 +1,21 @@
+{"t":"2026-12-05T23:46:37.418Z","kind":"start","model":"gemini-3.5-flash-lite","variant":"naive","url":"http://localhost:5173","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-05T23:46:39.819Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":501,"y":623}}]}
+{"t":"2026-12-05T23:46:42.723Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-05T23:46:46.025Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,750],[500,500],[450,450],[550,450],[500,500],[470,550],[530,550],[500,500],[460,400],[540,400],[500,350],[500,750]],"seconds":5}}]}
+{"t":"2026-12-05T23:46:56.612Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-05T23:46:59.817Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":828}}]}
+{"t":"2026-12-05T23:47:03.391Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"move","args":{"x":311,"y":446}}]}
+{"t":"2026-12-05T23:47:07.198Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"wait","args":{"seconds":3}}]}
+{"t":"2026-12-05T23:47:14.327Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"move","args":{"x":663,"y":575}}]}
+{"t":"2026-12-05T23:47:18.177Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"move","args":{"x":357,"y":654}}]}
+{"t":"2026-12-05T23:47:21.621Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"wait","args":{"seconds":3}}]}
+{"t":"2026-12-05T23:47:27.706Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-05T23:47:31.359Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,750],[500,500],[450,450],[550,450],[500,500],[470,550],[530,550],[500,500],[460,400],[540,400],[500,350],[500,750]],"seconds":5}}]}
+{"t":"2026-12-05T23:47:40.517Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-05T23:47:44.000Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"click","args":{"x":450,"y":481}}]}
+{"t":"2026-12-05T23:47:47.296Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"type","args":{"press_enter":true,"text":"CROCO8"}}]}
+{"t":"2026-12-05T23:47:51.604Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:48:00.887Z","kind":"turn","turn":17,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-05T23:48:10.808Z","kind":"turn","turn":18,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":691}}]}
+{"t":"2026-12-05T23:48:11.269Z","kind":"download-saved","file":"AGENT_naive_03.json"}
+{"t":"2026-12-05T23:48:14.467Z","kind":"turn","turn":19,"texts":["I have successfully completed all the available challenges in the CROCO web app (drawing trees, tracking the moving dot, solving the text challenge) and exported the session data."],"calls":[]}
