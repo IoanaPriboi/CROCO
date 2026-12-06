@@ -301,6 +301,20 @@ The collected human sessions come from three surface sizes (608.885x365.323, 718
 
 The live `/api/analyze` index stays null for these sessions ("No compatible calibration available"). Showing a pooled index in the app would need a contract change.
 
+### Extended features (exploratory)
+
+After the three-feature result was seen, Gabi asked for more features. `extended.py` adds eight, each listed in `CANDIDATES` with the reason a screenshot-driven agent could differ; the list was fixed before their values were computed:
+
+```bash
+.venv/Scripts/python.exe scripts/extended.py --agents ../demo/private/agent-plan-v3-all.csv
+```
+
+- Drawing, mean of both trees from `/api/drawing-analysis` code: `medianStraightness`, `directionEntropy`, `medianTurnAngleRad`, `medianPauseMs`, `initialDelayMs`; tree comparison: `shapeDistance`.
+- Text: `textKeyIntervalMs`, the median time between inserted characters in the last text attempt (at least three insertions). Typed characters are never read.
+- Tracking: `jumpReacquireMs`, the median time after each target jump until the pointer is within 0.05 surface diagonals of the shown target. Not back within 5000 ms is recorded as 5000.
+
+The method is the same as `pooled.py`, with weight `max(0, D - F) / 11`. A missing feature is never flagged and adds nothing, so a session missing some features still gets an index from the others. The report goes to `demo/private/reports/extended/`. It is reported next to the three-feature result, never in place of it. Timing features can flag slow typists or people using assistive technology; a flag is not evidence that someone is not human.
+
 ### Freeze
 
 When collection ends: run `backup`, then run the analysis once and keep its report unchanged. With Lab calibration this means baseline, then adapted, then evaluating both once with the same evaluation sessions; with `pooled.py` it means one run per agreed variant. Do not change metadata, splits or rules after seeing evaluation results.
