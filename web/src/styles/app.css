@@ -50,6 +50,9 @@ button:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visibl
 .start-area button:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 2px 0 var(--ink); }
 .start-area button:disabled { background: #d7e5bf; color: #566450; border-color: #839079; box-shadow: 3px 4px 0 #839079; cursor: not-allowed; }
 .start-area p { margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+.reflex-link { margin: 18px auto 0; }
+.reflex-link a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; color: var(--blue); font-size: 15px; font-weight: 700; text-underline-offset: 4px; }
+.reflex-link p { margin: 0; color: var(--muted); font-size: 12px; }
 .about-prototype { margin: 26px auto 0; max-width: 420px; }
 .about-prototype summary { cursor: pointer; width: fit-content; margin: auto; font-size: 13px; color: var(--muted); padding: 7px 0; }
 .about-prototype p { margin: 14px 0 0; text-align: left; color: var(--muted); font-size: 14px; }

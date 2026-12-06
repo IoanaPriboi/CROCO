@@ -11,6 +11,10 @@ export function Start({ protocol, onStart, onImport, collectionOnly = false, pub
       <button type="button" onClick={onStart} aria-describedby="start-note">Start session</button>
       <p id="start-note">{collectionOnly ? 'Interactions stay in this page until you export a file.' : publicDemo ? 'Interactions are sent to our server to calculate your result. Sessions are not saved.' : 'Interactions are recorded and sent for analysis. Saving is optional.'}</p>
     </div>
+    {publicDemo && <div className="reflex-link">
+      <a href="/reflex/" aria-describedby="reflex-note">Try CROCO Reflex</a>
+      <p id="reflex-note">A separate reaction-time prototype.</p>
+    </div>}
     <SessionImport onImport={onImport} />
     <details className="about-prototype">
       <summary>About this prototype</summary>

@@ -30,7 +30,8 @@ processes sessions in memory and does not save them. Imported provenance is not 
 ## Try the separate Reflex prototype
 
 Open **[CROCO Reflex](https://croco-aingels.netlify.app/reflex/)**. Choose a signal
-and a response, then press **Start**. After 10 signals, inspect the reaction times
+and a response, then press **Start**. You can also find **Try CROCO Reflex** on
+the main CROCO start screen. After 10 signals, inspect the reaction times
 and use **Export results** to keep a JSON copy. **Escape** stops a session early;
 its export remains incomplete. Voice and vibration support depend on the browser
 and device. Microphone permission is needed for voice responses.
