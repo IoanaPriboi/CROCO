@@ -182,8 +182,16 @@ fieldset.lab-fields { border: 0; padding: 0; min-width: 0; }
 .skip-link:focus { top: 8px; }
 .drawing-guide { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
 .fixed-index-panel { padding: 22px; margin-bottom: 26px; border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); }
-.fixed-index-panel h2 { margin-top: 0; }
-.fixed-index-number { font-size: clamp(40px, 8vw, 64px); font-weight: bold; margin: 12px 0; font-variant-numeric: tabular-nums; }
+.fixed-index-panel h2 { margin: 0; font-size: clamp(23px, 4vw, 30px); line-height: 1.2; }
+.fixed-index-panel--within { background: #edf6e3; border-color: #28603b; }
+.fixed-index-panel--different { background: #fff1ee; border-color: #9c362e; }
+.fixed-index-panel--neutral { border-color: #687365; }
+.fixed-index-outcome { display: flex; align-items: center; gap: 16px; }
+.fixed-index-icon { width: 48px; height: 48px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.fixed-index-panel--within .fixed-index-outcome { color: #245734; }
+.fixed-index-panel--different .fixed-index-outcome { color: #8d2922; }
+.fixed-index-panel--neutral .fixed-index-outcome { color: #4c594a; }
+.fixed-index-panel summary { cursor: pointer; padding: 8px 0; }
 .drawing-guide p { margin: 0 0 4px; }
 .drawing-guide-status { min-height: 2lh; font-variant-numeric: tabular-nums; }
 

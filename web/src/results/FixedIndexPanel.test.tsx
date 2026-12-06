@@ -13,14 +13,34 @@ const result = () => ({ analysisVersion: 'behavioral-index-v3', sessionId: sessi
 const response = (data: unknown) => new Response(JSON.stringify(data));
 afterEach(() => vi.unstubAllGlobals());
 
-it('shows zero as a numerical index without a human verdict or a calibration call', async () => {
+it('explains a zero score in green and keeps technical details collapsed', async () => {
   const fetcher = vi.fn().mockResolvedValue(response(result()));
   vi.stubGlobal('fetch', fetcher);
   render(<FixedIndexPanel session={session} />);
-  expect(await screen.findByText('0.000')).toBeVisible();
-  expect(screen.getByText(/not a probability or a human\/AI verdict/)).toBeVisible();
+  expect(await screen.findByText('Within the human reference range')).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--within');
+  expect(screen.getByText('Experimental index: 0.000')).not.toBeVisible();
+  fireEvent.click(screen.getByText('About this score'));
+  expect(screen.getByText('Experimental index: 0.000')).toBeVisible();
   expect(fetcher.mock.calls[0][0]).toBe('/api/analyze-v3');
   expect(fetcher).toHaveBeenCalledTimes(1);
+});
+
+it('marks a positive score as differences, never as an AI verdict, even when rounded to zero', async () => {
+  const data = result(); data.score.index = .00001;
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
+  render(<FixedIndexPanel session={session} />);
+  expect(await screen.findByText('Differences from the human reference detected')).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--different');
+  expect(screen.getByText(/People can show these differences too/)).toBeVisible();
+});
+
+it('keeps a configuration with no active weight neutral rather than showing a green check', async () => {
+  const data = result(); data.maximumIndex = 0;
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
+  render(<FixedIndexPanel session={session} />);
+  expect(await screen.findByText('Result unavailable')).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--neutral');
 });
 
 it('shows missing-data bounds rather than a zero score', async () => {
@@ -28,7 +48,11 @@ it('shows missing-data bounds rather than a zero score', async () => {
   data.score.lowerBound = .1; data.score.upperBound = .2;
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(data)));
   render(<FixedIndexPanel session={session} />);
-  expect(await screen.findByText('Incomplete score. Possible range: 0.100 to 0.200.')).toBeVisible();
+  expect(await screen.findByText('Not enough data for a complete result')).toBeVisible();
+  expect(screen.getByRole('region', { name: 'Session result' })).toHaveClass('fixed-index-panel--neutral');
+  expect(screen.getByText('Incomplete score. Possible range: 0.100 to 0.200.')).not.toBeVisible();
+  fireEvent.click(screen.getByText('About this score'));
+  expect(screen.getByText('Incomplete score. Possible range: 0.100 to 0.200.')).toBeVisible();
   expect(screen.queryByText('0.000')).toBeNull();
 });
 
