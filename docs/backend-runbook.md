@@ -301,6 +301,10 @@ The collected human sessions come from three surface sizes (608.885x365.323, 718
 
 The live `/api/analyze` index stays null for these sessions ("No compatible calibration available"). Showing a pooled index in the app would need a contract change.
 
+Before fitting, the script rejects duplicate session IDs and human participant codes assigned to more than one split. The report lists these errors and contains no fitted rules or configurations. Repeated sessions from one person are allowed within the same split; agent groups may span splits when their session IDs are different. Use one stable participant code per person across all laptops. These checks do not change the feature formulas or the planned splits.
+
+The pooled script does not enforce Lab's evaluation sample minimums. Evaluation results remain descriptive, including when exclusions reduce a subgroup to one run. Report the included and excluded sessions alongside the scores. Keep the frozen reports unchanged; check input integrity separately without retuning on evaluation results.
+
 ### Freeze
 
 When collection ends: run `backup`, then run the analysis once and keep its report unchanged. With Lab calibration this means baseline, then adapted, then evaluating both once with the same evaluation sessions; with `pooled.py` it means one run per agreed variant. Do not change metadata, splits or rules after seeing evaluation results.

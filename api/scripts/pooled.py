@@ -43,6 +43,7 @@ LABELS = ('human', 'agentNormal', 'agentInformed')
 POOLED_NOTE = ('Exploratory: sessions with different surface sizes are pooled. '
                'The contract cohort rule requires an exact surface match; this report does not follow it. '
                'Recorded data is not rescaled; features are diagonal-normalized. '
+               'Lab evaluation sample minimums are not enforced; evaluation results are descriptive. '
                'The index is not a probability and does not decide who is human.')
 
 
@@ -115,10 +116,36 @@ def agent_rows(plan: Path, folder: Path) -> list[Row]:
     return rows
 
 
+def input_errors(rows: list[Row]) -> list[str]:
+    """Reject duplicate exports and human split leakage before fitting any rules."""
+    errors = []
+    seen: dict[str, str] = {}
+    human_splits: dict[str, set[str]] = {}
+    for row in rows:
+        if row.session_id is not None:
+            if row.session_id in seen:
+                errors.append(f'Duplicate session ID {row.session_id}: '
+                              f'{seen[row.session_id]} and {row.file}. Each session must appear once.')
+            else:
+                seen[row.session_id] = row.file
+        if row.label == 'human' and row.split in SPLITS:
+            human_splits.setdefault(row.group, set()).add(row.split)
+    for group, splits in sorted(human_splits.items()):
+        if len(splits) > 1:
+            errors.append(f'Human group {group} appears in multiple splits: '
+                          f'{", ".join(split for split in SPLITS if split in splits)}. '
+                          'Each person must remain in one split.')
+    return errors
+
+
 def run(rows: list[Row]) -> dict:
+    report: dict = {'note': POOLED_NOTE, 'sessions': [r.__dict__ for r in rows],
+                    'errors': input_errors(rows), 'protocol': None, 'inputMode': None,
+                    'surfaces': [], 'screenCheck': {}}
+    if report['errors']:
+        return report
     usable = [r for r in rows if r.problem is None]
     combos = {(r.protocol, r.input_mode) for r in usable}
-    report: dict = {'note': POOLED_NOTE, 'sessions': [r.__dict__ for r in rows], 'errors': []}
     # Protocols and input modes are never mixed; only the most common combination is pooled.
     main = max(sorted(combos), key=lambda c: sum((r.protocol, r.input_mode) == c for r in usable)) if combos else (None, None)
     for r in usable:
