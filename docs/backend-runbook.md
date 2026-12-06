@@ -256,10 +256,10 @@ Adapted response (shortened). The unit-test informed agent stays inside the huma
 
 ### Setup
 
-1. Pull `main` and restart the backend after any change in `contracts/`. The live protocol is `full-v2`; do not mix it with `full-v1` sessions.
+1. Pull `main` and restart the backend after any change in `contracts/`. The live protocol is `full-v3`; do not mix it with `full-v1` or `full-v2` sessions.
 2. Start the backend with `CROCO_OPERATOR_TOKEN` set and the frontend with `npm run dev` in `web/`. Sessions go to `api/data/croco.sqlite3`.
 3. Use a mouse, a maximized browser window and 100% zoom on every laptop. Do not resize the window between participants.
-4. Make one probe session on each laptop, export it to `demo/private/probe/` and run `check` on that folder. Every laptop must report the same cohort, for example `full-v2, mouse, 840x504`. A laptop with a different surface size cannot contribute to the same calibration. Probe sessions are never labeled or used.
+4. Make one probe session on each laptop, export it to `demo/private/probe/` and run `check` on that folder. Every laptop must report the same cohort, for example `full-v3, mouse, 840x504`. A laptop with a different surface size cannot contribute to the same calibration. Probe sessions are never labeled or used.
 5. Fix the person codes and splits in `demo/private/participants-plan.csv` before the first participant. Codes carry the collector prefix so two people never share a code: Ioana `I_H01`, `I_H02`...; Ana `A_H01`...; Gabi `G_H01`.... Every collector may collect for all three splits; the split is tracked in the plan, not in the code.
 
 ### For each participant
@@ -273,7 +273,7 @@ An incomplete session is kept and stays incomplete. If a person repeats the sess
 
 ### Agent runs
 
-Ana runs the agent on `full-v2` following `docs/agent-protocol.md` and hands over each export with its manifest. Store them in `demo/private/exports/agent/` and `demo/private/manifests/`. Set `auditedVisualOnly: true` in Lab only when the manifest audit shows screenshots and mouse or keyboard only. The planned runs are in `demo/private/agent-plan.csv`.
+Ana runs the agent on `full-v3` following `docs/agent-protocol.md` and hands over each export with its manifest. Store them in `demo/private/exports/agent/` and `demo/private/manifests/`. Set `auditedVisualOnly: true` in Lab only when the manifest audit shows screenshots and mouse or keyboard only. The agent splits are fixed by run number before features are viewed and recorded in `demo/private/agent-plan-v3-*.csv`.
 
 ### Commands
 
@@ -289,6 +289,18 @@ From `api/`:
 
 `upload` runs `check`, then sends each valid file with `PUT /api/sessions/{id}`, the same request as Save to server. A repeated file is accepted again; a different file with an existing id is reported as 409 and not overwritten. It sets no lab metadata.
 
+### Pooled analysis across surface sizes
+
+The collected human sessions come from three surface sizes (608.885x365.323, 718.328x430.992 and 840x504) with different people on each. Lab calibration requires one exact surface, and no single surface has enough people in every split, so Lab configurations are not created. For this pilot all sessions are analyzed together instead, without changing the contract:
+
+```bash
+.venv/Scripts/python.exe scripts/pooled.py --agents ../demo/private/agent-plan-v3-all.csv --agent-folder ../demo/private/exports/agent --out ../demo/private/reports/final-all
+```
+
+`pooled.py` reads the human plan `demo/private/participants-plan.csv` and an agent plan with `groupId,label,split,sessionFile,auditedVisualOnly`. It uses the same feature code, flag rule and weight formula as Lab, keeps protocol and input mode separate, ignores only the surface size and never changes recorded data. It writes a JSON report and stores nothing on the server. Every report states that it is exploratory. Human medians per surface are printed as a descriptive check; differences between surfaces are differences between groups of people, not a measured screen effect.
+
+The live `/api/analyze` index stays null for these sessions ("No compatible calibration available"). Showing a pooled index in the app would need a contract change.
+
 ### Freeze
 
-When collection ends: run `backup`, then in Lab create the baseline, then the adapted configuration, then evaluate both once with the same evaluation sessions. Do not change metadata or recalibrate after seeing evaluation results.
+When collection ends: run `backup`, then run the analysis once and keep its report unchanged. With Lab calibration this means baseline, then adapted, then evaluating both once with the same evaluation sessions; with `pooled.py` it means one run per agreed variant. Do not change metadata, splits or rules after seeing evaluation results.
