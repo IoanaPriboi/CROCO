@@ -1,15 +1,48 @@
-# Scorul online: Netlify și Oracle
+# Scorul online: Netlify și Render
 
-Stare: cod verificat local și pregătit pentru publicare; serverul Oracle și URL-ul HTTPS
-nu există încă. Site-ul public rămâne în modul collection până verificăm backendul.
-Nu publica un build cu URL-ul de test scoring.example.
+Publicat pe 6 decembrie 2026. Interfață: https://croco-aingels.netlify.app/.
+Backend: https://croco-6vo2.onrender.com. Health: /api/health.
+Pagina / a backendului răspunde intenționat 404; nu găzduiește interfața.
+Netlify folosește acum build:public, nu build:collection.
+Deploy Netlify: 6b14ff0f4bc8c04da54154a3, cod sursă fde1c1a.
 
 Verificări locale: 256 teste backend și 206 teste frontend trecute, TypeScript,
 buildurile local/collection/public. În Chrome, buildul public a afișat răspunsul
 real Python pentru o sesiune QA cu indicatori lipsă și pentru o sesiune existentă
 cu scor 0.000. Transferul a fost exclusiv pe localhost; exportul a rămas identic,
-fără controale Lab/salvare și cu o singură cerere analyze-v3. HTTPS-ul Oracle,
-serviciul systemd și publicarea Netlify nu sunt încă verificate.
+fără controale Lab/salvare și cu o singură cerere analyze-v3.
+
+Verificări online: fixture integral artificial derivat numai din
+contracts/examples/session-full.synthetic.json, fără date de participanți.
+Scor Render 0.5181818181818182 identic cu calculul local, CORS/preflight corect,
+no-store, rutele Lab/sessions absente. Browser real Netlify: același scor,
+detalii închise inițial, export identic, fără erori JavaScript, fără depășire
+orizontală la 390px. Asseturile publicate coincid prin SHA256 cu buildul verificat;
+HTML-ul coincide după eliminarea comentariului de găzduire introdus de Netlify.
+Acestea sunt verificări de integrare, nu observații de participant/agent.
+
+## Setările Render și actualizările viitoare
+
+- Web Service, Python 3, branch main, Root Directory gol, instanță Free.
+- Build Command: `pip install -r deploy/oracle/requirements.txt`.
+  Numele folderului provine din pregătirea inițială; lista de pachete este reutilizabilă.
+- Start Command: `uvicorn app.public:app --app-dir api --host 0.0.0.0 --port $PORT --workers 1 --limit-concurrency 8 --no-access-log`.
+- PYTHON_VERSION=3.14.3.
+- CROCO_ALLOWED_ORIGINS=https://croco-aingels.netlify.app.
+- Health Check Path: /api/health. Fără token Lab și fără bază de date online.
+
+Din web/, pentru publicare Netlify:
+
+```powershell
+$env:VITE_SCORING_API_URL = 'https://croco-6vo2.onrender.com'
+npm run build:public
+```
+
+Publică numai web/dist-public/ în proiectul croco-aingels, apoi verifică scorul și
+exportul în browser. Nu folosi build:collection dacă dorești scor online.
+Render Free poate avea o pornire de aproximativ un minut după inactivitate;
+clientul permite până la 120 secunde și oferă Retry score la eroare.
+Pentru demo, deschide /api/health înainte de prezentare.
 
 ## Ce publicăm
 
@@ -30,7 +63,12 @@ api/.venv/Scripts/python.exe api/scripts/export_public_config.py api/data/behavi
 Nu copia api/data/, demo/private/, tokenuri sau raportul original pe server/Git.
 Configurația publică este doar pentru calcul, nu pentru o nouă analiză statistică.
 
-## Crearea instanței
+## Alternativa Oracle, nefolosită la deploy-ul curent
+
+Pașii de mai jos sunt păstrați doar ca alternativă. Nu sunt necesari pentru Render
+și nu au fost executați sau verificați pe un server Oracle.
+
+### Crearea instanței
 
 După crearea contului Oracle, în regiunea principală: Compute, Instances,
 Create instance. Alege Ubuntu 24.04, o instanță marcată Always Free eligible.

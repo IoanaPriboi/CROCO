@@ -23,6 +23,10 @@ este independentă de furnizor.
 - [x] Serviciu public și exportul configurației, fără modificarea formulelor.
 - [x] Mod public frontend, informare despre trimiterea datelor, export păstrat.
 - [x] Teste frontend/backend și build, verificare în browser cu backend real.
-- [ ] Publicare backend după accesul la cont; verificare HTTP, apoi Netlify.
-- [ ] Predare cu URL, verificări și limitări. Telefoanele/touch nu primesc un scor
+- [x] Publicare backend după accesul la cont; verificare HTTP, apoi Netlify.
+- [x] Predare cu URL, verificări și limitări. Telefoanele/touch nu primesc un scor
   de mouse inventat; păstrăm incompatibilitatea explicată.
+
+Decizie ulterioară: Ioana a ales Render după blocarea înscrierii Oracle.
+Backendul este https://croco-6vo2.onrender.com; publicarea și verificările sunt
+descrise în docs/echipa/SCOR-ONLINE.md. Codul motorului nu a necesitat schimbări.

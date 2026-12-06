@@ -26,10 +26,11 @@ Nu există prag validat human/AI; pictogramele descriu comparația, nu identitat
 Pooling-ul din raport este păstrat; nu separă efectele ecranului de participanți.
 Probele, exportul și rezultatele vizuale funcționează și dacă backendul lipsește.
 
-Site-ul Netlify rămâne în modul de colectare, inclusiv după actualizarea buildului.
-Pentru scor și mesajul verde/roșu folosiți aplicația locală la
-http://127.0.0.1:5173, cu backendul pornit și raportul privat instalat.
-Buildul collection nu face cereri API și nu afișează scorul.
+Scorul și mesajul verde/roșu sunt disponibile și pe Netlify, prin backendul Render.
+Adresele și verificările sunt în [SCOR-ONLINE](SCOR-ONLINE.md).
+Demo-ul local continuă să funcționeze cu backendul pornit și raportul instalat.
+Buildul collection rămâne alternativa fără API și fără scor; nu este buildul
+publicat acum pe site.
 
 ## Contract
 

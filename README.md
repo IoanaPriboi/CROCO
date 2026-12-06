@@ -14,8 +14,8 @@ Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oame
 
 Demo local: [scorul v3 la finalul sesiunii, cu configurație fixă](docs/echipa/DEMO-SCOR-V3.md).
 
-Scor online: [pregătirea backendului public și pașii Oracle](docs/echipa/SCOR-ONLINE.md).
-Codul este verificat local; publicarea așteaptă serverul și adresa HTTPS.
+Scor online: [Netlify conectat la backendul Render, setări și verificări](docs/echipa/SCOR-ONLINE.md).
+Disponibil pe https://croco-aingels.netlify.app/ cu configurația fixă v3.
 
 Analiza curentă este v3, unificată cu cei 11 indicatori ai Gabrielei.
 [Pașii pentru Gabi și diferențele față de rapoartele vechi](docs/echipa/LIVRARE-INDEX-UNIFICAT.md).

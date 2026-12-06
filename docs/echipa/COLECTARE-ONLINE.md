@@ -1,5 +1,11 @@
 # Publicarea interfeței pentru colectare prin fișiere
 
+Actualizare 6 decembrie 2026: site-ul folosește acum modul public cu scor Render.
+Sesiunea este trimisă pentru analiză și nu este salvată de aplicație pe server.
+Exportul JSON rămâne disponibil. [Configurația curentă și verificările](SCOR-ONLINE.md).
+Instrucțiunile de mai jos descriu modul collection anterior, fără trimitere la API,
+care rămâne disponibil ca alternativă explicită de build.
+
 Site public: https://croco-aingels.netlify.app/.
 Pe 6 decembrie 2026 a fost publicat buildul full-v3 din commitul
 ef3f3fb, cu textul v5 de 6-8px și codul pe sesiune. Verificări locale: traseu complet,
