@@ -2,6 +2,8 @@
 
 Status: implementation contract for the descriptive extension requested by Ioana. The original calibrated FeatureId and formulas in features.md are unchanged.
 
+The separately versioned [behavioral index v2](behavioral-index-v2.md) now reuses selected summaries in a grouped experimental index. Its shape comparison follows displayed polylines, including segments rendered across timing gaps; this descriptive v1 endpoint keeps its original stricter observation-gap rule. Neither endpoint infers physical movement during unobserved intervals.
+
 POST /api/drawing-analysis accepts the same validated Session as /api/analyze and returns DrawingAnalysis, analysisVersion=drawing-details-v1, descriptiveOnly=true. It never writes to SQLite, reads labels, fits rules or changes configuration. The report can be recalculated from existing exports. Wire definitions: types.ts and drawing-analysis-v1.schema.json.
 
 ## Selection, time and quality

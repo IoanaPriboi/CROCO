@@ -1,6 +1,8 @@
 import Ajv2020 from 'ajv/dist/2020';
 import schema from '../../../contracts/analysis-v1.schema.json';
 import drawingSchema from '../../../contracts/drawing-analysis-v1.schema.json';
+import behavioralSchema from '../../../contracts/behavioral-index-v2.schema.json';
+import type { BehavioralReport, BehavioralRequest } from '../contracts';
 import type { DrawingAnalysis } from '../contracts';
 import type { AnalysisResult, SaveResponse, Session, LabMetadata, LabSession, RecalibrateRequest, WeightConfig, EvaluateRequest, EvaluationResponse } from '../contracts';
 import { serializeSession } from '../capture/io';
@@ -8,6 +10,7 @@ import { validLabSession, validWeightConfig } from './labValidation';
 
 const validateAnalysis = new Ajv2020({ strict: false, strictNumbers: true }).compile<AnalysisResult>(schema);
 const validateDrawing = new Ajv2020({ strict: false, strictNumbers: true }).compile<DrawingAnalysis>(drawingSchema);
+const validateBehavioral = new Ajv2020({ strict: false, strictNumbers: true }).compile<BehavioralReport>(behavioralSchema);
 export class ApiRequestError extends Error {
   constructor(message: string, public readonly status: number | null = null) { super(message); }
 }
@@ -21,9 +24,9 @@ function errorMessage(data: unknown, status: number): string {
   if (detail && typeof detail === 'object' && 'message' in detail && typeof detail.message === 'string') return detail.message;
   return `The server could not process this request (${status}).`;
 }
-async function request(path: string, method: 'GET' | 'POST' | 'PUT' | 'PATCH', body?: string, token?: string): Promise<unknown> {
+async function request(path: string, method: 'GET' | 'POST' | 'PUT' | 'PATCH', body?: string, token?: string, timeoutMs = 10000): Promise<unknown> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (token) headers.Authorization = `Bearer ${token}`;
@@ -50,6 +53,30 @@ export async function analyzeDrawing(session: Session): Promise<DrawingAnalysis>
     throw new ApiRequestError('The server returned an invalid response for this drawing analysis.');
   }
   return data;
+}
+
+const factorKeys = ['shapeDistance', 'orderExcess', 'pauseFraction', 'turnAngle', 'strokeCount', 'speedVariation', 'trackingError'];
+const familyKeys = ['rhythm', 'construction', 'repetition', 'tracking'];
+const exactKeys = (value: object, keys: string[]) => Object.keys(value).length === keys.length && keys.every(key => key in value);
+export function parseBehavioralReport(value: unknown): BehavioralReport {
+  if (!validateBehavioral(value) || !exactKeys(value.factors, factorKeys)
+    || !exactKeys(value.phases, ['baseline', 'adapted'])
+    || Object.values(value.phases).some(phase => !exactKeys(phase, familyKeys))
+    || value.records.some(row => !exactKeys(row.features, factorKeys))
+    || new Set(value.records.map(row => row.sessionId)).size !== value.records.length
+    || new Set(value.evaluation.map(row => row.sessionId)).size !== value.evaluation.length
+    || value.evaluation.some(row => !value.records.some(record => record.sessionId === row.sessionId && record.split === 'evaluation')
+      || !exactKeys(row.results, ['baseline', 'adapted'])
+      || Object.values(row.results).some(score => !exactKeys(score.flags, factorKeys) || !exactKeys(score.families, familyKeys)))) {
+    throw new ApiRequestError('The server or file returned an invalid response for the expanded index.');
+  }
+  return value;
+}
+export async function createBehavioralReport(input: BehavioralRequest, token: string): Promise<BehavioralReport> {
+  const report = parseBehavioralReport(await request('/api/lab/behavioral-report', 'POST', JSON.stringify(input), operator(token), 120000));
+  if (report.poolSurfaces !== input.poolSurfaces || report.records.length !== input.sessionIds.length
+    || report.records.some(row => !input.sessionIds.includes(row.sessionId))) return invalidLabResponse();
+  return report;
 }
 export async function saveSession(session: Session): Promise<SaveResponse> {
   const data = await request(`/api/sessions/${encodeURIComponent(session.id)}`, 'PUT', serializeSession(session));

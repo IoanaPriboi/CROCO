@@ -149,7 +149,23 @@ La fiecare predare folosește [HANDOFF](HANDOFF.md). Nu bifa taskul doar pentru 
 
 Detalii și pași pentru colege: [LIVRARE-ANALIZA-DESEN-CURSOR](LIVRARE-ANALIZA-DESEN-CURSOR.md). Extinderea nu reprezintă validarea unui classifier și nu înlocuiește colectarea de date independente.
 
-## Verificarea ta pentru jurizare și stil
+## Extensie autorizată: index comportamental v2
+
+- [x] Patru familii de factori, redundanță verificată numai pe participanții de
+  referință/ponderare și contribuții matematice explicabile.
+- [x] Forma afișată, traseul ordonat, pauzele, construcția și urmărirea folosesc
+  exporturile existente; v1 și probele rămân separate și neschimbate.
+- [x] Lab Expanded index, endpoint operator, script read-only pentru baza reală,
+  import/export de raport și instrucțiuni pentru Gabi.
+- [x] 245 teste backend, 197 frontend, TypeScript, build, contracte și verificare
+  Chrome pe date sintetice. Extracție verificată pe 16 exporturi umane și 10 de agent.
+- [ ] Gabi rulează v2 pe cele 38 de sesiuni etichetate; spliturile ei nu sunt
+  disponibile local, deci indicii compleți nu au fost calculați aici.
+
+Predare: [LIVRARE-INDEX-V2](LIVRARE-INDEX-V2.md). Reanaliză exploratorie,
+fără prag om/bot sau pretenția de validare independentă.
+
+## Verificarea curentă pentru jurizare și stil
 
 Extensie curentă pentru colectare: [punctul randomizat și protocolul full-v3](LIVRARE-PUNCT-RANDOM.md), cu [reperul opțional de 30 de secunde](LIVRARE-REPER-DESEN.md) păstrat. full-v1 și full-v2 rămân importabile. Nu schimbați sau amestecați protocoalele datelor existente.
 

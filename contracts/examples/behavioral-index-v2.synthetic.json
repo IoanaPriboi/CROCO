@@ -1,0 +1,806 @@
+{
+  "analysisVersion": "behavioral-index-v2",
+  "exploratory": true,
+  "configVersion": "behavioral-v2-face4ee12e94c977",
+  "poolSurfaces": true,
+  "protocolId": "mvp-v1",
+  "inputMode": "mouse",
+  "surfaces": [
+    "600x360"
+  ],
+  "notes": [
+    "Synthetic development fixture. Never participant evidence.",
+    "Exploratory reanalysis of previously inspected data. Not independent validation.",
+    "The index is not a probability and has no human/bot threshold.",
+    "Four fixed family budgets. Correlated factors are screened using human training participants only.",
+    "Missing-data bounds are possible scores, not confidence intervals. Missing input never means bot.",
+    "Small samples, repeated people and agent controller latency limit generalization.",
+    "Evaluation sample minimums are not enforced. Evaluation results are descriptive.",
+    "Different surface sizes are pooled. Device and participant effects cannot be separated."
+  ],
+  "factors": {
+    "shapeDistance": {
+      "family": "repetition",
+      "label": "Shape difference",
+      "unit": "drawing-size units",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "orderExcess": {
+      "family": "repetition",
+      "label": "Additional ordered-path difference",
+      "unit": "drawing-size units",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "pauseFraction": {
+      "family": "rhythm",
+      "label": "Between-stroke pause fraction",
+      "unit": "fraction",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "turnAngle": {
+      "family": "construction",
+      "label": "Typical turn angle",
+      "unit": "radians",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "strokeCount": {
+      "family": "construction",
+      "label": "Number of strokes",
+      "unit": "strokes",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "speedVariation": {
+      "family": "rhythm",
+      "label": "Relative speed variation",
+      "unit": "CV",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "trackingError": {
+      "family": "tracking",
+      "label": "Pointer-to-target distance",
+      "unit": "surface diagonals",
+      "lower": 0.0,
+      "upper": 1.0,
+      "referencePeople": 2,
+      "referenceSessions": 2,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    }
+  },
+  "correlations": [
+    {
+      "left": "shapeDistance",
+      "right": "orderExcess",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "pauseFraction",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "turnAngle",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "strokeCount",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "speedVariation",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "shapeDistance",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "orderExcess",
+      "right": "pauseFraction",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "orderExcess",
+      "right": "turnAngle",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "orderExcess",
+      "right": "strokeCount",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "orderExcess",
+      "right": "speedVariation",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "orderExcess",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "pauseFraction",
+      "right": "turnAngle",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "pauseFraction",
+      "right": "strokeCount",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "pauseFraction",
+      "right": "speedVariation",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "pauseFraction",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "turnAngle",
+      "right": "strokeCount",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "turnAngle",
+      "right": "speedVariation",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "turnAngle",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "strokeCount",
+      "right": "speedVariation",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "strokeCount",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    },
+    {
+      "left": "speedVariation",
+      "right": "trackingError",
+      "rho": null,
+      "people": 4
+    }
+  ],
+  "phases": {
+    "baseline": {
+      "rhythm": {
+        "weight": 0.25,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "construction": {
+        "weight": 0.25,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "repetition": {
+        "weight": 0.25,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "tracking": {
+        "weight": 0.25,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      }
+    },
+    "adapted": {
+      "rhythm": {
+        "weight": 0.125,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "construction": {
+        "weight": 0.125,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "repetition": {
+        "weight": 0.125,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "tracking": {
+        "weight": 0.125,
+        "reason": null,
+        "humanMean": 0.0,
+        "normalMean": 1.0,
+        "informedMean": 0.0,
+        "humanPeople": 2,
+        "humanSessions": 2,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      }
+    }
+  },
+  "records": [
+    {
+      "sessionId": "synthetic-r1",
+      "group": "h1",
+      "label": "human",
+      "split": "reference",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.0,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 0.0,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 0.0,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 0.0,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 0.0,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 0.0,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.0,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-r2",
+      "group": "h2",
+      "label": "human",
+      "split": "reference",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 1.0,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 1.0,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 1.0,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 1.0,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 1.0,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 1.0,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 1.0,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-w1",
+      "group": "h3",
+      "label": "human",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 0.5,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 0.5,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 0.5,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 0.5,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-w2",
+      "group": "h4",
+      "label": "human",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 0.5,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 0.5,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 0.5,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 0.5,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-n1",
+      "group": "normal",
+      "label": "agentNormal",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 2.0,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 2.0,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 2.0,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 2.0,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 2.0,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 2.0,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 2.0,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-n2",
+      "group": "normal",
+      "label": "agentNormal",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 2.0,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 2.0,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 2.0,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 2.0,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 2.0,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 2.0,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 2.0,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-i1",
+      "group": "informed",
+      "label": "agentInformed",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 0.5,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 0.5,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 0.5,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 0.5,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-i2",
+      "group": "informed",
+      "label": "agentInformed",
+      "split": "weighting",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 0.5,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 0.5,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 0.5,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 0.5,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    },
+    {
+      "sessionId": "synthetic-e1",
+      "group": "h5",
+      "label": "human",
+      "split": "evaluation",
+      "protocolId": "mvp-v1",
+      "inputMode": "mouse",
+      "surface": "600x360",
+      "features": {
+        "shapeDistance": {
+          "value": 0.5,
+          "reason": null
+        },
+        "orderExcess": {
+          "value": 0.5,
+          "reason": null
+        },
+        "pauseFraction": {
+          "value": 0.5,
+          "reason": null
+        },
+        "turnAngle": {
+          "value": 0.5,
+          "reason": null
+        },
+        "strokeCount": {
+          "value": 0.5,
+          "reason": null
+        },
+        "speedVariation": {
+          "value": 0.5,
+          "reason": null
+        },
+        "trackingError": {
+          "value": 0.5,
+          "reason": null
+        }
+      },
+      "exclusionReason": null
+    }
+  ],
+  "evaluation": [
+    {
+      "sessionId": "synthetic-e1",
+      "results": {
+        "baseline": {
+          "index": 0.0,
+          "lowerBound": 0.0,
+          "upperBound": 0.0,
+          "coverage": 1.0,
+          "message": "Exploratory index. Not a probability or a human/AI verdict.",
+          "flags": {
+            "shapeDistance": false,
+            "orderExcess": false,
+            "pauseFraction": false,
+            "turnAngle": false,
+            "strokeCount": false,
+            "speedVariation": false,
+            "trackingError": false
+          },
+          "families": {
+            "rhythm": {
+              "score": 0.0,
+              "weight": 0.25,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "construction": {
+              "score": 0.0,
+              "weight": 0.25,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "repetition": {
+              "score": 0.0,
+              "weight": 0.25,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "tracking": {
+              "score": 0.0,
+              "weight": 0.25,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            }
+          }
+        },
+        "adapted": {
+          "index": 0.0,
+          "lowerBound": 0.0,
+          "upperBound": 0.0,
+          "coverage": 1.0,
+          "message": "Exploratory index. Not a probability or a human/AI verdict.",
+          "flags": {
+            "shapeDistance": false,
+            "orderExcess": false,
+            "pauseFraction": false,
+            "turnAngle": false,
+            "strokeCount": false,
+            "speedVariation": false,
+            "trackingError": false
+          },
+          "families": {
+            "rhythm": {
+              "score": 0.0,
+              "weight": 0.125,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "construction": {
+              "score": 0.0,
+              "weight": 0.125,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "repetition": {
+              "score": 0.0,
+              "weight": 0.125,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            },
+            "tracking": {
+              "score": 0.0,
+              "weight": 0.125,
+              "contribution": 0.0,
+              "lowerBound": 0.0,
+              "upperBound": 0.0,
+              "missing": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

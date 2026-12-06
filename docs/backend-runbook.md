@@ -301,6 +301,10 @@ The collected human sessions come from three surface sizes (608.885x365.323, 718
 
 The live `/api/analyze` index stays null for these sessions ("No compatible calibration available"). Showing a pooled index in the app would need a contract change.
 
+Before fitting, the script rejects duplicate session IDs and human participant codes assigned to more than one split. The report lists these errors and contains no fitted rules or configurations. Repeated sessions from one person are allowed within the same split; agent groups may span splits when their session IDs are different. Use one stable participant code per person across all laptops. These checks do not change the feature formulas or the planned splits.
+
+The pooled script does not enforce Lab's evaluation sample minimums. Evaluation results remain descriptive, including when exclusions reduce a subgroup to one run. Report the included and excluded sessions alongside the scores. Keep the frozen reports unchanged; check input integrity separately without retuning on evaluation results.
+
 ### Extended features (exploratory)
 
 After the three-feature result was seen, Gabi asked for more features. `extended.py` adds eight, each listed in `CANDIDATES` with the reason a screenshot-driven agent could differ; the list was fixed before their values were computed:
@@ -315,6 +319,20 @@ After the three-feature result was seen, Gabi asked for more features. `extended
 
 The method is the same as `pooled.py`, with weight `max(0, D - F) / 11`. A missing feature is never flagged and adds nothing, so a session missing some features still gets an index from the others. The report goes to `demo/private/reports/extended/`. It is reported next to the three-feature result, never in place of it. Timing features can flag slow typists or people using assistive technology; a flag is not evidence that someone is not human.
 
-### Freeze
+### Separate behavioral index v2
+
+Use the [v2 handoff](echipa/LIVRARE-INDEX-V2.md) for the new grouped index. It reads
+existing labels and splits without changing SQLite and writes a new report:
+
+```powershell
+.venv/Scripts/python.exe scripts/behavioral.py --database data/croco.sqlite3 --pool-surfaces --out ../demo/private/reports/behavioral-v2
+```
+
+This explicitly exploratory reanalysis includes shape, ordered paths, pauses,
+stroke construction and tracking. It does not replace the frozen `final-*`
+reports or activate a v1 calibration. The JSON report can be imported in Lab's
+Expanded index tab. Keep the report private; it contains participant codes.
+
+### Preserving the original freeze
 
 When collection ends: run `backup`, then run the analysis once and keep its report unchanged. With Lab calibration this means baseline, then adapted, then evaluating both once with the same evaluation sessions; with `pooled.py` it means one run per agreed variant. Do not change metadata, splits or rules after seeing evaluation results.
