@@ -6,6 +6,31 @@
 
 **AI evolves. Verification adapts.**
 
+## For judges: open the demo
+
+**[Open CROCO](https://croco-aingels.netlify.app/)**. No installation, account,
+API key or team laptop is required. Use a desktop/laptop with a mouse or trackpad
+to receive a score compatible with the current reference data.
+
+1. Click **Start session** and follow the instructions: draw a tree, track the
+   moving dot, draw a second tree, copy the text and complete the loading screen.
+2. Read **Your result**, compare the drawings and replay the recorded strokes.
+   **About this score** explains the experimental index and demo threshold.
+3. Use **Export session** before refreshing or closing the page if you want to
+   keep the recording. The hosted application does not save sessions.
+
+The first score request after inactivity may take around a minute while the
+hosted backend starts. If needed, use **Retry score**. Green/red describes an
+exploratory comparison, not a verified human/AI identity; overlapping score
+bounds remain inconclusive. Touch/pen input is not calibrated for scoring.
+
+**[Judge's guide: local setup, demo steps and troubleshooting](docs/JUDGES.md)**
+includes copy-ready Windows and macOS/Linux commands. The frozen scoring
+configuration is included in this repository; private participant files are
+not needed. The team development notes below are optional for trying the demo.
+
+## Context și documentația echipei
+
 Prototip experimental pentru Hackathon 2080. Comparăm interacțiunile unor oameni și ale unui agent care vede doar ecranul; explorăm cum se schimbă utilitatea probelor când agentul învață strategia.
 
 **Versiune comună A3/A4 cu analiza descriptivă a desenului, captura cursorului pe toate probele și observarea afișării textului.** Extensia este autorizată de Ioana pentru publicare după auditul datelor. Corecția Anei pentru tracking și protocolul agentului sunt integrate din `44584bf`; backendul Gabrielei rămâne baza analizei și a laboratorului. Rezultatele păstrează suprapunerea, replay-ul și comparația importată. Datele rămân în memorie până la export sau salvare explicită; analiza singură nu le salvează. Interfața este în engleză; ghidurile echipei sunt în română, prompturile și contractele tehnice în engleză. **Ana și Gabi: începeți cu [predarea curentă și pașii de colectare](docs/echipa/LIVRARE-ANALIZA-DESEN-CURSOR.md).** [Predarea A4](docs/echipa/LIVRARE-A4.md), [predarea A3](docs/echipa/LIVRARE-A3.md), [versiunea A2](docs/echipa/LIVRARE-A2.md).
@@ -62,7 +87,8 @@ Rezultatele sunt experimentale: răbdarea, desenul sau privirea nu dovedesc sing
 
 ## Pornirea frontendului
 
-Pentru participanți aflați la distanță, varianta fără backend se construiește cu
+Pentru demo-ul cu scor online folosiți linkul de la începutul README-ului.
+Opțional, pentru colectare fără scor, varianta fără backend se construiește cu
 `npm run build:collection` din `web/`. Se publică numai `web/dist-collection/`.
 Participanții exportă JSON, iar operatorii importă și etichetează local.
 [Pașii de publicare și colectare prin fișiere](docs/echipa/COLECTARE-ONLINE.md).
@@ -94,11 +120,17 @@ npm run build
 ```powershell
 python -m venv api/.venv
 api/.venv/Scripts/python.exe -m pip install -e "./api[dev]"
+$env:CROCO_V3_REPORT_PATH = (Resolve-Path 'api/config/behavioral-v3.public.json').Path
 cd api
 .venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Instalarea se face o dată. La reluare sunt suficiente `cd api` și comanda uvicorn. Configurarea completă, inclusiv comenzile pentru alte sisteme, este în [runbook-ul Gabrielei](docs/backend-runbook.md). Verificarea backendului: din `api/`, `.venv/Scripts/python.exe -m pytest -q`. Integrarea A3 a fost verificată și pe Python 3.14.3.
+Instalarea se face o dată. Într-un terminal nou setați din nou CROCO_V3_REPORT_PATH,
+apoi porniți uvicorn. Variabila de mai sus folosește configurația agregată din repo
+pentru scorul v3, fără raportul privat. Pașii compleți sunt în [ghidul pentru jurați](docs/JUDGES.md).
+Configurarea laboratorului este în [runbook-ul Gabrielei](docs/backend-runbook.md).
+Verificarea backendului: din `api/`, `.venv/Scripts/python.exe -m pytest -q`.
+Integrarea A3 a fost verificată și pe Python 3.14.3.
 
 La rezultate, analiza pornește automat. `Save to server` salvează explicit în SQLite (`api/data/croco.sqlite3`, ignorat de Git); nu este necesar token operator. Pentru un server oprit, păstrați exportul și folosiți `Retry analysis` după pornire.
 
