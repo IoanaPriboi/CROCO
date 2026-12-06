@@ -10,6 +10,7 @@ Read in order: this document -> `types.ts` -> `features.md` for C -> `examples/R
 - `session-v1.schema.json`: JSON Schema 2020-12 for Session (including event shapes).
 - `analysis-v1.schema.json`: JSON Schema 2020-12 for AnalysisResult.
 - `drawing-analysis-v1.schema.json` and `drawing-analysis.md`: descriptive drawing report and exact mathematical definitions, separate from calibrated features.
+- `behavioral-index-v2.schema.json` and `behavioral-index-v2.md`: separate exploratory grouped index using drawing shape, ordered paths, pauses, construction and tracking. It reuses existing recordings and does not activate a legacy WeightConfig.
 - `cursor-capture.md`: viewport sampling, held/unknown positions, timestamps and compatibility rules.
 - `text-display.md`: text presentation versions and raw display observations, without inferred human/AI labels.
 - `data-inventory.md`: why each field is collected, intentional overlap, correlated summaries and collection limits.
@@ -115,6 +116,7 @@ Frontend uses relative `/api` URLs. A configures Vite dev proxy `/api` -> `http:
 | PATCH /api/lab/sessions/{id} | LabMetadata | LabSession |
 | POST /api/lab/recalibrate | RecalibrateRequest | WeightConfig |
 | POST /api/lab/evaluate | EvaluateRequest | EvaluationResponse |
+| POST /api/lab/behavioral-report | BehavioralRequest | BehavioralReport, exploratory v2, no persistence or legacy activation |
 
 Lab endpoints require `Authorization: Bearer <operator token>`. C reads `CROCO_OPERATOR_TOKEN` from the process environment; absent token disables lab endpoints (503), wrong/missing authorization gives 401. Token is entered in A's lab screen, kept only in memory and never exported or bundled. Participant uploads cannot assign labels or splits. Server verifies metadata constraints; human/agent labels are operator-supplied provenance, not biometric truth.
 

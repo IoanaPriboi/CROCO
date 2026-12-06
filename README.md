@@ -95,6 +95,14 @@ La rezultate, analiza pornește automat. `Save to server` salvează explicit în
 
 ## Laboratorul A4
 
+Extensia nouă: `Lab > Expanded index` compară ritmul desenării, construcția
+traseului, forma și ordinea celor doi copaci, plus urmărirea țintei. Selecția
+factorilor și ponderile sunt calculate în Python din reference/weighting;
+evaluation este afișat separat ca reanaliză exploratorie. Formulele vechi nu sunt
+înlocuite sau activate implicit. Gabi poate rula aceeași analiză pe SQLite local
+și trimite numai raportul JSON, care se deschide prin `Open expanded report`.
+Pași exacți: [predarea indexului v2](docs/echipa/LIVRARE-INDEX-V2.md).
+
 Butonul `Lab` apare pe început și rezultate, niciodată în timpul unei probe. La revenire, sesiunea și comparația importată sunt păstrate, iar analiza este actualizată.
 
 Revizia curentă păstrează apăsările/mișcările pointerului și zona interacțiunii din loading și adaugă `cursorSample` la interval nominal de 50 ms pe fiecare probă activă, inclusiv între trasări. În rezultate, `Session details and events` filtrează proba și canalul. Textul static distorsionat are caractere de 6-8 CSS px, marker `static-distorted-v5-6to8px-seeded`, cu un cod de șase caractere derivat din challengeSeed și observarea schimbărilor de afișare. Zoomul nu este dovadă de umanitate. Mărirea simulată prin Chrome a fost verificată; aceasta nu înlocuiește o verificare manuală a zoomului desktop. `Analyze drawing process` oferă măsurători descriptive Python, fără ponderi noi. Sesiunile vechi rămân valide; lipsa unui canal înseamnă nemăsurat, nu lipsa reacției. [Predarea curentă](docs/echipa/LIVRARE-INTEGRARE-TEXT-C4.md).

@@ -71,6 +71,42 @@ export type AnalysisResult = {
 };
 export type HealthResponse = { status: 'ok' };
 
+/** Exploratory v2 report. Does not replace or activate a v1 WeightConfig. */
+export type BehavioralFactorId = 'shapeDistance' | 'orderExcess' | 'pauseFraction' | 'turnAngle' | 'strokeCount' | 'speedVariation' | 'trackingError';
+export type BehavioralFamilyId = 'rhythm' | 'construction' | 'repetition' | 'tracking';
+export type BehavioralPhase = 'baseline' | 'adapted';
+export type BehavioralRequest = { sessionIds: string[]; poolSurfaces: boolean };
+export type BehavioralFactorRule = {
+  family: BehavioralFamilyId; label: string; unit: string; lower: number | null; upper: number | null;
+  referencePeople: number; referenceSessions: number; retained: boolean; reason: string | null; redundantWith: BehavioralFactorId | null;
+};
+export type BehavioralRecord = {
+  sessionId: string; group: string; label: 'human' | 'agentNormal' | 'agentInformed'; split: 'reference' | 'weighting' | 'evaluation';
+  protocolId: ProtocolId; inputMode: InputMode; surface: string | null;
+  features: Record<BehavioralFactorId, FeatureValue>; exclusionReason: string | null;
+};
+export type BehavioralFamilyCalibration = {
+  weight: number | null; reason: string | null; humanMean: number | null; normalMean: number | null; informedMean: number | null;
+  humanPeople: number; humanSessions: number; normalRuns: number; informedRuns: number; excludedIds: string[];
+};
+export type BehavioralContribution = {
+  score: number | null; weight: number | null; contribution: number | null;
+  lowerBound: number | null; upperBound: number | null; missing: BehavioralFactorId[];
+};
+export type BehavioralScore = {
+  index: number | null; lowerBound: number | null; upperBound: number | null; coverage: number | null; message: string;
+  flags: Record<BehavioralFactorId, boolean | null>; families: Record<BehavioralFamilyId, BehavioralContribution>;
+};
+export type BehavioralReport = {
+  analysisVersion: 'behavioral-index-v2'; exploratory: true; configVersion: string; poolSurfaces: boolean;
+  protocolId: ProtocolId | null; inputMode: InputMode | null; surfaces: string[]; notes: string[];
+  factors: Record<BehavioralFactorId, BehavioralFactorRule>;
+  correlations: { left: BehavioralFactorId; right: BehavioralFactorId; rho: number | null; people: number }[];
+  phases: Record<BehavioralPhase, Record<BehavioralFamilyId, BehavioralFamilyCalibration>>;
+  records: BehavioralRecord[];
+  evaluation: { sessionId: string; results: Record<BehavioralPhase, BehavioralScore> }[];
+};
+
 /** Descriptive drawing metrics. Not calibrated FeatureId entries. */
 export type DrawingMetricId =
   | 'strokeCount' | 'taskDurationMs' | 'initialDelayMs' | 'contactDurationMs'

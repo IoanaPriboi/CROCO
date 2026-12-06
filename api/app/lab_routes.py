@@ -31,10 +31,19 @@ from .models import (
     WeightConfig,
 )
 from .storage import Storage, get_storage
+from .behavioral import build_report
+from .behavioral_models import BehavioralRequest, BehavioralReport
 
 router = APIRouter(prefix='/api/lab', dependencies=[Depends(require_operator)])
 
 SYNTHETIC_PREFIX = 'synthetic-'
+
+
+@router.post('/behavioral-report', response_model=BehavioralReport)
+def behavioral_report(request: BehavioralRequest, storage: Storage = Depends(get_storage)) -> BehavioralReport:
+    """Exploratory v2 report only. Never activates or overwrites a legacy config."""
+    items = _load(storage, request.sessionIds, 'Behavioral report')
+    return build_report(list(items.values()), pool_surfaces=request.poolSurfaces)
 
 
 def _raise(exc: CalibrationError) -> None:

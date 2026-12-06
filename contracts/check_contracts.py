@@ -89,11 +89,13 @@ def main():
     session_schema = load(ROOT / 'session-v1.schema.json')
     analysis_schema = load(ROOT / 'analysis-v1.schema.json')
     drawing_schema = load(ROOT / 'drawing-analysis-v1.schema.json')
-    for schema in [session_schema, analysis_schema, drawing_schema]:
+    behavioral_schema = load(ROOT / 'behavioral-index-v2.schema.json')
+    for schema in [session_schema, analysis_schema, drawing_schema, behavioral_schema]:
         Draft202012Validator.check_schema(schema)
     session_validator = Draft202012Validator(session_schema, format_checker=FormatChecker())
     analysis_validator = Draft202012Validator(analysis_schema)
     drawing_validator = Draft202012Validator(drawing_schema)
+    behavioral_validator = Draft202012Validator(behavioral_schema)
     declarations = (ROOT / 'types.ts').read_text(encoding='utf-8')
     event_props = session_schema['$defs']['TrialEvent']['properties']
     enum_pairs = {
@@ -106,6 +108,8 @@ def main():
         'FeatureId': list(analysis_schema['properties']['features']['properties']),
         'DrawingMetricId': drawing_schema['$defs']['DrawingTreeReport']['properties']['metrics']['required'],
         'DrawingComparisonId': drawing_schema['properties']['comparison']['required'],
+        'BehavioralFactorId': behavioral_schema['$defs']['BehavioralRecord']['properties']['features']['propertyNames']['enum'],
+        'BehavioralFamilyId': behavioral_schema['$defs']['FactorRule']['properties']['family']['enum'],
     }
     for type_name, expected in enum_pairs.items():
         match = re.search(r'export type ' + type_name + r'\s*=([^;]+);', declarations)
@@ -129,6 +133,10 @@ def main():
         if 'schemaVersion' in payload:
             session_validator.validate(payload)
             check_lifecycle(payload)
+        elif payload.get('analysisVersion') == 'behavioral-index-v2':
+            behavioral_validator.validate(payload)
+            assert payload['exploratory'] is True
+            assert all(row['sessionId'].startswith('synthetic-') for row in payload['records'])
         elif 'analysisVersion' in payload:
             drawing_validator.validate(payload)
             assert payload['descriptiveOnly'] is True
@@ -151,7 +159,7 @@ def main():
                 pass
             else:
                 raise AssertionError(f"Expected lifecycle rejection: {case['file']}")
-    print(f'PASS: 3 schemas, {len(enum_pairs)} shared enums, {len(shapes)} field maps, {valid_count} valid fixtures, {len(cases)} rejected fixtures.')
+    print(f'PASS: 4 schemas, {len(enum_pairs)} shared enums, {len(shapes)} field maps, {valid_count} valid fixtures, {len(cases)} rejected fixtures.')
 
 
 if __name__ == '__main__':

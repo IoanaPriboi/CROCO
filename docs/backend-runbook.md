@@ -305,6 +305,20 @@ Before fitting, the script rejects duplicate session IDs and human participant c
 
 The pooled script does not enforce Lab's evaluation sample minimums. Evaluation results remain descriptive, including when exclusions reduce a subgroup to one run. Report the included and excluded sessions alongside the scores. Keep the frozen reports unchanged; check input integrity separately without retuning on evaluation results.
 
-### Freeze
+### Separate behavioral index v2
+
+Use the [v2 handoff](echipa/LIVRARE-INDEX-V2.md) for the new grouped index. It reads
+existing labels and splits without changing SQLite and writes a new report:
+
+```powershell
+.venv/Scripts/python.exe scripts/behavioral.py --database data/croco.sqlite3 --pool-surfaces --out ../demo/private/reports/behavioral-v2
+```
+
+This explicitly exploratory reanalysis includes shape, ordered paths, pauses,
+stroke construction and tracking. It does not replace the frozen `final-*`
+reports or activate a v1 calibration. The JSON report can be imported in Lab's
+Expanded index tab. Keep the report private; it contains participant codes.
+
+### Preserving the original freeze
 
 When collection ends: run `backup`, then run the analysis once and keep its report unchanged. With Lab calibration this means baseline, then adapted, then evaluating both once with the same evaluation sessions; with `pooled.py` it means one run per agreed variant. Do not change metadata, splits or rules after seeing evaluation results.

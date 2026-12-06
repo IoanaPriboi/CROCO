@@ -4,6 +4,7 @@ import { ApiRequestError, evaluate, listLabSessions, recalibrate, setLabMetadata
 import { WeightsTable, displayNumber, featureLabels } from '../results/WeightsTable';
 import { comparisonProblem } from '../results/labComparison';
 import { LabMetadataEditor } from './LabMetadataEditor';
+import { BehavioralLab } from './BehavioralLab';
 
 const message = (error: unknown) => error instanceof Error ? error.message : 'The laboratory request failed.';
 export function Lab({ onClose }: { onClose: () => void }) {
@@ -35,7 +36,7 @@ export function Lab({ onClose }: { onClose: () => void }) {
 
 function Workspace({ token, initialItems, onDisconnect }: { token: string; initialItems: LabSession[]; onDisconnect: (reason?: string) => void }) {
   const [items, setItems] = useState(initialItems);
-  const [tab, setTab] = useState<'Sessions' | 'Calibration' | 'Evaluation'>('Sessions');
+  const [tab, setTab] = useState<'Sessions' | 'Calibration' | 'Evaluation' | 'Expanded index'>('Sessions');
   const [selected, setSelected] = useState<string[]>([]);
   const [configs, setConfigs] = useState<WeightConfig[]>([]);
   const [baselineVersion, setBaselineVersion] = useState('');
@@ -81,10 +82,11 @@ function Workspace({ token, initialItems, onDisconnect }: { token: string; initi
     void run('Evaluating...', () => Promise.all(versions.map(configVersion => evaluate({ configVersion, sessionIds: evaluationIds }, token))), setEvaluations);
   }
   return <>
-    <div className="lab-toolbar"><nav aria-label="Laboratory sections">{(['Sessions', 'Calibration', 'Evaluation'] as const).map(name => <button key={name} className="button secondary" aria-pressed={tab === name} disabled={!!busy} onClick={() => { setTab(name); setError(''); setNotice(''); }}>{name}</button>)}</nav>
+    <div className="lab-toolbar"><nav aria-label="Laboratory sections">{(['Sessions', 'Calibration', 'Evaluation', 'Expanded index'] as const).map(name => <button key={name} className="button secondary" aria-pressed={tab === name} disabled={!!busy} onClick={() => { setTab(name); setError(''); setNotice(''); }}>{name}</button>)}</nav>
       <button className="button secondary" onClick={() => onDisconnect()}>Disconnect</button></div>
     {busy && <p role="status">{busy}</p>}{error && <p className="error-message" role="alert">{error}</p>}{notice && <p role="status" className="result-note">{notice}</p>}
     <p className="result-note">Selected: {referenceIds.length} reference, {weightingIds.length} human/normal weighting, {informedIds.length} informed weighting, {evaluationIds.length} evaluation.</p>
+    {tab === 'Expanded index' && <BehavioralLab token={token} sessionIds={selected} onDisconnect={onDisconnect} />}
     {tab === 'Sessions' && <section><div className="screen-heading"><h2>Saved sessions</h2><button className="button secondary" disabled={!!busy} onClick={refresh}>Refresh sessions</button></div>
       <p className="result-note">Assign labels and splits, then select sessions for calibration or evaluation. Labels come from your audit, not the filename.</p>
       {items.length === 0 && <p className="empty-result">No saved sessions. Complete a session and choose Save to server on the results screen.</p>}
