@@ -8,6 +8,7 @@ docs/superpowers/plans/2026-12-05-hackathon-15-ore.md
 node_modules/
 dist/
 web/dist-collection/
+web/dist-public/
 coverage/
 .venv/
 venv/

@@ -35,8 +35,8 @@ def load_fixed_report() -> BehavioralReport:
             'The fixed v3 configuration is unavailable. You can still export your session.') from None
 
 
-def analyze_fixed(session: Session) -> FixedIndexResult:
-    report = load_fixed_report()
+def analyze_fixed(session: Session, report: BehavioralReport | None = None) -> FixedIndexResult:
+    report = load_fixed_report() if report is None else report
     if (session.protocolId, session.inputMode) != (report.protocolId, report.inputMode):
         raise ApiException(422, 'v3-incompatible-cohort',
             'This fixed configuration requires the same protocol and input type as its reference sessions.')

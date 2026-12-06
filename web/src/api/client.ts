@@ -84,7 +84,8 @@ export async function createBehavioralReport(input: BehavioralRequest, token: st
   return report;
 }
 export async function analyzeFixedIndex(session: Session): Promise<FixedIndexResult> {
-  const data = await request('/api/analyze-v3', 'POST', serializeSession(session), undefined, 120000);
+  const origin = (import.meta.env.VITE_SCORING_API_URL ?? '').replace(/\/$/, '');
+  const data = await request(`${origin}/api/analyze-v3`, 'POST', serializeSession(session), undefined, 120000);
   if (!validateFixedIndex(data) || data.sessionId !== session.id) throw new ApiRequestError('Invalid response for the fixed v3 index.');
   return data;
 }

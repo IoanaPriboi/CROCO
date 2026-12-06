@@ -1,0 +1,4 @@
+# Replace this example hostname with the real hostname pointing to the VM.
+croco.203.0.113.10.sslip.io {
+    reverse_proxy 127.0.0.1:8000
+}

@@ -9,8 +9,8 @@ import { EventLog } from './EventLog';
 import { DrawingDetails } from './DrawingDetails';
 import { FixedIndexPanel } from './FixedIndexPanel';
 
-export function SessionPanel({ session, imported, exportLabel = 'Export session', analysisRefresh = 0, collectionOnly = false }: {
-  session: Session; imported: boolean; exportLabel?: string; analysisRefresh?: number; collectionOnly?: boolean;
+export function SessionPanel({ session, imported, exportLabel = 'Export session', analysisRefresh = 0, collectionOnly = false, publicDemo = false }: {
+  session: Session; imported: boolean; exportLabel?: string; analysisRefresh?: number; collectionOnly?: boolean; publicDemo?: boolean;
 }) {
   const [error, setError] = useState('');
   const first = useMemo(() => drawingStrokes(session, 'tree1'), [session]);
@@ -47,7 +47,7 @@ export function SessionPanel({ session, imported, exportLabel = 'Export session'
     <p className="result-note">{collectionOnly
       ? 'Export this session, then send the JSON file and your participant code to the organizer. Nothing is uploaded automatically.'
       : 'Export to keep a copy before closing this page.'}</p>
-    {!collectionOnly && <><AnalysisPanel session={session} refreshKey={analysisRefresh} />
+    {!collectionOnly && !publicDemo && <><AnalysisPanel session={session} refreshKey={analysisRefresh} />
       <DrawingDetails session={session} /></>}
     <details className="session-details">
       <summary>Session details and events</summary>

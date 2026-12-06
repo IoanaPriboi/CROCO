@@ -1,0 +1,762 @@
+{
+  "analysisVersion": "behavioral-index-v3",
+  "exploratory": true,
+  "configVersion": "behavioral-v3-8437aea9bf9f233f",
+  "poolSurfaces": true,
+  "protocolId": "full-v3",
+  "inputMode": "mouse",
+  "surfaces": [
+    "608.88543701171875x365.32293701171875",
+    "718.328125x430.9921875",
+    "840x504"
+  ],
+  "notes": [
+    "Exploratory reanalysis of previously inspected data. Not independent validation.",
+    "The index is not a probability and has no human/bot threshold.",
+    "Eleven fixed candidate budgets; weights are fitted per factor. Correlated factors are screened using human training participants only.",
+    "Missing-data bounds are possible scores, not confidence intervals. Missing input never means bot.",
+    "Small samples, repeated people and agent controller latency limit generalization.",
+    "Evaluation sample minimums are not enforced. Evaluation results are descriptive.",
+    "Unobserved return times after target jumps are missing, never imputed as 5000 ms. Text measures insertion events, not physical key presses.",
+    "Shape compares displayed polylines, including segments rendered across timing gaps. It does not reconstruct unobserved physical motion. Speed still excludes gaps over 200 ms.",
+    "Different surface sizes are pooled. Device and participant effects cannot be separated."
+  ],
+  "factors": {
+    "shapeDistance": {
+      "family": "repetition",
+      "label": "Shape difference",
+      "unit": "drawing-size units",
+      "lower": 0.02579611760886795,
+      "upper": 0.07936798858528124,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "medianPauseMs": {
+      "family": "rhythm",
+      "label": "Median between-stroke pause",
+      "unit": "ms",
+      "lower": 324.1749999988824,
+      "upper": 809.0,
+      "referencePeople": 5,
+      "referenceSessions": 9,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "medianTurnAngleRad": {
+      "family": "construction",
+      "label": "Typical turn angle",
+      "unit": "radians",
+      "lower": 0.0065895854609719666,
+      "upper": 0.09632928074633915,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "medianStraightness": {
+      "family": "construction",
+      "label": "Stroke straightness",
+      "unit": "ratio",
+      "lower": 0.505445067562862,
+      "upper": 0.9615197717897794,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "directionEntropy": {
+      "family": "construction",
+      "label": "Direction entropy",
+      "unit": "normalized entropy",
+      "lower": 0.7243011028081155,
+      "upper": 0.9525035174140077,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "drawSpeedCV": {
+      "family": "rhythm",
+      "label": "Drawing speed variation",
+      "unit": "CV",
+      "lower": 0.39917612326138435,
+      "upper": 1.0941982004655917,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "treeSpeedChange": {
+      "family": "rhythm",
+      "label": "Change in drawing speed",
+      "unit": "ratio",
+      "lower": 0.012352356242487499,
+      "upper": 0.7190760587837192,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "initialDelayMs": {
+      "family": "rhythm",
+      "label": "Delay before drawing",
+      "unit": "ms",
+      "lower": 705.5,
+      "upper": 2582.800000000745,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "trackingError": {
+      "family": "tracking",
+      "label": "Pointer-to-target distance",
+      "unit": "surface diagonals",
+      "lower": 0.005827247615380858,
+      "upper": 0.018433202135886083,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "jumpReacquireMs": {
+      "family": "tracking",
+      "label": "Observed return after target jumps",
+      "unit": "ms",
+      "lower": 416.40000000596046,
+      "upper": 999.3000000007451,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    },
+    "textKeyIntervalMs": {
+      "family": "text",
+      "label": "Single-character insertion interval",
+      "unit": "ms",
+      "lower": 249.70000004768372,
+      "upper": 1877.3999999761581,
+      "referencePeople": 5,
+      "referenceSessions": 10,
+      "retained": true,
+      "reason": null,
+      "redundantWith": null
+    }
+  },
+  "correlations": [
+    {
+      "left": "shapeDistance",
+      "right": "medianPauseMs",
+      "rho": -0.31666666666666665,
+      "people": 9
+    },
+    {
+      "left": "shapeDistance",
+      "right": "medianTurnAngleRad",
+      "rho": -0.28484848484848485,
+      "people": 10
+    },
+    {
+      "left": "shapeDistance",
+      "right": "medianStraightness",
+      "rho": -0.16666666666666666,
+      "people": 9
+    },
+    {
+      "left": "shapeDistance",
+      "right": "directionEntropy",
+      "rho": -0.05454545454545454,
+      "people": 10
+    },
+    {
+      "left": "shapeDistance",
+      "right": "drawSpeedCV",
+      "rho": 0.15151515151515152,
+      "people": 10
+    },
+    {
+      "left": "shapeDistance",
+      "right": "treeSpeedChange",
+      "rho": 0.2,
+      "people": 10
+    },
+    {
+      "left": "shapeDistance",
+      "right": "initialDelayMs",
+      "rho": -0.15151515151515152,
+      "people": 10
+    },
+    {
+      "left": "shapeDistance",
+      "right": "trackingError",
+      "rho": 0.5393939393939394,
+      "people": 10
+    },
+    {
+      "left": "shapeDistance",
+      "right": "jumpReacquireMs",
+      "rho": 0.3333333333333333,
+      "people": 10
+    },
+    {
+      "left": "shapeDistance",
+      "right": "textKeyIntervalMs",
+      "rho": -0.2606060606060606,
+      "people": 10
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "medianTurnAngleRad",
+      "rho": 0.4666666666666667,
+      "people": 9
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "medianStraightness",
+      "rho": 0.06666666666666667,
+      "people": 9
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "directionEntropy",
+      "rho": 0.5,
+      "people": 9
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "drawSpeedCV",
+      "rho": 0.06666666666666667,
+      "people": 9
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "treeSpeedChange",
+      "rho": 0.4166666666666667,
+      "people": 9
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "initialDelayMs",
+      "rho": 0.18333333333333332,
+      "people": 9
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "trackingError",
+      "rho": -0.31666666666666665,
+      "people": 9
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "jumpReacquireMs",
+      "rho": -0.43333333333333335,
+      "people": 9
+    },
+    {
+      "left": "medianPauseMs",
+      "right": "textKeyIntervalMs",
+      "rho": -0.25,
+      "people": 9
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "medianStraightness",
+      "rho": 0.15,
+      "people": 9
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "directionEntropy",
+      "rho": 0.16363636363636364,
+      "people": 10
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "drawSpeedCV",
+      "rho": -0.7090909090909091,
+      "people": 10
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "treeSpeedChange",
+      "rho": 0.41818181818181815,
+      "people": 10
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "initialDelayMs",
+      "rho": -0.4666666666666667,
+      "people": 10
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "trackingError",
+      "rho": -0.7090909090909091,
+      "people": 10
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "jumpReacquireMs",
+      "rho": -0.3333333333333333,
+      "people": 10
+    },
+    {
+      "left": "medianTurnAngleRad",
+      "right": "textKeyIntervalMs",
+      "rho": 0.05454545454545454,
+      "people": 10
+    },
+    {
+      "left": "medianStraightness",
+      "right": "directionEntropy",
+      "rho": -0.5333333333333333,
+      "people": 9
+    },
+    {
+      "left": "medianStraightness",
+      "right": "drawSpeedCV",
+      "rho": -0.3,
+      "people": 9
+    },
+    {
+      "left": "medianStraightness",
+      "right": "treeSpeedChange",
+      "rho": -0.18333333333333332,
+      "people": 9
+    },
+    {
+      "left": "medianStraightness",
+      "right": "initialDelayMs",
+      "rho": 0.2833333333333333,
+      "people": 9
+    },
+    {
+      "left": "medianStraightness",
+      "right": "trackingError",
+      "rho": -0.08333333333333333,
+      "people": 9
+    },
+    {
+      "left": "medianStraightness",
+      "right": "jumpReacquireMs",
+      "rho": 0.03333333333333333,
+      "people": 9
+    },
+    {
+      "left": "medianStraightness",
+      "right": "textKeyIntervalMs",
+      "rho": -0.48333333333333334,
+      "people": 9
+    },
+    {
+      "left": "directionEntropy",
+      "right": "drawSpeedCV",
+      "rho": 0.40606060606060607,
+      "people": 10
+    },
+    {
+      "left": "directionEntropy",
+      "right": "treeSpeedChange",
+      "rho": 0.09090909090909091,
+      "people": 10
+    },
+    {
+      "left": "directionEntropy",
+      "right": "initialDelayMs",
+      "rho": -0.07878787878787878,
+      "people": 10
+    },
+    {
+      "left": "directionEntropy",
+      "right": "trackingError",
+      "rho": -0.11515151515151516,
+      "people": 10
+    },
+    {
+      "left": "directionEntropy",
+      "right": "jumpReacquireMs",
+      "rho": -0.2,
+      "people": 10
+    },
+    {
+      "left": "directionEntropy",
+      "right": "textKeyIntervalMs",
+      "rho": -0.2727272727272727,
+      "people": 10
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "treeSpeedChange",
+      "rho": -0.24848484848484848,
+      "people": 10
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "initialDelayMs",
+      "rho": 0.1393939393939394,
+      "people": 10
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "trackingError",
+      "rho": 0.503030303030303,
+      "people": 10
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "jumpReacquireMs",
+      "rho": 0.34545454545454546,
+      "people": 10
+    },
+    {
+      "left": "drawSpeedCV",
+      "right": "textKeyIntervalMs",
+      "rho": -0.34545454545454546,
+      "people": 10
+    },
+    {
+      "left": "treeSpeedChange",
+      "right": "initialDelayMs",
+      "rho": -0.2727272727272727,
+      "people": 10
+    },
+    {
+      "left": "treeSpeedChange",
+      "right": "trackingError",
+      "rho": -0.2727272727272727,
+      "people": 10
+    },
+    {
+      "left": "treeSpeedChange",
+      "right": "jumpReacquireMs",
+      "rho": -0.3575757575757576,
+      "people": 10
+    },
+    {
+      "left": "treeSpeedChange",
+      "right": "textKeyIntervalMs",
+      "rho": -0.18787878787878787,
+      "people": 10
+    },
+    {
+      "left": "initialDelayMs",
+      "right": "trackingError",
+      "rho": 0.06666666666666667,
+      "people": 10
+    },
+    {
+      "left": "initialDelayMs",
+      "right": "jumpReacquireMs",
+      "rho": -0.5151515151515151,
+      "people": 10
+    },
+    {
+      "left": "initialDelayMs",
+      "right": "textKeyIntervalMs",
+      "rho": -0.15151515151515152,
+      "people": 10
+    },
+    {
+      "left": "trackingError",
+      "right": "jumpReacquireMs",
+      "rho": 0.6,
+      "people": 10
+    },
+    {
+      "left": "trackingError",
+      "right": "textKeyIntervalMs",
+      "rho": 0.07878787878787878,
+      "people": 10
+    },
+    {
+      "left": "jumpReacquireMs",
+      "right": "textKeyIntervalMs",
+      "rho": 0.09090909090909091,
+      "people": 10
+    }
+  ],
+  "phases": {
+    "baseline": {
+      "shapeDistance": {
+        "weight": 0.08181818181818182,
+        "reason": null,
+        "humanMean": 0.1,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "medianPauseMs": {
+        "weight": 0.0,
+        "reason": "insufficient-factor-weighting-data",
+        "humanMean": 0.125,
+        "normalMean": null,
+        "informedMean": null,
+        "humanPeople": 4,
+        "humanSessions": 8,
+        "normalRuns": 0,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "medianTurnAngleRad": {
+        "weight": 0.05454545454545454,
+        "reason": null,
+        "humanMean": 0.4,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "medianStraightness": {
+        "weight": 0.06818181818181818,
+        "reason": null,
+        "humanMean": 0.25,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 4,
+        "humanSessions": 7,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "directionEntropy": {
+        "weight": 0.03636363636363637,
+        "reason": null,
+        "humanMean": 0.1,
+        "normalMean": 0.5,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "drawSpeedCV": {
+        "weight": 0.07272727272727274,
+        "reason": null,
+        "humanMean": 0.2,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "treeSpeedChange": {
+        "weight": 0.0,
+        "reason": null,
+        "humanMean": 0.1,
+        "normalMean": 0.0,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "initialDelayMs": {
+        "weight": 0.07272727272727274,
+        "reason": null,
+        "humanMean": 0.2,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "trackingError": {
+        "weight": 0.07272727272727274,
+        "reason": null,
+        "humanMean": 0.2,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "jumpReacquireMs": {
+        "weight": 0.0,
+        "reason": "insufficient-factor-weighting-data",
+        "humanMean": 0.1,
+        "normalMean": null,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 0,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "textKeyIntervalMs": {
+        "weight": 0.08181818181818182,
+        "reason": null,
+        "humanMean": 0.1,
+        "normalMean": 1.0,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 9,
+        "normalRuns": 2,
+        "informedRuns": 0,
+        "excludedIds": []
+      }
+    },
+    "adapted": {
+      "shapeDistance": {
+        "weight": 0.08181818181818182,
+        "reason": null,
+        "humanMean": 0.1,
+        "normalMean": 1.0,
+        "informedMean": 1.0,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "medianPauseMs": {
+        "weight": 0.0,
+        "reason": "insufficient-factor-weighting-data",
+        "humanMean": 0.125,
+        "normalMean": null,
+        "informedMean": null,
+        "humanPeople": 4,
+        "humanSessions": 8,
+        "normalRuns": 0,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "medianTurnAngleRad": {
+        "weight": 0.05454545454545454,
+        "reason": null,
+        "humanMean": 0.4,
+        "normalMean": 1.0,
+        "informedMean": 1.0,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "medianStraightness": {
+        "weight": 0.06818181818181818,
+        "reason": null,
+        "humanMean": 0.25,
+        "normalMean": 1.0,
+        "informedMean": 1.0,
+        "humanPeople": 4,
+        "humanSessions": 7,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "directionEntropy": {
+        "weight": 0.03636363636363637,
+        "reason": null,
+        "humanMean": 0.1,
+        "normalMean": 0.5,
+        "informedMean": 0.5,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "drawSpeedCV": {
+        "weight": 0.05,
+        "reason": null,
+        "humanMean": 0.2,
+        "normalMean": 1.0,
+        "informedMean": 0.5,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "treeSpeedChange": {
+        "weight": 0.013636363636363636,
+        "reason": null,
+        "humanMean": 0.1,
+        "normalMean": 0.0,
+        "informedMean": 0.5,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "initialDelayMs": {
+        "weight": 0.07272727272727274,
+        "reason": null,
+        "humanMean": 0.2,
+        "normalMean": 1.0,
+        "informedMean": 1.0,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "trackingError": {
+        "weight": 0.07272727272727274,
+        "reason": null,
+        "humanMean": 0.2,
+        "normalMean": 1.0,
+        "informedMean": 1.0,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      },
+      "jumpReacquireMs": {
+        "weight": 0.0,
+        "reason": "insufficient-factor-weighting-data",
+        "humanMean": 0.1,
+        "normalMean": null,
+        "informedMean": null,
+        "humanPeople": 5,
+        "humanSessions": 10,
+        "normalRuns": 0,
+        "informedRuns": 0,
+        "excludedIds": []
+      },
+      "textKeyIntervalMs": {
+        "weight": 0.08181818181818182,
+        "reason": null,
+        "humanMean": 0.1,
+        "normalMean": 1.0,
+        "informedMean": 1.0,
+        "humanPeople": 5,
+        "humanSessions": 9,
+        "normalRuns": 2,
+        "informedRuns": 2,
+        "excludedIds": []
+      }
+    }
+  },
+  "records": [],
+  "evaluation": []
+}
