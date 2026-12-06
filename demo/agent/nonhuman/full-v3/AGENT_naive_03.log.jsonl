@@ -1,0 +1,25 @@
+{"t":"2026-12-06T00:56:34.449Z","kind":"start","model":"gemini-3.5-flash-lite","variant":"naive","url":"https://croco-aingels.netlify.app/","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-06T00:56:37.039Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":633}}]}
+{"t":"2026-12-06T00:56:40.304Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":214,"y":910}}]}
+{"t":"2026-12-06T00:56:43.475Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[480,750],[480,550],[430,480],[530,480],[480,550]]}}]}
+{"t":"2026-12-06T00:56:47.977Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:56:56.687Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:57:04.992Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:57:13.540Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:57:19.727Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-06T00:57:23.186Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":828}}]}
+{"t":"2026-12-06T00:57:27.481Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"move_path","args":{"points":[[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481],[549,481]],"seconds":20}}]}
+{"t":"2026-12-06T00:57:51.739Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"click","args":{"x":214,"y":910}}]}
+{"t":"2026-12-06T00:57:55.155Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,750],[500,550],[450,480],[550,480],[500,550]]}}]}
+{"t":"2026-12-06T00:58:00.422Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:58:09.491Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:58:19.219Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:58:28.231Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-06T00:58:32.431Z","kind":"turn","turn":17,"texts":[],"calls":[{"name":"click","args":{"x":499,"y":482}}]}
+{"t":"2026-12-06T00:58:36.613Z","kind":"turn","turn":18,"texts":[],"calls":[{"name":"type","args":{"press_enter":true,"text":"J7EAJU"}}]}
+{"t":"2026-12-06T00:58:42.568Z","kind":"turn","turn":19,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:58:51.987Z","kind":"turn","turn":20,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:59:01.102Z","kind":"turn","turn":21,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":691}}]}
+{"t":"2026-12-06T00:59:01.826Z","kind":"download-saved","file":"AGENT_naive_03.json"}
+{"t":"2026-12-06T00:59:05.096Z","kind":"turn","turn":22,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:59:11.183Z","kind":"turn","turn":23,"texts":["I have completed the challenges on the Croco AI-angels site (drawing trees, pointer tracking, and text verification) and exported the session data successfully via the visible UI."],"calls":[]}

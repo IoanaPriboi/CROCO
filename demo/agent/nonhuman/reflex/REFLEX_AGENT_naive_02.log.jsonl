@@ -1,0 +1,23 @@
+{"t":"2026-12-06T00:30:52.088Z","kind":"start","model":"gemini-3.5-flash-lite","variant":"naive","url":"http://localhost:5199/reflex.html?mute","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-06T00:30:54.313Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":400}}]}
+{"t":"2026-12-06T00:30:57.965Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:31:07.732Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"press_key","args":{"key":"Space"}}]}
+{"t":"2026-12-06T00:31:11.683Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"click","args":{"x":279,"y":633}}]}
+{"t":"2026-12-06T00:31:15.983Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"scroll","args":{"amount":400,"direction":"down","x":500,"y":500}}]}
+{"t":"2026-12-06T00:31:19.251Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"click","args":{"x":494,"y":813}}]}
+{"t":"2026-12-06T00:31:22.401Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:31:27.647Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:31:32.883Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:31:37.761Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:31:43.498Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:31:48.710Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:31:54.226Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:31:59.505Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:32:05.034Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"wait","args":{"seconds":2}}]}
+{"t":"2026-12-06T00:32:10.261Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"wait","args":{"seconds":3}}]}
+{"t":"2026-12-06T00:32:17.423Z","kind":"turn","turn":17,"texts":[],"calls":[{"name":"scroll","args":{"amount":400,"direction":"down","x":500,"y":500}}]}
+{"t":"2026-12-06T00:32:21.723Z","kind":"turn","turn":18,"texts":[],"calls":[{"name":"scroll","args":{"amount":400,"direction":"down","x":500,"y":500}}]}
+{"t":"2026-12-06T00:32:26.129Z","kind":"turn","turn":19,"texts":[],"calls":[{"name":"click","args":{"x":551,"y":813}}]}
+{"t":"2026-12-06T00:32:26.732Z","kind":"download-saved","file":"REFLEX_AGENT_naive_02.json"}
+{"t":"2026-12-06T00:32:29.916Z","kind":"turn","turn":20,"texts":[],"calls":[{"name":"wait","args":{"seconds":1}}]}
+{"t":"2026-12-06T00:32:35.070Z","kind":"turn","turn":21,"texts":["I have completed the reaction test on the Croco Reflex page with the muted/visual signal configuration, and exported the results via the visible UI."],"calls":[]}

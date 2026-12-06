@@ -1,0 +1,106 @@
+{
+  "format": "croco-reflex-experimental",
+  "formatVersion": 0,
+  "note": "Experimental playground data. Not part of the CROCO session contract v1.",
+  "id": "aef36e85-3564-4514-b22c-86dd105622fe",
+  "createdAt": "2026-12-06T00:31:19.448Z",
+  "status": "complete",
+  "settings": {
+    "signal": "flash",
+    "response": "key",
+    "voiceGuidance": false,
+    "signals": 10,
+    "minDelayMs": 1500,
+    "maxDelayMs": 4000,
+    "missAfterMs": 2000,
+    "anticipationMs": 100
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1.0000000149011612
+  },
+  "trials": [
+    {
+      "index": 1,
+      "delayMs": 1991.676930296399,
+      "signalAtMs": 2000.8999999985099,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 2,
+      "delayMs": 3075.274180472653,
+      "signalAtMs": 7084,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 3,
+      "delayMs": 2552.8481888197407,
+      "signalAtMs": 11651.80000000447,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 4,
+      "delayMs": 3459.5235171547424,
+      "signalAtMs": 17134.89999999851,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 5,
+      "delayMs": 1808.1520390100952,
+      "signalAtMs": 20968.39999999851,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 6,
+      "delayMs": 3946.605689728531,
+      "signalAtMs": 26934.39999999851,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 7,
+      "delayMs": 2056.927534870287,
+      "signalAtMs": 31010.80000000447,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 8,
+      "delayMs": 3490.075772546638,
+      "signalAtMs": 36516.5,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 9,
+      "delayMs": 2246.6158617804617,
+      "signalAtMs": 40795.70000000298,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    },
+    {
+      "index": 10,
+      "delayMs": 3303.7834304540215,
+      "signalAtMs": 46118,
+      "reactionMs": null,
+      "outcome": "miss",
+      "input": null
+    }
+  ],
+  "earlyPresses": []
+}

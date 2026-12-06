@@ -1,0 +1,106 @@
+{
+  "format": "croco-reflex-experimental",
+  "formatVersion": 0,
+  "note": "Experimental playground data. Not part of the CROCO session contract v1.",
+  "id": "36f53dff-9be1-4e19-895d-36019c103d0d",
+  "createdAt": "2026-12-06T00:42:19.228Z",
+  "status": "complete",
+  "settings": {
+    "signal": "flash",
+    "response": "key",
+    "voiceGuidance": true,
+    "signals": 10,
+    "minDelayMs": 1500,
+    "maxDelayMs": 4000,
+    "missAfterMs": 2000,
+    "anticipationMs": 100
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1.0000000149011612
+  },
+  "trials": [
+    {
+      "index": 1,
+      "delayMs": 1664.5257909339998,
+      "signalAtMs": 1665,
+      "reactionMs": 339,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 2,
+      "delayMs": 2173.253437149206,
+      "signalAtMs": 4181.70000000298,
+      "reactionMs": 269.8999999985099,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 3,
+      "delayMs": 3430.5395018300123,
+      "signalAtMs": 7882.80000000447,
+      "reactionMs": 418.8999999985099,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 4,
+      "delayMs": 3622.5831335308803,
+      "signalAtMs": 11931.60000000149,
+      "reactionMs": 346.6000000014901,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 5,
+      "delayMs": 3364.2336139688814,
+      "signalAtMs": 15650.30000000447,
+      "reactionMs": 348.29999999701977,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 6,
+      "delayMs": 3383.4385140925588,
+      "signalAtMs": 19383.5,
+      "reactionMs": 343.20000000298023,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 7,
+      "delayMs": 1528.290864613344,
+      "signalAtMs": 21264.90000000596,
+      "reactionMs": 319.79999999701977,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 8,
+      "delayMs": 2314.1311895309,
+      "signalAtMs": 23899.60000000149,
+      "reactionMs": 395.20000000298023,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 9,
+      "delayMs": 2628.681393691113,
+      "signalAtMs": 26926.60000000149,
+      "reactionMs": 423.8999999985099,
+      "input": "key:Space",
+      "outcome": "hit"
+    },
+    {
+      "index": 10,
+      "delayMs": 2848.291725102908,
+      "signalAtMs": 30200.20000000298,
+      "reactionMs": 358.3999999985099,
+      "input": "key:Space",
+      "outcome": "hit"
+    }
+  ],
+  "earlyPresses": []
+}

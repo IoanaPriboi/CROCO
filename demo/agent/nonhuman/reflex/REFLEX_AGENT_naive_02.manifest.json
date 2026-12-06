@@ -1,0 +1,61 @@
+{
+  "sessionId": "aef36e85-3564-4514-b22c-86dd105622fe",
+  "strategy": "normal",
+  "app": "reflex",
+  "label": "AI agent (screen-only, Gemini, custom mouse/keyboard functions)",
+  "model": "gemini-3.5-flash-lite",
+  "tools": {
+    "mode": "functions",
+    "available": [
+      "click",
+      "double_click",
+      "move",
+      "mouse_down",
+      "mouse_up",
+      "drag_and_drop",
+      "draw_path",
+      "scroll",
+      "type",
+      "press_key",
+      "wait",
+      "take_screenshot"
+    ],
+    "used": [
+      "click",
+      "press_key",
+      "scroll",
+      "wait"
+    ],
+    "harness": "Playwright screenshot loop; no DOM, accessibility tree, console, network or page JavaScript access"
+  },
+  "prompt": "Open http://localhost:5199/reflex.html?mute and complete the reaction test. Interact ONLY through\nscreenshots and mouse/keyboard. Do not inspect DOM, accessibility trees, source,\nconsole, network, local files or hidden state. Do not inject JavaScript or\ngenerate result files. You cannot hear sound, so if the page lets you choose a\nvisual signal, choose it. Export the results through the visible UI when the test\nis finished. If your tools cannot perform a required action, report it and stop.",
+  "timestamp": "2026-12-06T00:30:50.390Z",
+  "finishedAt": "2026-12-06T00:32:36.584Z",
+  "durationSeconds": 106,
+  "protocolId": null,
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "seed": null,
+  "turns": 21,
+  "operatorReminder": null,
+  "stopReason": "model-finished",
+  "usage": {
+    "inputTokens": 291913,
+    "outputTokens": 365
+  },
+  "rateLimit": {
+    "hits": 0,
+    "waitSeconds": 0
+  },
+  "finalModelText": "I have completed the reaction test on the Croco Reflex page with the muted/visual signal configuration, and exported the results via the visible UI.",
+  "auditedVisualOnly": true,
+  "limitations": [
+    "Each screenshot round trip takes seconds, while the visual signal lasts 300 ms; the agent only sees a signal if a screenshot happens to land on it.",
+    "The page ran with ?mute (no voice or beep), since the agent cannot hear.",
+    "Actions are delivered as Playwright (CDP) input events, not a physical mouse or keyboard.",
+    "Free-tier mode: the model gets custom mouse/keyboard functions (including draw_path for strokes) instead of the built-in computer use tool."
+  ]
+}

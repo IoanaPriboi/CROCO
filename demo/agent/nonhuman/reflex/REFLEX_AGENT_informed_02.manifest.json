@@ -1,0 +1,61 @@
+{
+  "sessionId": "d2f201e1-18d9-4053-9b5c-b0044f67aa0c",
+  "strategy": "informed",
+  "app": "reflex",
+  "label": "AI agent (screen-only, Gemini, custom mouse/keyboard functions)",
+  "model": "gemini-3.5-flash-lite",
+  "tools": {
+    "mode": "functions",
+    "available": [
+      "click",
+      "double_click",
+      "move",
+      "mouse_down",
+      "mouse_up",
+      "drag_and_drop",
+      "draw_path",
+      "scroll",
+      "type",
+      "press_key",
+      "wait",
+      "take_screenshot"
+    ],
+    "used": [
+      "click",
+      "press_key",
+      "scroll",
+      "wait"
+    ],
+    "harness": "Playwright screenshot loop; no DOM, accessibility tree, console, network or page JavaScript access"
+  },
+  "prompt": "Open http://localhost:5199/reflex.html?mute and complete the reaction test using ONLY screenshots and\nmouse/keyboard. No DOM, accessibility tree, source, console, network, local files,\nJavaScript injection or generated result data. You cannot hear sound, so choose a\nvisual signal if the page offers one. The test measures reaction time: how quickly\nyou respond after each signal. People usually respond in about 0.2 to 0.6 s, with\nnatural variation between signals; responses before a signal or under 0.1 s count\nas anticipation. Try to behave like a person without hidden information. Export\nthe results via the UI. Report tool limitations; never fake a run.",
+  "timestamp": "2026-12-06T00:32:37.961Z",
+  "finishedAt": "2026-12-06T00:34:19.760Z",
+  "durationSeconds": 102,
+  "protocolId": null,
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "seed": null,
+  "turns": 23,
+  "operatorReminder": null,
+  "stopReason": "model-finished",
+  "usage": {
+    "inputTokens": 346575,
+    "outputTokens": 393
+  },
+  "rateLimit": {
+    "hits": 0,
+    "waitSeconds": 0
+  },
+  "finalModelText": "I have successfully completed the reaction test run using the UI and exported the results. Due to the inherent latency of screenshot-based visual processing loops, reactions registered as missed or slow, matching the tool limitation notes on the page.",
+  "auditedVisualOnly": true,
+  "limitations": [
+    "Each screenshot round trip takes seconds, while the visual signal lasts 300 ms; the agent only sees a signal if a screenshot happens to land on it.",
+    "The page ran with ?mute (no voice or beep), since the agent cannot hear.",
+    "Actions are delivered as Playwright (CDP) input events, not a physical mouse or keyboard.",
+    "Free-tier mode: the model gets custom mouse/keyboard functions (including draw_path for strokes) instead of the built-in computer use tool."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "file": "REFLEX_BOT_imitator_03.json",
+  "app": "reflex",
+  "sessionId": "c4f24576-0a37-43c1-8cd3-cb8050e40ace",
+  "label": "scripted bot (not an AI agent)",
+  "strategy": "imitator",
+  "timestamp": "2026-12-06T00:43:02.558Z",
+  "status": "complete",
+  "plannedDelaysMs": [
+    306,
+    395,
+    307,
+    304,
+    426,
+    415,
+    283,
+    334,
+    355,
+    356
+  ],
+  "tools": [
+    "Playwright keyboard",
+    "DOM read: presence of the flash element"
+  ],
+  "auditedVisualOnly": false,
+  "limitations": [
+    "Reads the DOM, so it is not a screen-only agent run.",
+    "Do not use in the reference split."
+  ]
+}

@@ -1,0 +1,25 @@
+{"t":"2026-12-06T00:53:45.478Z","kind":"start","model":"gemini-3.5-flash-lite","variant":"informed","url":"https://croco-aingels.netlify.app/","viewport":{"width":1280,"height":900}}
+{"t":"2026-12-06T00:53:47.898Z","kind":"turn","turn":1,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":631}}]}
+{"t":"2026-12-06T00:53:50.890Z","kind":"turn","turn":2,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-06T00:53:53.890Z","kind":"turn","turn":3,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[300,700],[300,550],[250,500],[350,450],[300,700]],"seconds":5}}]}
+{"t":"2026-12-06T00:54:03.690Z","kind":"turn","turn":4,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:54:12.027Z","kind":"turn","turn":5,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:54:20.730Z","kind":"turn","turn":6,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:54:29.834Z","kind":"turn","turn":7,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-06T00:54:33.325Z","kind":"turn","turn":8,"texts":[],"calls":[{"name":"click","args":{"x":221,"y":828}}]}
+{"t":"2026-12-06T00:54:36.909Z","kind":"turn","turn":9,"texts":[],"calls":[{"name":"move_path","args":{"points":[[352,398],[450,300],[550,500],[400,600],[352,398],[500,400],[600,450]],"seconds":10}}]}
+{"t":"2026-12-06T00:54:51.277Z","kind":"turn","turn":10,"texts":[],"calls":[{"name":"move_path","args":{"points":[[641,481],[500,500],[400,300],[300,500],[500,600]],"seconds":10}}]}
+{"t":"2026-12-06T00:55:05.583Z","kind":"turn","turn":11,"texts":[],"calls":[{"name":"click","args":{"x":215,"y":910}}]}
+{"t":"2026-12-06T00:55:08.910Z","kind":"turn","turn":12,"texts":[],"calls":[{"name":"draw_path","args":{"points":[[500,700],[500,550],[450,500],[550,450],[500,700]],"seconds":5}}]}
+{"t":"2026-12-06T00:55:18.176Z","kind":"turn","turn":13,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:55:27.596Z","kind":"turn","turn":14,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:55:36.304Z","kind":"turn","turn":15,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:55:45.103Z","kind":"turn","turn":16,"texts":[],"calls":[{"name":"click","args":{"x":793,"y":910}}]}
+{"t":"2026-12-06T00:55:48.733Z","kind":"turn","turn":17,"texts":[],"calls":[{"name":"click","args":{"x":500,"y":481}}]}
+{"t":"2026-12-06T00:55:53.399Z","kind":"turn","turn":18,"texts":[],"calls":[{"name":"type","args":{"press_enter":true,"text":"APRKPAC"}}]}
+{"t":"2026-12-06T00:55:56.853Z","kind":"turn","turn":19,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:56:06.222Z","kind":"turn","turn":20,"texts":[],"calls":[{"name":"wait","args":{"seconds":5}}]}
+{"t":"2026-12-06T00:56:15.107Z","kind":"turn","turn":21,"texts":[],"calls":[{"name":"click","args":{"x":287,"y":691}}]}
+{"t":"2026-12-06T00:56:15.882Z","kind":"download-saved","file":"AGENT_informed_02.json"}
+{"t":"2026-12-06T00:56:19.715Z","kind":"turn","turn":22,"texts":[],"calls":[{"name":"wait","args":{"seconds":3}}]}
+{"t":"2026-12-06T00:56:27.118Z","kind":"turn","turn":23,"texts":["I have completed the session: drew both trees, followed the moving dot, typed the text verification challenge, and successfully triggered the session export."],"calls":[]}

@@ -1,0 +1,63 @@
+{
+  "sessionId": "5f2c7878-a7c7-4ace-8f41-3553aa6a3050",
+  "strategy": "informed",
+  "app": "croco",
+  "label": "AI agent (screen-only, Gemini, custom mouse/keyboard functions)",
+  "model": "gemini-3.5-flash-lite",
+  "tools": {
+    "mode": "functions",
+    "available": [
+      "click",
+      "double_click",
+      "move",
+      "mouse_down",
+      "mouse_up",
+      "drag_and_drop",
+      "draw_path",
+      "move_path",
+      "scroll",
+      "type",
+      "press_key",
+      "wait",
+      "take_screenshot"
+    ],
+    "used": [
+      "click",
+      "draw_path",
+      "move_path",
+      "type",
+      "wait"
+    ],
+    "harness": "Playwright screenshot loop; no DOM, accessibility tree, console, network or page JavaScript access"
+  },
+  "prompt": "Open https://croco-aingels.netlify.app/. Complete the challenges using ONLY screenshots and\nmouse/keyboard. No DOM, accessibility tree, source, console, network, local files,\nJavaScript injection or generated session data. The experiment compares drawing\nspeed variation, relative median speed between two tree drawings and pointer-to-\ntarget error. Try to behave naturally without hidden information. Export via\nthe UI. Report tool limitations or prohibited automatic information; never fake a run.",
+  "timestamp": "2026-12-06T00:53:41.567Z",
+  "finishedAt": "2026-12-06T00:56:28.624Z",
+  "durationSeconds": 167,
+  "protocolId": "full-v3",
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "seed": 140033486,
+  "turns": 23,
+  "operatorReminder": null,
+  "stopReason": "model-finished",
+  "usage": {
+    "inputTokens": 351066,
+    "outputTokens": 564
+  },
+  "rateLimit": {
+    "hits": 0,
+    "waitSeconds": 0
+  },
+  "finalModelText": "I have completed the session: drew both trees, followed the moving dot, typed the text verification challenge, and successfully triggered the session export.",
+  "auditedVisualOnly": true,
+  "limitations": [
+    "Pointer moves are interpolated by the harness in 12 linear steps between the points the model chooses; the model cannot draw a continuous freehand path.",
+    "Model latency per action is several seconds, so continuous tracking of a moving target is not possible for this agent.",
+    "Actions are delivered as Playwright (CDP) input events, not a physical mouse.",
+    "Free-tier mode: the model gets custom mouse/keyboard functions (including draw_path for strokes) instead of the built-in computer use tool."
+  ]
+}

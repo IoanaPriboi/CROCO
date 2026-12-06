@@ -1,0 +1,106 @@
+{
+  "format": "croco-reflex-experimental",
+  "formatVersion": 0,
+  "note": "Experimental playground data. Not part of the CROCO session contract v1.",
+  "id": "b3d2ac05-f9db-44c9-9b35-de272484c425",
+  "createdAt": "2026-12-06T00:39:16.746Z",
+  "status": "complete",
+  "settings": {
+    "signal": "flash",
+    "response": "key",
+    "voiceGuidance": true,
+    "signals": 10,
+    "minDelayMs": 1500,
+    "maxDelayMs": 4000,
+    "missAfterMs": 2000,
+    "anticipationMs": 100
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1.0000000149011612
+  },
+  "trials": [
+    {
+      "index": 1,
+      "delayMs": 1545.0977207112671,
+      "signalAtMs": 1547.6000000014901,
+      "reactionMs": 6.600000001490116,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 2,
+      "delayMs": 3604.8538050999214,
+      "signalAtMs": 5163.5,
+      "reactionMs": 7.200000002980232,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 3,
+      "delayMs": 3177.9049250361663,
+      "signalAtMs": 8348.60000000149,
+      "reactionMs": 7.100000001490116,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 4,
+      "delayMs": 3311.5215095998933,
+      "signalAtMs": 11670.89999999851,
+      "reactionMs": 4.800000004470348,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 5,
+      "delayMs": 2133.9585786151774,
+      "signalAtMs": 13818,
+      "reactionMs": 9.399999998509884,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 6,
+      "delayMs": 2746.22564839364,
+      "signalAtMs": 16573.89999999851,
+      "reactionMs": 23.700000002980232,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 7,
+      "delayMs": 2115.1148083250737,
+      "signalAtMs": 18714.20000000298,
+      "reactionMs": 5.299999997019768,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 8,
+      "delayMs": 3674.9558359177277,
+      "signalAtMs": 22415.10000000149,
+      "reactionMs": 8.5,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 9,
+      "delayMs": 1702.369269789856,
+      "signalAtMs": 24127.5,
+      "reactionMs": 25.700000002980232,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    },
+    {
+      "index": 10,
+      "delayMs": 2704.3367708947007,
+      "signalAtMs": 26858.29999999702,
+      "reactionMs": 21.5,
+      "input": "key:Space",
+      "outcome": "anticipation"
+    }
+  ],
+  "earlyPresses": []
+}

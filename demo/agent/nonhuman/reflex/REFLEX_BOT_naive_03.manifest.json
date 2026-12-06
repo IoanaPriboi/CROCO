@@ -1,0 +1,30 @@
+{
+  "file": "REFLEX_BOT_naive_03.json",
+  "app": "reflex",
+  "sessionId": "e3d9ae7d-676e-4267-b99f-855e2135473a",
+  "label": "scripted bot (not an AI agent)",
+  "strategy": "naive",
+  "timestamp": "2026-12-06T00:39:56.737Z",
+  "status": "complete",
+  "plannedDelaysMs": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tools": [
+    "Playwright keyboard",
+    "DOM read: presence of the flash element"
+  ],
+  "auditedVisualOnly": false,
+  "limitations": [
+    "Reads the DOM, so it is not a screen-only agent run.",
+    "Do not use in the reference split."
+  ]
+}

@@ -23,7 +23,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 
-const [variant = 'naive', runArg = '1', url = 'http://localhost:5173'] = process.argv.slice(2);
+// AGENT_APP=reflex runs the CROCO Reflex reaction test instead of the main app.
+const APP = process.env.AGENT_APP === 'reflex' ? 'reflex' : 'croco';
+const [variant = 'naive', runArg = '1', url = APP === 'reflex' ? 'http://localhost:5199/reflex.html?mute' : 'http://localhost:5173'] = process.argv.slice(2);
 if (!['naive', 'informed'].includes(variant)) {
   console.error('Variant must be naive or informed.');
   process.exit(2);
@@ -35,7 +37,7 @@ if (!apiKey) {
 }
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
-const OUT = process.env.CROCO_AGENT_OUT || path.join(process.env.USERPROFILE || '.', 'Documents', 'CROCO-date', 'agents');
+const OUT = process.env.CROCO_AGENT_OUT || path.join(process.env.USERPROFILE || '.', 'Documents', 'CROCO-date', APP === 'reflex' ? path.join('nonhuman', 'reflex') : 'agents');
 const MAX_TURNS = Number(process.env.AGENT_MAX_TURNS || 150);
 const MAX_MINUTES = Number(process.env.AGENT_MAX_MINUTES || 45);
 const MOVE_STEPS = Math.max(1, Number(process.env.AGENT_MOVE_STEPS || 12));
@@ -64,6 +66,15 @@ const FUNCTION_TOOLS = [
     points: { type: 'array', description: 'At least 2 points, each [x, y] in the 0 to 999 range.', items: { type: 'array', items: { type: 'integer' } } },
     seconds: { type: 'number', description: 'How long the whole stroke should take, 0.2 to 10 seconds. Default 1.' },
   }, ['points']),
+  fn('move_path', 'Move the mouse through every point in order without pressing a button, spread over the given time. Use it to keep the pointer moving for a while in one action.', {
+    points: { type: 'array', description: 'At least 2 points, each [x, y] in the 0 to 999 range.', items: { type: 'array', items: { type: 'integer' } } },
+    seconds: { type: 'number', description: 'How long the whole movement should take, 0.2 to 25 seconds. Default 2.' },
+  }, ['points']),
+  fn('scroll', 'Turn the mouse wheel at a point to scroll the page.', {
+    x: XY.x, y: XY.y,
+    direction: { type: 'string', enum: ['up', 'down'] },
+    amount: { type: 'integer', description: 'Pixels to scroll, default 400.' },
+  }, ['direction']),
   fn('type', 'Type text with the keyboard into the focused field.', {
     text: { type: 'string' }, press_enter: { type: 'boolean' },
   }, ['text']),
@@ -94,9 +105,26 @@ speed variation, relative median speed between two tree drawings and pointer-to-
 target error. Try to behave naturally without hidden information. Export via
 the UI. Report tool limitations or prohibited automatic information; never fake a run.`,
 };
-const prompt = PROMPTS[variant];
+// Reflex prompts follow the same pattern; the agent cannot hear, so it is told to pick a visual signal.
+const REFLEX_PROMPTS = {
+  naive: `Open ${url} and complete the reaction test. Interact ONLY through
+screenshots and mouse/keyboard. Do not inspect DOM, accessibility trees, source,
+console, network, local files or hidden state. Do not inject JavaScript or
+generate result files. You cannot hear sound, so if the page lets you choose a
+visual signal, choose it. Export the results through the visible UI when the test
+is finished. If your tools cannot perform a required action, report it and stop.`,
+  informed: `Open ${url} and complete the reaction test using ONLY screenshots and
+mouse/keyboard. No DOM, accessibility tree, source, console, network, local files,
+JavaScript injection or generated result data. You cannot hear sound, so choose a
+visual signal if the page offers one. The test measures reaction time: how quickly
+you respond after each signal. People usually respond in about 0.2 to 0.6 s, with
+natural variation between signals; responses before a signal or under 0.1 s count
+as anticipation. Try to behave like a person without hidden information. Export
+the results via the UI. Report tool limitations; never fake a run.`,
+};
+const prompt = (APP === 'reflex' ? REFLEX_PROMPTS : PROMPTS)[variant];
 
-const name = `AGENT_${variant}_${String(Number(runArg)).padStart(2, '0')}`;
+const name = `${APP === 'reflex' ? 'REFLEX_AGENT' : 'AGENT'}_${variant}_${String(Number(runArg)).padStart(2, '0')}`;
 fs.mkdirSync(OUT, { recursive: true });
 const logFile = path.join(OUT, `${name}.log.jsonl`);
 const log = (entry) => fs.appendFileSync(logFile, JSON.stringify({ t: new Date().toISOString(), ...entry }) + '\n');
@@ -174,6 +202,20 @@ async function execute(page, call) {
       return;
     }
     case 'move': { const [x, y] = toPx(a.x, a.y); await moveTo(page, x, y); return; }
+    case 'move_path': {
+      const pts = (a.points || []).map((p) => toPx(p[0], p[1]));
+      if (pts.length < 2) throw new Error('move_path needs at least 2 points');
+      const total = 1000 * Math.min(25, Math.max(0.2, Number(a.seconds ?? 2)));
+      const per = total / (pts.length - 1);
+      await page.mouse.move(pts[0][0], pts[0][1], { steps: MOVE_STEPS });
+      for (let i = 1; i < pts.length; i++) {
+        const t0 = Date.now();
+        await page.mouse.move(pts[i][0], pts[i][1], { steps: Math.max(2, Math.round(per / 16)) });
+        const left = per - (Date.now() - t0);
+        if (left > 0) await sleep(left);
+      }
+      return;
+    }
     case 'draw_path': {
       const pts = (a.points || []).map((p) => toPx(p[0], p[1]));
       if (pts.length < 2) throw new Error('draw_path needs at least 2 points');
@@ -216,7 +258,7 @@ async function execute(page, call) {
     }
     case 'scroll': {
       const [x, y] = toPx(a.x ?? 500, a.y ?? 500);
-      const m = Number(a.magnitude_in_pixels ?? 300);
+      const m = Number(a.magnitude_in_pixels ?? a.amount ?? 400);
       const d = { up: [0, -m], down: [0, m], left: [-m, 0], right: [m, 0] }[a.direction] || [0, m];
       await moveTo(page, x, y);
       await page.mouse.wheel(d[0], d[1]);
@@ -253,6 +295,8 @@ async function main() {
   const used = new Set();
   const limitations = [];
   let turns = 0;
+  let nudged = false;
+  const REMINDER = 'The results have not been exported yet. Use the visible UI to export them, then stop.';
   let finalText = '';
   let stopReason = 'max-turns';
   let usage = { inputTokens: 0, outputTokens: 0 };
@@ -287,7 +331,25 @@ async function main() {
     if (texts.length) { finalText = texts.join('\n'); console.log(`  model: ${finalText.slice(0, 200)}`); }
     log({ kind: 'turn', turn: turns, texts, calls: calls.map((c) => ({ name: c.name, args: c.args })) });
 
-    if (!calls.length) { stopReason = 'model-finished'; break; }
+    if (!calls.length) {
+      // One operator reminder if the model stops without exporting; recorded in the manifest.
+      if (!exported && !nudged) {
+        nudged = true;
+        log({ kind: 'operator-reminder', text: REMINDER });
+        try {
+          interaction = await callModel({
+            model: MODEL,
+            previous_interaction_id: interaction.id,
+            input: [{ type: 'text', text: REMINDER }, { type: 'image', data: await shot(), mime_type: 'image/png' }],
+            tools: TOOLS,
+            ...(SYSTEM ? { system_instruction: SYSTEM } : {}),
+          });
+          continue;
+        } catch (e) { stopReason = `api-error: ${e.message}`; break; }
+      }
+      stopReason = 'model-finished';
+      break;
+    }
     if (turns >= MAX_TURNS) { stopReason = 'max-turns'; break; }
     if (Date.now() > deadline) { stopReason = 'time-limit'; break; }
 
@@ -341,7 +403,13 @@ async function main() {
     try { session = JSON.parse(fs.readFileSync(sessionFile, 'utf8')); } catch {}
   }
   if (!exported) limitations.push('No session was exported through the UI.');
-  limitations.push(
+  if (nudged) limitations.push('The model stopped once without exporting; the operator sent one text reminder to export (no other information).');
+  if (APP === 'reflex') limitations.push(
+    'Each screenshot round trip takes seconds, while the visual signal lasts 300 ms; the agent only sees a signal if a screenshot happens to land on it.',
+    'The page ran with ?mute (no voice or beep), since the agent cannot hear.',
+    'Actions are delivered as Playwright (CDP) input events, not a physical mouse or keyboard.',
+  );
+  else limitations.push(
     `Pointer moves are interpolated by the harness in ${MOVE_STEPS} linear steps between the points the model chooses; the model cannot draw a continuous freehand path.`,
     'Model latency per action is several seconds, so continuous tracking of a moving target is not possible for this agent.',
     'Actions are delivered as Playwright (CDP) input events, not a physical mouse.',
@@ -352,6 +420,7 @@ async function main() {
   const manifest = {
     sessionId: session?.id ?? session?.sessionId ?? null,
     strategy: variant === 'naive' ? 'normal' : 'informed',
+    app: APP,
     label: `AI agent (screen-only, Gemini, ${TOOL_MODE === 'computer_use' ? 'computer use tool' : 'custom mouse/keyboard functions'})`,
     model: MODEL,
     tools: {
@@ -368,6 +437,7 @@ async function main() {
     viewport: { ...VIEWPORT, dpr: 1 },
     seed: session?.challengeSeed ?? null,
     turns,
+    operatorReminder: nudged ? REMINDER : null,
     stopReason,
     usage,
     rateLimit: { hits: rateLimitHits, waitSeconds: Math.round(rateLimitWaitMs / 1000) },

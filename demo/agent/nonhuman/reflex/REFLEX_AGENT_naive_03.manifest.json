@@ -1,0 +1,63 @@
+{
+  "sessionId": "74117710-0670-4601-94a2-5323eedcf656",
+  "strategy": "normal",
+  "app": "reflex",
+  "label": "AI agent (screen-only, Gemini, custom mouse/keyboard functions)",
+  "model": "gemini-3.5-flash-lite",
+  "tools": {
+    "mode": "functions",
+    "available": [
+      "click",
+      "double_click",
+      "move",
+      "mouse_down",
+      "mouse_up",
+      "drag_and_drop",
+      "draw_path",
+      "scroll",
+      "type",
+      "press_key",
+      "wait",
+      "take_screenshot"
+    ],
+    "used": [
+      "click",
+      "scroll",
+      "take_screenshot",
+      "wait"
+    ],
+    "harness": "Playwright screenshot loop; no DOM, accessibility tree, console, network or page JavaScript access"
+  },
+  "prompt": "Open http://localhost:5199/reflex.html?mute and complete the reaction test. Interact ONLY through\nscreenshots and mouse/keyboard. Do not inspect DOM, accessibility trees, source,\nconsole, network, local files or hidden state. Do not inject JavaScript or\ngenerate result files. You cannot hear sound, so if the page lets you choose a\nvisual signal, choose it. Export the results through the visible UI when the test\nis finished. If your tools cannot perform a required action, report it and stop.",
+  "timestamp": "2026-12-06T00:34:21.133Z",
+  "finishedAt": "2026-12-06T00:37:05.811Z",
+  "durationSeconds": 165,
+  "protocolId": null,
+  "viewport": {
+    "width": 1280,
+    "height": 900,
+    "dpr": 1
+  },
+  "seed": null,
+  "turns": 24,
+  "operatorReminder": "The results have not been exported yet. Use the visible UI to export them, then stop.",
+  "stopReason": "model-finished",
+  "usage": {
+    "inputTokens": 374408,
+    "outputTokens": 404
+  },
+  "rateLimit": {
+    "hits": 1,
+    "waitSeconds": 57
+  },
+  "finalModelText": "I have clicked the \"Export results\" button on the UI.",
+  "auditedVisualOnly": true,
+  "limitations": [
+    "The model stopped once without exporting; the operator sent one text reminder to export (no other information).",
+    "Each screenshot round trip takes seconds, while the visual signal lasts 300 ms; the agent only sees a signal if a screenshot happens to land on it.",
+    "The page ran with ?mute (no voice or beep), since the agent cannot hear.",
+    "Actions are delivered as Playwright (CDP) input events, not a physical mouse or keyboard.",
+    "API rate limits or overload (429/503) paused the agent 1 times for 57 s in total; this slows every probe, tracking most of all.",
+    "Free-tier mode: the model gets custom mouse/keyboard functions (including draw_path for strokes) instead of the built-in computer use tool."
+  ]
+}
